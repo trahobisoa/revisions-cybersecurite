@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM Cybersécurité — Entraînement Chrono 30 min (Master 2 I2A)</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Police Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- En-tête fixe avec barre de progression et chronomètre d'examen -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
+                            Master 2 I2A • Cybersécurité (Chap. 1 à 6)
+                        </span>
+                        <span class="text-xs text-slate-500 font-medium">55 questions • Format Moodle</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+                        Révision Interactive &amp; Simulation Examen (30 min)
+                    </h1>
+                </div>
+
+                <!-- Compteurs : Chrono + Progression + Score -->
+                <div class="flex flex-wrap items-center gap-2.5 self-start md:self-center">
+                    <!-- Chronomètre 30:00 -->
+                    <div id="timer-box" class="bg-slate-900 text-white px-3.5 py-1.5 rounded-xl border border-slate-800 flex items-center gap-2.5">
+                        <div>
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Chrono Examen</div>
+                            <div id="timer-display" class="font-mono text-sm sm:text-base font-bold text-amber-400">30:00</div>
+                        </div>
+                        <button id="btn-toggle-timer" type="button"
+                            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">
+                            Démarrer
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 text-right">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Répondues</div>
+                        <div class="text-sm font-bold text-slate-800">
+                            <span id="answered-count">0</span> / <span id="total-count">55</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 text-right">
+                        <div class="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold">Note / 20</div>
+                        <div class="text-sm font-bold text-emerald-700">
+                            <span id="grade-20">0.0</span> / 20
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barre de progression visuelle -->
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mt-3">
+                <div id="progress-bar" class="bg-rose-600 h-full transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Panneau de contrôle : Filtres par chapitre + Mode Examen Aléatoire -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm mb-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-sm font-semibold text-slate-700 mb-2">Filtrer par chapitre (Cours Y. Guiot) :</h2>
+                    <div id="theme-filters" class="flex flex-wrap gap-2">
+                        <!-- Boutons générés dynamiquement -->
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button id="btn-shuffle-exam" type="button" title="Mélange l'ordre des questions et des réponses comme sur Moodle et lance le chrono de 30 minutes"
+                        class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 active:scale-[0.99] transition shadow-sm">
+                        🎲 Mode Examen Moodle (Aléatoire + 30 min)
+                    </button>
+                    <button id="btn-show-summary" type="button"
+                        class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.99] transition shadow-sm">
+                        Bilan &amp; Points faibles
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition">
+                        Réinitialiser
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alerte fin de temps (cachée par défaut) -->
+        <div id="timeout-banner" class="hidden bg-rose-600 text-white rounded-2xl p-4 sm:p-5 shadow-md mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <h3 class="font-bold text-base">⏱️ Temps écoulé (30 minutes) !</h3>
+                <p id="timeout-summary" class="text-sm text-rose-100 mt-0.5"></p>
+            </div>
+            <button id="btn-timeout-bilan" type="button" class="px-4 py-2 rounded-xl bg-white text-rose-700 font-bold text-sm hover:bg-rose-50 shrink-0">
+                Voir mon bilan détaillé
+            </button>
+        </div>
+
+        <!-- Panneau de bilan (caché par défaut) -->
+        <section id="summary-panel" class="hidden bg-white rounded-2xl border-2 border-rose-200 p-5 sm:p-6 shadow-md mb-8">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">Bilan de ta session Cybersécurité</h2>
+                    <p id="summary-subtitle" class="text-sm text-slate-600 mt-0.5"></p>
+                </div>
+                <button id="btn-close-summary" type="button" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg font-bold">
+                    ✕
+                </button>
+            </div>
+            <div id="theme-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
+                <!-- Détail par chapitre -->
+            </div>
+            <div id="review-advice" class="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-950">
+            </div>
+        </section>
+
+        <!-- Liste des questions -->
+        <div id="questions-container" class="space-y-6">
+            <!-- Cartes de questions injectées par JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Support de révision — Cybersécurité Master 2 I2A (Chapitres 1 à 6 • Référentiels OWASP, MITRE CVE/CWE/CAPEC, ISO 27005)</p>
+            <p class="font-medium text-slate-600">Seuil de réussite examen : 10,0 / 20</p>
+        </div>
+    </footer>
+
+    <!-- Banque de 55 questions + logique chronométrée & mélange aléatoire -->
+    <script>
+        const BASE_QUESTIONS = [
+            // =========================================================================
+            // CHAPITRE 1 : Menaces, Vulnérabilités, Réseau & Référentiels (15 questions)
+            // =========================================================================
+            {
+                id: 1,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Terminologie ANSSI",
+                question: "Quelle est la distinction exacte entre une « menace », une « vulnérabilité » et un « risque » selon la terminologie du cours (ANSSI) ?",
+                options: [
+                    "Une menace est une violation potentielle de la sécurité ; une vulnérabilité est une faille/faute dans le système ; un risque est la combinaison de la probabilité d'occurrence et de la gravité des conséquences.",
+                    "Une menace est un logiciel antivirus ; une vulnérabilité est un pare-feu ; un risque est une attaque déjà réussie.",
+                    "Une menace et une vulnérabilité sont synonymes ; le risque désigne uniquement le coût financier d'un serveur.",
+                    "Une vulnérabilité est toujours causée par un hacker externe, jamais par une erreur de configuration."
+                ],
+                correct: 0,
+                explanation: "Définitions clés du Chapitre 1 (p. 6 & 39) : Menace = violation potentielle ; Vulnérabilité = faille de conception/réalisation/configuration ; Risque (Criticité) = Gravité × Probabilité."
+            },
+            {
+                id: 2,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Vulnérabilité Zero-Day",
+                question: "Qu'appelle-t-on une vulnérabilité « zero-day » ?",
+                options: [
+                    "Une faille qui n'est exploitable que pendant 24 heures après l'installation d'un logiciel.",
+                    "Une faille exploitable par des attaquants pour laquelle il n'existe encore aucun correctif (patch) ni protection officielle.",
+                    "Une vulnérabilité dont le score CVSS est égal à 0,0.",
+                    "Une attaque par déni de service lancée le premier jour de l'année."
+                ],
+                correct: 1,
+                explanation: "Une vulnérabilité zero-day est une faille découverte et exploitable avant même que l'éditeur n'ait publié un correctif (0 jour pour se préparer)."
+            },
+            {
+                id: 3,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Failles historiques",
+                question: "Quelle faille critique découverte en 2021 dans une bibliothèque de journalisation Java/J2EE permet d'exécuter du code arbitraire à distance sans authentification ?",
+                options: [
+                    "Shellshock (faille du shell Unix Bash de 2014)",
+                    "Apache Log4j (CVE-2021-44228)",
+                    "Samy Worm (attaque XSS sur MySpace en 2005)",
+                    "Beast (backdoor sur Windows XP en 2002)"
+                ],
+                correct: 1,
+                explanation: "La faille Log4j (2021) affecte la bibliothèque Java de logging Apache log4j et permet une exécution de code à distance (RCE) sans authentification, souvent masquée dans des sous-programmes."
+            },
+            {
+                id: 4,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Malwares",
+                question: "Quelle différence distingue un ver informatique (Worm) d'un virus classique ?",
+                options: [
+                    "Le virus se propage seul sur le réseau sans aucun fichier, tandis que le ver a besoin d'une clé USB.",
+                    "Le virus se greffe à un programme hôte pour se reproduire, alors que le ver se propage de manière autonome à travers le réseau sans programme hôte.",
+                    "Le ver ne chiffre que des images, alors que le virus ne touche que les routeurs.",
+                    "Il n'y a aucune différence : les deux nécessitent obligatoirement un fichier Word avec macro."
+                ],
+                correct: 1,
+                explanation: "Un virus a besoin d'un programme/fichier hôte bénin auquel il se greffe ; un ver (ex. Code Red, Blaster, I Love You) se propage tout seul via le réseau en exploitant des failles ou carnets d'adresses."
+            },
+            {
+                id: 5,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Malwares",
+                question: "Quel logiciel malveillant chiffre les données d'une machine cible (souvent après les avoir exfiltrées) afin d'exiger une rançon en échange de la clé de déchiffrement ?",
+                options: [
+                    "Un Adware (publiciel)",
+                    "Un Ransomware (rançongiciel)",
+                    "Un Browser Hijacker (pirate de navigateur)",
+                    "Un Sniffer réseau (comme Wireshark)"
+                ],
+                correct: 1,
+                explanation: "Le ransomware (rançongiciel, ex. WannaCry, LockBit, REvil) chiffre les fichiers de la victime et exige une rançon, souvent couplé à une exfiltration préalable (double extorsion)."
+            },
+            {
+                id: 6,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Profils de Hackers",
+                question: "Comment qualifie-t-on un chercheur en sécurité qui découvre une faille, en informe l'entreprise, mais installe en parallèle une backdoor ou revend des données confidentielles aux concurrents ?",
+                options: [
+                    "Un White Hat (chapeau blanc)",
+                    "Un Grey Hat (chapeau gris)",
+                    "Un Script Kiddie",
+                    "Un administrateur LDAP"
+                ],
+                correct: 1,
+                explanation: "Le cours (p. 45-47) distingue : White Hat (éthique, autorisé, Bug Bounty), Black Hat / cracker (malveillant) et Grey Hat (intermédiaire : peut signaler la faille mais poser une backdoor ou monnayer des données)."
+            },
+            {
+                id: 7,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Code Pénal (Art. 323-1)",
+                question: "En droit français (Article 323-1 du Code Pénal), que punit la loi concernant les Systèmes de Traitement Automatisé de Données (STAD) ?",
+                options: [
+                    "Uniquement le vol physique d'un ordinateur portable dans un train.",
+                    "Le simple fait d'accéder ou de se maintenir frauduleusement dans tout ou partie d'un STAD (2 ans d'emprisonnement et 60 000 € d'amende, aggravé s'il y a suppression/modification ou système de l'État).",
+                    "Uniquement les attaques qui causent une perte financière supérieure à 1 million d'euros.",
+                    "Rien tant que le pirate n'a pas modifié la page d'accueil du site."
+                ],
+                correct: 1,
+                explanation: "L'article 323-1 sanctionne dès l'accès ou le maintien frauduleux dans un STAD (même sans dégât matériel), et l'art. 323-3-1 punit la détention/mise à disposition d'outils d'attaque sans motif légitime."
+            },
+            {
+                id: 8,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Attaques Réseau",
+                question: "En quoi consiste une attaque par « ARP Spoofing » sur un réseau local (LAN) ?",
+                options: [
+                    "Inonder un serveur web avec des requêtes HTTP GET depuis un botnet mondial.",
+                    "Corrompre le cache ARP des machines locales avec de fausses associations adresse IP / adresse MAC afin d'intercepter le trafic (Man-in-the-Middle).",
+                    "Injecter une balise <script> dans le champ prénom d'un formulaire.",
+                    "Remplacer le fichier /etc/passwd par une entité XML externe."
+                ],
+                correct: 1,
+                explanation: "L'ARP Spoofing empoisonne les tables ARP (association IPv4 <-> adresse MAC au niveau liaison) pour détourner les trames vers la machine de l'attaquant (écoute / Man-in-the-Middle)."
+            },
+            {
+                id: 9,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Attaques Réseau",
+                question: "Quel est le principe d'une attaque réseau de type « Smurf » ?",
+                options: [
+                    "Envoyer un paquet broadcast avec l'adresse IP source usurpée de la victime vers un réseau intermédiaire qui sert d'amplificateur en renvoyant massivement des réponses à la victime (DoS).",
+                    "Installer un keylogger matériel entre le clavier et la tour du PC.",
+                    "Deviner le mot de passe d'un utilisateur par dictionnaire.",
+                    "Modifier le cookie de session dans le navigateur avec Burp Suite."
+                ],
+                correct: 0,
+                explanation: "L'attaque Smurf (p. 75) combine usurpation d'adresse IP (celle de la cible B) et diffusion vers un réseau amplificateur A qui submerge la cible B de réponses (déni de service)."
+            },
+            {
+                id: 10,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Référentiels MITRE",
+                question: "Quelle est la différence entre les trois référentiels du MITRE : CVE, CWE et CAPEC ?",
+                options: [
+                    "CVE recense les vulnérabilités spécifiques connues (1 faille = 1 ID) ; CWE classe les faiblesses logicielles en amont (causes, ex. CWE-89 SQLi) ; CAPEC répertorie les patterns/scénarios d'attaque.",
+                    "CVE est un antivirus, CWE est un pare-feu applicatif et CAPEC est un protocole chiffré remplaçant HTTPS.",
+                    "CVE concerne uniquement Linux, CWE uniquement Windows et CAPEC uniquement Android.",
+                    "CVE est payant, CWE est réservé à l'armée et CAPEC est l'ancien nom de l'OWASP."
+                ],
+                correct: 0,
+                explanation: "À retenir absolument (p. 87-94) : CVE = dictionnaire des vulnérabilités avérées ; CWE = taxonomie des faiblesses/erreurs de code en amont ; CAPEC = catalogue des patrons d'attaque."
+            },
+            {
+                id: 11,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Score CVSS",
+                question: "Quels sont les trois groupes de métriques agrégés par le système de notation CVSS (Common Vulnerability Scoring System, noté de 0 à 10) ?",
+                options: [
+                    "Confidentialité, Intégrité et Disponibilité uniquement.",
+                    "Base Metric Group (complexité, vecteur, impact CIA), Temporal Metric Group (exploitabilité, niveau de correctif) et Environmental Metric Group (contexte propre à l'organisation).",
+                    "SQLi, XSS et CSRF.",
+                    "White Hat, Grey Hat et Black Hat."
+                ],
+                correct: 1,
+                explanation: "CVSS agrège 3 groupes : Base (caractéristiques intrinsèques), Temporal (évolution dans le temps : exploit disponible, patch) et Environmental (impact spécifique à l'environnement cible)."
+            },
+            {
+                id: 12,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Divulgation de failles",
+                question: "Parmi les trois modes de divulgation d'une vulnérabilité (Full disclosure, Responsible/Coordinated disclosure, Non-disclosure), lequel fait aujourd'hui consensus ?",
+                options: [
+                    "Full disclosure : publier immédiatement l'exploit complet sur Internet avant tout correctif.",
+                    "Responsible / Coordinated disclosure : signaler d'abord la faille à l'éditeur concerné afin qu'il publie un patch avant la communication publique.",
+                    "Non-disclosure : revendre l'exploit sur le darknet.",
+                    "Supprimer toutes les traces dans les journaux système sans prévenir personne."
+                ],
+                correct: 1,
+                explanation: "La divulgation coordonnée/responsable (Coordinated disclosure, p. 96-97) laisse à l'organisation le temps de développer et déployer un correctif avant de rendre la faille publique."
+            },
+            {
+                id: 13,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Menaces & Propriétés",
+                question: "Lorsqu'un attaquant modifie l'apparence de la page d'accueil d'un site web pour afficher un message politique ou revendicatif, de quelle menace s'agit-il ?",
+                options: [
+                    "La répudiation",
+                    "La défiguration (defacement)",
+                    "Le sniffage passif",
+                    "La fuite de mémoire (memory leak)"
+                ],
+                correct: 1,
+                explanation: "La défiguration (defacement, p. 17) est une modification non autorisée de l'interface d'un site web (atteinte à l'intégrité et à l'image)."
+            },
+            {
+                id: 14,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Outils Réseau",
+                question: "Pourquoi l'utilisation d'un sniffer réseau (comme Wireshark ou Tcpdump) est-elle redoutable face à des protocoles comme HTTP, FTP ou Telnet ?",
+                options: [
+                    "Parce que ces protocoles transmettent les données et identifiants en clair sur le réseau, contrairement à HTTPS, SFTP ou SSH.",
+                    "Parce que Wireshark casse instantanément le chiffrement AES-256 en temps réel.",
+                    "Parce que HTTP et Telnet désactivent le pare-feu du routeur.",
+                    "Parce que Wireshark modifie automatiquement le code source Java sur le serveur."
+                ],
+                correct: 0,
+                explanation: "HTTP, FTP et Telnet ne chiffrent pas les échanges : toute trame interceptée avec un analyseur de protocole dévoile en clair les mots de passe et identifiants de session."
+            },
+            {
+                id: 15,
+                theme: "Chap. 1 : Menaces & Référentiels",
+                tag: "Digital Forensics",
+                question: "Qu'est-ce que l'investigation numérique (« Digital Forensics ») évoquée dans le Chapitre 1 ?",
+                options: [
+                    "La recherche de preuves et d'empreintes numériques (notamment via l'analyse des fichiers de logs) suite à un incident de sécurité.",
+                    "Le chiffrement des disques durs avant de les vendre.",
+                    "L'envoi massif de courriels publicitaires non sollicités.",
+                    "La création d'une clé USB bootable Windows."
+                ],
+                correct: 0,
+                explanation: "Le Digital Forensics consiste à collecter et analyser les traces numériques (journaux système, réseau, mémoire) pour identifier l'origine et le déroulement d'une intrusion (traces disponibles dans plus de 84 % des cas selon Verizon)."
+            },
+
+            // =========================================================================
+            // CHAPITRE 2 : Cross-Site Scripting (XSS) & Injections SQL (12 questions)
+            // =========================================================================
+            {
+                id: 16,
+                theme: "Chap. 2 : XSS & Injections SQL",
+                tag: "Cause commune",
+                question: "Quelle est la cause racine commune aux vulnérabilités Cross-Site Scripting (XSS) et Injections SQL (SQLi) ?",
+                options: [
+                    "L'absence de contrôle et de nettoyage (sanitisation) des données fournies par l'utilisateur avant leur utilisation.",
+                    "L'utilisation d'un certificat SSL expiré.",
+                    "Un serveur DNS mal configuré.",
+                    "L'absence de batterie de secours sur le serveur."
+                ],
+                correct: 0,
+                explanation: "Comme souligné en introduction du Chapitre 2 (p. 3), XSS et SQLi proviennent toutes deux d'un défaut de validation/sanitisation des entrées utilisateur."
+            },
+            {
+                id: 17,
+                theme: "Chap. 2 : XSS & Injections SQL",
+                tag: "Mécanisme XSS",
+                question: "Où s'exécute le code malveillant lors d'une attaque Cross-Site Scripting (XSS) ?",
+                options: [
+                    "Sur le serveur de base de données MySQL.",
+                    "Dans le navigateur web de la victime (côté client), avec accès complet au DOM et aux cookies accessibles en JavaScript.",
+                    "Dans le BIOS de la carte mère du serveur.",
+                    "Uniquement dans le pare-feu réseau."
+                ],
+                correct: 1,
+                explanation: "Contrairement à l'injection SQL (qui vise le SGBD côté serveur), le XSS injecte un script (souvent JavaScript) qui est interprété par le navigateur de la victime."
+            },
+            {
+                id: 18,
+                theme: "Chap. 2 : XSS & Injections SQL",
+                tag: "XSS Reflected vs Stored",
+                question: "Quelle est la différence majeure entre un XSS non-persistant (reflected) et un XSS persistant (stored) ?",
+                options: [
+                    "Le XSS reflected est stocké en base de données pour tous les visiteurs, tandis que le XSS stored ne fonctionne que dans l'URL.",
+                    "Le XSS reflected renvoie immédiatement le script via la requête HTTP (ex. paramètre d'URL envoyé par phishing), alors que le XSS stored est enregistré sur le serveur (ex. message de forum) et infecte tous les visiteurs de la page.",
+                    "Le XSS stored est inoffensif alors que le XSS reflected détruit le disque dur.",
+                    "Le XSS reflected n'utilise jamais JavaScript."
+                ],
+                correct: 1,
+                explanation: "XSS non-persistant (reflected) = renvoyé immédiatement dans la réponse (nécessite de piéger la victime via un lien). XSS persistant (stored) = enregistré côté serveur (ex. profil, forum, commentaire) et exécuté chez chaque visiteur."
+            },
+            {
+                id: 19,
+                theme: "Chap. 2 : XSS & Injections SQL",
+                tag: "Défense XSS",
+                question: "Pourquoi la sanitisation par « liste noire » (ex. supprimer la chaîne '<script>') est-elle déconseillée face aux attaques XSS ?",
+                options: [
+                    "Parce qu'elle ralentit le processeur de 99 %.",
+                    "Parce qu'un attaquant peut contourner le filtre via des variantes d'encodage, d'autres balises/événements (onload, onerror) ou des imbrications comme <scr<script>ipt>.",
+                    "Parce que l'OWASP interdit d'échapper les caractères spéciaux.",
+                    "Parce qu'elle supprime également les requêtes SQL."
+                ],
+                correct: 1,
+                explanation: "La liste noire est facilement contournée (ex. <scr<script>ipt> devient <script> après suppression naïve, ou via <img onerror=...>, encodage hex/URL). L'OWASP recommande la liste blanche et l'encodage contextuel (htmlspecialchars, HTMLPurifier)."
+            },
+            {
+                id: 20,
+                theme: "Chap. 2 : XSS & Injections SQL",
+                tag: "Détection XSS",
+                question: "Quelle limite fondamentale présentent les scanners automatiques de vulnérabilités face au XSS persistant (stored) ?",
+                options: [
+                    "Ils ne savent pas envoyer de requêtes HTTP GET.",
+                    "S'ils injectent une donnée à un endroit et qu'elle n'est affichée que plusieurs pages plus loin dans l'application, ils peinent à corréler l'injection et son point de restitution.",
+                    "Ils ne fonctionnent que sur des sites sans formulaire.",
+                    "Ils corrigent automatiquement le code PHP sans prévenir."
+                ],
+                correct: 1,
+                explanation: "Les scanners manquent de compréhension sémantique : si la donnée stockée ressort sur une autre page (ex. panneau d'administration), le scanner ne sait pas toujours où aller vérifier son exécution."
+            },
+            {
+                id: 21,
+                theme: "Chap. 2 : XSS & Injections SQL",
+                tag: "Contournement Auth SQLi",
+                question: "Dans une requête 'SELECT * FROM accounts WHERE acct='$user' AND pw='$pass'', quel est l'effet de l'injection de « ' OR 1=1 ;# » dans le champ utilisateur ?",
+                options: [
+                    "La condition WHERE devient toujours vraie (OR 1=1) et le reste de la requête (vérification du mot de passe) est mis en commentaire (#), permettant de se connecter sans mot de passe.",
+                    "La table accounts est immédiatement supprimée.",
+                    "Le serveur chiffre automatiquement tous les mots de passe.",
+                    "La requête renvoie 0 ligne et bloque le compte."
+                ],
+                correct: 0,
+                explanation: "La quote ' ferme la chaîne SQL, OR 1=1 rend la clause WHERE toujours vraie, et # (ou --) commente la vérification du mot de passe."
+            },
+            {
+                id: 22,
+                theme: "Chap. 2 : XSS & Injections SQL",
+                tag: "Techniques SQLi",
+                question: "À quoi sert l'opérateur « UNION SELECT » lors d'une injection SQL ?",
+                options: [
+                    "À fusionner les résultats de la requête légitime avec ceux d'une seconde requête SELECT forgée pour extraire des données d'autres tables (ex. information_schema.tables, @@VERSION).",
+                    "À créer un compte utilisateur sur le système Linux.",
+                    "À chiffrer la connexion entre le navigateur et le serveur.",
+                    "À bloquer les attaques par déni de service."
+                ],
+                correct: 0,
+                explanation: "L'injection basée sur UNION permet d'ajouter au résultat attendu les colonnes extraites d'autres tables (à condition de respecter le même nombre de colonnes)."
+            },
+            {
+                id: 23,
+                theme: "Chap. 2 : XSS & Injections SQL",
+                tag: "Blind SQL Injection",
+                question: "Qu'est-ce qu'une injection SQL « Blind » (à l'aveugle) et comment la détecte-t-on ?",
+                options: [
+                    "Une injection réalisée les yeux fermés sans clavier.",
+                    "Une injection dans une application qui masque les messages d'erreur SQL : l'attaquant déduit les informations en comparant le temps de réponse (time-based) ou les différences de comportement entre une condition vraie (OR 1=1) et fausse (AND 1=2).",
+                    "Une injection qui ne fonctionne que sur les bases NoSQL.",
+                    "Une injection bloquée automatiquement par un cookie HttpOnly."
+                ],
+                correct: 1,
+                explanation: "En Blind SQLi (p. 17-18), aucun message d'erreur SQL n'est affiché ; l'attaquant procède par inférence booléenne (OR TRUE vs AND FALSE) ou temporelle (analyse différentielle des temps de réponse)."
+            },
+            {
+                id: 24,
+                theme: "Chap. 2 : XSS & Injections SQL",
+                tag: "Défense SQLi",
+                question: "Quelle est la parade la plus efficace et standard en programmation défensive contre les injections SQL ?",
+                options: [
+                    "Masquer les messages d'erreur SQL à l'écran.",
+                    "Utiliser des requêtes préparées (Prepared Statements avec paramètres liés / bind_param) afin de séparer la structure SQL compilée des données fournies par l'utilisateur.",
+                    "Interdire aux utilisateurs d'avoir un nom de famille contenant la lettre O.",
+                    "Activer le cache du navigateur."
+                ],
+                correct: 1,
+                explanation: "Les requêtes préparées compilent la structure SQL avant d'y injecter les paramètres : les entrées utilisateur sont traitées strictement comme des valeurs littérales, jamais comme du code SQL."
+            },
+            {
+                id: 25,
+                theme: "Chap. 2 : XSS & Injections SQL",
+                tag: "Prévention temps réel",
+                question: "Pourquoi n'existe-t-il pas de « gardien côté client » (dans le navigateur) contre les injections SQL, contrairement au XSS ?",
+                options: [
+                    "Parce que les navigateurs ne supportent pas le langage SQL.",
+                    "Parce que les injections SQL ciblent le serveur de base de données (côté serveur), ce qui nécessite un WAF (Web Application Firewall) côté serveur.",
+                    "Parce que les injections SQL n'existent plus depuis 2005.",
+                    "Parce que le HTTPS empêche toute injection SQL."
+                ],
+                correct: 1,
+                explanation: "Le XSS s'exécute dans le navigateur (d'où des filtres possibles côté client), alors que la SQLi s'exécute sur le SGBD côté serveur : seul un WAF côté serveur peut filtrer le trafic entrant."
+            },
+            {
+                id: 26,
+                theme: "Chap. 2 : XSS & Injections SQL",
+                tag: "Outils SQLi",
+                question: "Quel outil open-source spécialisé en Python permet d'automatiser de bout en bout la détection et l'exploitation des failles d'injection SQL ?",
+                options: [
+                    "SQLmap",
+                    "HTMLPurifier",
+                    "Wireshark",
+                    "Nmap"
+                ],
+                correct: 0,
+                explanation: "SQLmap est l'outil de référence cité dans le cours (p. 20 du Chap. 2 et p. 9 du Chap. 5) pour détecter et exploiter automatiquement les injections SQL."
+            },
+            {
+                id: 27,
+                theme: "Chap. 2 : XSS & Injections SQL",
+                tag: "Analyse statique",
+                question: "Dans l'analyse statique de code pour la détection de failles XSS, qu'appelle-t-on un « évier » (sink) ?",
+                options: [
+                    "Une fonction ou instruction qui restitue une donnée vers le navigateur de l'utilisateur (ex. echo() en PHP).",
+                    "La corbeille du système d'exploitation.",
+                    "Un serveur de sauvegarde hors ligne.",
+                    "Une table SQL vide."
+                ],
+                correct: 0,
+                explanation: "En analyse statique (p. 11), on trace le flux des données depuis les sources (entrées utilisateur) jusqu'aux éviers (sinks, comme echo()) pour vérifier qu'une sanitisation a bien eu lieu entre les deux."
+            },
+
+            // =========================================================================
+            // CHAPITRE 3 : CSRF & Violations de Gestion d'Authentification/Session (10 questions)
+            // =========================================================================
+            {
+                id: 28,
+                theme: "Chap. 3 : CSRF & Sessions (VGAS)",
+                tag: "Principe du CSRF",
+                question: "Quelle différence fondamentale oppose une attaque XSS à une attaque CSRF (Cross-Site Request Forgery) ?",
+                options: [
+                    "XSS exploite la confiance que l'utilisateur a envers un site web ; CSRF exploite la confiance qu'une application web a envers le navigateur d'un utilisateur authentifié.",
+                    "XSS ne fonctionne qu'en POST et CSRF uniquement en GET.",
+                    "CSRF vole le code source du serveur alors que XSS détruit la base SQL.",
+                    "XSS nécessite que la victime soit déconnectée, alors que CSRF nécessite qu'elle soit administrateur réseau."
+                ],
+                correct: 0,
+                explanation: "Formule clé du Chapitre 3 (p. 5) : XSS exploite la confiance de l'utilisateur en l'application ; CSRF exploite la confiance de l'application en son utilisateur (via l'envoi automatique des cookies de session par le navigateur)."
+            },
+            {
+                id: 29,
+                theme: "Chap. 3 : CSRF & Sessions (VGAS)",
+                tag: "Prérequis CSRF",
+                question: "Quelle condition est indispensable du côté de la victime pour qu'une attaque CSRF réussisse ?",
+                options: [
+                    "La victime doit avoir une session authentifiée active sur l'application cible au moment où son navigateur charge la requête forgée.",
+                    "La victime doit communiquer son mot de passe par téléphone à l'attaquant.",
+                    "La victime doit désactiver JavaScript dans son navigateur.",
+                    "La victime doit utiliser une adresse IP fixe."
+                ],
+                correct: 0,
+                explanation: "Sans session active (cookie de session valide dans le navigateur), la requête forgée envoyée à l'insu de la victime sera rejetée par l'application cible (redirection vers le login)."
+            },
+            {
+                id: 30,
+                theme: "Chap. 3 : CSRF & Sessions (VGAS)",
+                tag: "Idées fausses CSRF",
+                question: "Pourquoi le fait de n'accepter que les requêtes HTTP POST (et d'interdire GET) est-il INSUFFISANT pour protéger une application contre le CSRF ?",
+                options: [
+                    "Parce que les navigateurs n'envoient jamais de cookies avec les requêtes POST.",
+                    "Parce qu'un attaquant peut héberger sur son site malveillant un formulaire HTML caché en method=\"POST\" qui se soumet automatiquement vers l'URL cible.",
+                    "Parce que la méthode POST est obsolète depuis HTTP/1.1.",
+                    "Parce que POST affiche toujours le jeton dans l'URL."
+                ],
+                correct: 1,
+                explanation: "Idée fausse classique citée dans le cours (p. 8) : une page externe peut parfaitement déclencher une requête POST cross-site via un formulaire auto-soumis."
+            },
+            {
+                id: 31,
+                theme: "Chap. 3 : CSRF & Sessions (VGAS)",
+                tag: "Protection CSRF",
+                question: "Quel est le mécanisme de défense standard le plus répandu contre les attaques CSRF ?",
+                options: [
+                    "Le jeton de synchronisation (Synchronizer Token / jeton CSRF) : un jeton aléatoire lié à la session, inséré dans un champ caché du formulaire POST et vérifié côté serveur.",
+                    "Le stockage du mot de passe en clair dans un cookie.",
+                    "La mise en place d'une fenêtre pop-up 'Êtes-vous sûr ?' en JavaScript.",
+                    "L'ajout de l'ID de session dans l'URL."
+                ],
+                correct: 0,
+                explanation: "Le Synchronizer Token Pattern (utilisé nativement par Spring Security avec th:action) génère un secret aléatoire par session que le site externe de l'attaquant ne peut ni lire ni deviner."
+            },
+            {
+                id: 32,
+                theme: "Chap. 3 : CSRF & Sessions (VGAS)",
+                tag: "Jeton CSRF et GET",
+                question: "Pourquoi est-il fortement déconseillé de transmettre un jeton CSRF (ou un identifiant de session) dans l'URL d'une requête GET ?",
+                options: [
+                    "Parce que les URL ne peuvent pas contenir plus de 8 caractères.",
+                    "Parce que l'URL risque de fuiter via l'historique du navigateur, les logs du serveur web, le partage de lien ou l'entête HTTP 'Referer' lors d'un clic vers un site externe.",
+                    "Parce que le protocole HTTPS chiffre uniquement les requêtes POST.",
+                    "Parce que les bases de données refusent les requêtes issues d'un GET."
+                ],
+                correct: 1,
+                explanation: "Toute donnée sensible dans l'URL (jeton CSRF ou JSESSIONID via URL Rewriting) est exposée dans l'historique, les logs et surtout l'entête HTTP Referer si l'utilisateur clique sur un lien externe (p. 9 & 13-14)."
+            },
+            {
+                id: 33,
+                theme: "Chap. 3 : CSRF & Sessions (VGAS)",
+                tag: "Scanners & CSRF",
+                question: "Que dit le cours sur l'efficacité des scanners automatiques de vulnérabilités pour détecter les failles CSRF ?",
+                options: [
+                    "Ils détectent 100 % des failles CSRF sans aucun faux positif.",
+                    "Ils sont peu fiables sur le CSRF (taux de détection inférieur à 50 %), d'où l'importance des tests manuels et audits boîte-grise.",
+                    "Ils corrigent automatiquement les formulaires HTML.",
+                    "Ils ne fonctionnent que si le serveur est éteint."
+                ],
+                correct: 1,
+                explanation: "D'après le cours (p. 9), les scanners automatiques ont une capacité de détection inférieure à 50 % sur les failles CSRF."
+            },
+            {
+                id: 34,
+                theme: "Chap. 3 : CSRF & Sessions (VGAS)",
+                tag: "Stockage des mots de passe",
+                question: "Quelle est la bonne pratique pour stocker les mots de passe des utilisateurs dans une base de données côté serveur ?",
+                options: [
+                    "Les stocker sous forme hashée (fonction non réversible) avec un sel (salt) unique, et non chiffrés (sauf si l'application a impérativement besoin de retrouver le mot de passe en clair).",
+                    "Les stocker en clair dans un fichier texte protégé par un nom de dossier secret.",
+                    "Les hasher uniquement côté client en JavaScript avant l'envoi sur HTTP.",
+                    "Utiliser le même identifiant de session comme mot de passe."
+                ],
+                correct: 0,
+                explanation: "Le hashage avec sel est irréversible (même en cas de fuite de la base, on ne retrouve pas directement le mot de passe). Le chiffrement réversible n'est toléré que si le clair est indispensable (p. 15)."
+            },
+            {
+                id: 35,
+                theme: "Chap. 3 : CSRF & Sessions (VGAS)",
+                tag: "Gestion de session",
+                question: "À quel moment critique faut-il impérativement régénérer l'identifiant de session (Session ID) d'un utilisateur ?",
+                options: [
+                    "Uniquement une fois par an.",
+                    "Lors de l'authentification (connexion) et lors du passage d'une communication HTTP à HTTPS (afin d'éviter la fixation de session).",
+                    "Jamais, l'ID de session doit rester identique toute la vie de l'utilisateur.",
+                    "À chaque mouvement de souris."
+                ],
+                correct: 1,
+                explanation: "Régénérer l'ID de session au moment du login (et du basculement vers SSL/TLS) empêche un attaquant ayant imposé ou intercepté un ID avant connexion de récupérer la session authentifiée (p. 15-16)."
+            },
+            {
+                id: 36,
+                theme: "Chap. 3 : CSRF & Sessions (VGAS)",
+                tag: "Attributs des Cookies",
+                question: "Quel attribut d'un cookie de session indique au navigateur de ne le transmettre QUE sur une connexion chiffrée HTTPS/SSL ?",
+                options: [
+                    ";secure",
+                    ";domain=*",
+                    ";autocomplete=on",
+                    ";path=/"
+                ],
+                correct: 0,
+                explanation: "L'attribut ';secure' (p. 17) impose au navigateur de n'envoyer le cookie que sur un canal chiffré (HTTPS), empêchant sa fuite si une requête HTTP en clair est émise."
+            },
+            {
+                id: 37,
+                theme: "Chap. 3 : CSRF & Sessions (VGAS)",
+                tag: "Attaque Walk-By & Ré-authentification",
+                question: "Pourquoi une application doit-elle exiger une ré-authentification (saisie du mot de passe actuel) avant de modifier l'adresse e-mail ou le mot de passe d'un compte ?",
+                options: [
+                    "Pour ralentir le serveur de base de données.",
+                    "Pour empêcher un attaquant profitant d'une session laissée ouverte sur un poste public (attaque 'walk-by') ou d'un vol temporaire de session de s'approprier définitivement le compte.",
+                    "Parce que le protocole SMTP l'exige.",
+                    "Pour désactiver l'attribut ;expires du cookie."
+                ],
+                correct: 1,
+                explanation: "Une personne passant devant un ordinateur resté connecté en bibliothèque/cybercafé (walk-by) pourrait sinon changer l'adresse mail et réinitialiser le mot de passe pour prendre le contrôle permanent du compte (p. 15)."
+            },
+
+            // =========================================================================
+            // CHAPITRE 4 : XML External Entities (XXE) (8 questions)
+            // =========================================================================
+            {
+                id: 38,
+                theme: "Chap. 4 : XML External Entities (XXE)",
+                tag: "Principe XXE",
+                question: "Sur quelle fonctionnalité du standard XML 1.0 reposent les attaques XXE (XML External Entities) ?",
+                options: [
+                    "Sur la déclaration d'une DTD (Document Type Definition) définissant une entité externe via un identificateur SYSTEM ou PUBLIC pointant vers une URI (fichier local ou URL distante) résolue par le parseur XML.",
+                    "Sur la balise HTML <canvas>.",
+                    "Sur une injection SQL dans une colonne VARCHAR.",
+                    "Sur l'usurpation d'adresse MAC dans un switch Ethernet."
+                ],
+                correct: 0,
+                explanation: "Lorsqu'un parseur XML accepte et résout les DTD et entités externes (<!ENTITY xxe SYSTEM \"file:///etc/passwd\">), il remplace la référence &xxe; par le contenu de la ressource ciblée (p. 9-10)."
+            },
+            {
+                id: 39,
+                theme: "Chap. 4 : XML External Entities (XXE)",
+                tag: "Protocoles Web XML",
+                question: "Quels protocoles web cités dans le Chapitre 4 utilisent XML comme format d'échange et sont potentiellement exposés aux failles XXE ?",
+                options: [
+                    "SOAP (Simple Object Access Protocol), XML-RPC et SAML (SSO).",
+                    "ARP, ICMP et Ethernet.",
+                    "SSH, SFTP et Telnet.",
+                    "DHCP et DNS uniquement."
+                ],
+                correct: 0,
+                explanation: "SOAP, XML-RPC et SAML (standard d'authentification SSO) reposent sur le parsing de documents XML et constituent des vecteurs classiques d'attaques XXE (p. 3 & 8-9)."
+            },
+            {
+                id: 40,
+                theme: "Chap. 4 : XML External Entities (XXE)",
+                tag: "Attaque Billion Laughs",
+                question: "Qu'est-ce que l'attaque « Billion Laughs » dans le contexte XML ?",
+                options: [
+                    "Une attaque par déni de service (DoS) utilisant des entités internes imbriquées sur plusieurs niveaux dont l'expansion exponentielle génère plusieurs gigaoctets en mémoire et sature le CPU.",
+                    "Une attaque par phishing envoyant un lien humoristique sur Facebook.",
+                    "Un vol de fichier /etc/passwd via FTP.",
+                    "Une attaque par force brute sur un formulaire de connexion."
+                ],
+                correct: 0,
+                explanation: "Billion Laughs (p. 11) est une bombe XML : 10 niveaux d'entités imbriquées (10^9 répétitions d'une petite chaîne) qui saturent la RAM et le processeur du parseur."
+            },
+            {
+                id: 41,
+                theme: "Chap. 4 : XML External Entities (XXE)",
+                tag: "Quadratic Blowup",
+                question: "En quoi l'attaque « Quadratic Blowup » diffère-t-elle de « Billion Laughs » ?",
+                options: [
+                    "Elle définit une seule entité interne très longue et la référence des milliers de fois dans le document, évitant ainsi les protections qui bloquent l'imbrication récursive d'entités.",
+                    "Elle utilise uniquement des requêtes SQL.",
+                    "Elle ne fonctionne que sur les images JPEG.",
+                    "Elle nécessite d'avoir un accès physique au serveur."
+                ],
+                correct: 0,
+                explanation: "Quadratic Blowup (p. 11) contourne les parseurs qui limitent la profondeur d'imbrication en répétant des milliers de fois une unique entité de grande taille (complexité quadratique O(n²))."
+            },
+            {
+                id: 42,
+                theme: "Chap. 4 : XML External Entities (XXE)",
+                tag: "Entités Générales vs Paramètres",
+                question: "Quelle différence syntaxique et fonctionnelle existe entre une entité générale et une entité paramètre dans une DTD ?",
+                options: [
+                    "L'entité paramètre comporte un '%' dans sa déclaration (<!ENTITY % nom ...>), est référencée par '%nom;' et ne peut être utilisée qu'à l'intérieur de la DTD (contrairement à '&nom;' dans le corps XML).",
+                    "L'entité paramètre est chiffrée en RSA alors que l'entité générale est en clair.",
+                    "L'entité paramètre ne peut jamais pointer vers une URL.",
+                    "Il n'y a aucune différence."
+                ],
+                correct: 0,
+                explanation: "Les entités paramètres (%nom;) servent à modulariser l'intérieur d'une DTD et sont indispensables dans les attaques Out-of-Band Blind XXE (p. 7 & 12-13)."
+            },
+            {
+                id: 43,
+                theme: "Chap. 4 : XML External Entities (XXE)",
+                tag: "Out-of-Band Blind XXE",
+                question: "Dans une attaque « Out-of-Band Blind XXE » (lorsque le serveur cible ne renvoie pas le résultat du parsing XML), pourquoi l'attaquant doit-il héberger une DTD externe sur son propre serveur ?",
+                options: [
+                    "Parce que la spécification XML interdit de référencer une entité paramètre (%file;) à l'intérieur d'une déclaration d'entité dans le sous-ensemble interne d'une DTD, alors que c'est autorisé dans une DTD externe.",
+                    "Parce que le serveur cible n'a pas de disque dur.",
+                    "Pour accélérer la vitesse du réseau local.",
+                    "Parce que le protocole HTTP ne supporte pas la méthode POST."
+                ],
+                correct: 0,
+                explanation: "Point technique clé du cours (p. 13) : référencer %file; dans la définition d'une autre entité échoue dans la DTD interne, mais est valide dans une DTD externe chargée depuis le serveur de l'attaquant."
+            },
+            {
+                id: 44,
+                theme: "Chap. 4 : XML External Entities (XXE)",
+                tag: "Parade contre XXE",
+                question: "Quel est le moyen le plus simple et le plus efficace recommandé par l'OWASP pour protéger une application contre les attaques XXE ?",
+                options: [
+                    "Désactiver complètement le traitement des DTD (et à défaut, désactiver la résolution des entités externes) dans la configuration du parseur XML.",
+                    "Filtrer uniquement le mot 'passwd' par liste noire.",
+                    "Remplacer XML par des fichiers Word.",
+                    "Activer le mode 'autocomplete=off' sur les formulaires."
+                ],
+                correct: 0,
+                explanation: "Contrairement au XSS/SQLi où l'on nettoie une valeur isolée, on reçoit ici un document XML entier : la parade la plus sûre consiste à désactiver les DTD dans le parseur XML (p. 14)."
+            },
+            {
+                id: 45,
+                theme: "Chap. 4 : XML External Entities (XXE)",
+                tag: "Attribut standalone XML",
+                question: "Dans la déclaration d'en-tête <?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"no\"?>, que signifie standalone=\"no\" ?",
+                options: [
+                    "Que le document XML fait appel à des déclarations ou entités externes (il n'est pas autonome).",
+                    "Que le document XML est interdit d'accès sur le réseau.",
+                    "Que le parseur doit ignorer toutes les balises.",
+                    "Que le document est écrit en HTML4."
+                ],
+                correct: 0,
+                explanation: "standalone=\"yes\" indique qu'il n'y a aucune dépendance externe ; standalone=\"no\" signale la présence de dépendances vers des entités ou DTD externes (p. 4)."
+            },
+
+            // =========================================================================
+            // CHAPITRE 5 & 6 : Tests de vulnérabilité & Analyse de risque (10 questions)
+            // =========================================================================
+            {
+                id: 46,
+                theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
+                tag: "Statique vs Dynamique",
+                question: "Quelle différence oppose une technique de test statique (SAST / revue de code) à une technique de test dynamique (DAST / pentest / scanner web) ?",
+                options: [
+                    "Le test statique analyse le code source/binaire sans exécuter l'application, tandis que le test dynamique exécute l'application en lui envoyant des vecteurs d'attaque.",
+                    "Le test statique ne s'applique qu'aux serveurs éteints et le test dynamique aux câbles réseau.",
+                    "Le test dynamique ne détecte jamais le XSS, alors que le test statique détecte 100 % des failles.",
+                    "Le test statique est illégal en France."
+                ],
+                correct: 0,
+                explanation: "Typologie du Chapitre 5 (p. 3) : Statique = analyse du code sans exécution (revue de code, SAST) ; Dynamique = exécution du système avec injection de vecteurs (pentest manuel, scanners web DAST)."
+            },
+            {
+                id: 47,
+                theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
+                tag: "Faux positif vs Faux négatif",
+                question: "Dans le vocabulaire des scanners de vulnérabilités, qu'est-ce qu'un « faux négatif » (false-negative) ?",
+                options: [
+                    "Une alerte déclenchée par le scanner sur une faille qui n'existe pas en réalité.",
+                    "L'absence de détection d'une vulnérabilité pourtant bien réelle et présente dans l'application.",
+                    "Un test de pénétration réalisé sans autorisation écrite.",
+                    "Une attaque par déni de service."
+                ],
+                correct: 1,
+                explanation: "Faux négatif = le scanner rate une vraie faille (danger silencieux). Faux positif = fausse alerte sur un comportement sain (p. 5)."
+            },
+            {
+                id: 48,
+                theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
+                tag: "Terminologie Pentest",
+                question: "Quel est le rôle d'un « Crawler » (ou « Spider ») lors d'un audit de sécurité d'une application web ?",
+                options: [
+                    "Parcourir automatiquement les liens et formulaires de l'application pour en dresser la cartographie complète des pages et points d'entrée.",
+                    "Chiffrer la base de données MySQL.",
+                    "Bloquer les adresses IP malveillantes au niveau du pare-feu.",
+                    "Générer des certificats SSL."
+                ],
+                correct: 0,
+                explanation: "Un crawler/spider explore l'arborescence de l'application web afin d'identifier toutes les URL et tous les points d'entrée utilisateur avant la phase de scan/injection (p. 5 & 9)."
+            },
+            {
+                id: 49,
+                theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
+                tag: "Fuzzing & Proxy intrusif",
+                question: "Quelle technique consiste à envoyer massivement des données aléatoires, malformées ou corrompues dans les entrées d'un programme afin de provoquer des comportements inattendus ou des plantages ?",
+                options: [
+                    "Le Fuzzing",
+                    "Le Responsible Disclosure",
+                    "Le Single Sign-On (SAML)",
+                    "L'URL Rewriting"
+                ],
+                correct: 0,
+                explanation: "Le Fuzzing (p. 5 & 12) injecte massivement des données corrompues/aléatoires pour tester la robustesse d'une application face aux entrées imprévues."
+            },
+            {
+                id: 50,
+                theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
+                tag: "Méthodologie Pentest",
+                question: "Quelle est la 6e et dernière phase d'une campagne professionnelle de test de pénétration (pentest) juste après la rédaction du rapport ?",
+                options: [
+                    "Le nettoyage : effacer toutes les traces, fichiers et comptes de test créés durant l'audit afin de remettre le système dans son état initial.",
+                    "La revente des vulnérabilités sur un forum public.",
+                    "La suppression de la base de données de production.",
+                    "L'installation permanente d'un botnet."
+                ],
+                correct: 0,
+                explanation: "Les 6 phases du pentest (p. 6-9) : 1. Planification/Préparation -> 2. Analyse de risque & collecte d'info -> 3. Détection -> 4. Exploitation -> 5. Rapport -> 6. Nettoyage."
+            },
+            {
+                id: 51,
+                theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
+                tag: "Trigramme DICT / CIA",
+                question: "Que signifient les lettres du trigramme français DICT (équivalent enrichi de la triade anglo-saxonne CIA) en sécurité des systèmes d'information ?",
+                options: [
+                    "Disponibilité, Intégrité, Confidentialité, Traçabilité (preuves/audit).",
+                    "Détection, Intrusion, Cryptographie, Téléchargement.",
+                    "Données, Internet, Contrôleur, Terminal.",
+                    "Déni, Injection, Cookie, Token."
+                ],
+                correct: 0,
+                explanation: "DICT = Disponibilité, Intégrité, Confidentialité et Traçabilité (CIA = Confidentiality, Integrity, Availability en anglais, Chap. 6 p. 3)."
+            },
+            {
+                id: 52,
+                theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
+                tag: "Méthodes d'analyse de risque",
+                question: "Quelle méthode qualitative d'analyse de risque est soutenue et recommandée par l'ANSSI en France, en complément de la norme ISO 27005 ?",
+                options: [
+                    "EBIOS RM (EBIOS Risk Manager) ainsi que MéHARi.",
+                    "Billion Laughs.",
+                    "WebGoat.",
+                    "ARP Spoofing."
+                ],
+                correct: 0,
+                explanation: "Le Chapitre 6 (p. 6 & 13) cite la norme ISO 27005 et les méthodes qualitatives EBIOS RM (soutenue par l'ANSSI) et MéHARi."
+            },
+            {
+                id: 53,
+                theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
+                tag: "Grille de mesure",
+                question: "Pourquoi le cours recommande-t-il vivement d'utiliser une échelle à nombre PAIR de niveaux (ex. 4 niveaux : 1 à 4) plutôt qu'impair lors d'une analyse de risque ?",
+                options: [
+                    "Parce que sur une échelle impaire, l'être humain a tendance à choisir par défaut la valeur médiane (refuge), ce qui fausse l'évaluation.",
+                    "Parce que les matrices carrées n'existent qu'en dimension paire.",
+                    "Parce que la norme ISO 27005 interdit le chiffre 3.",
+                    "Parce que le calcul de criticité ne fonctionne pas avec des nombres impairs."
+                ],
+                correct: 0,
+                explanation: "Astuce méthodologique du Chapitre 6 (p. 6) : éviter le biais de tendance centrale où l'évaluateur se réfugie sur le niveau moyen d'une échelle impaire."
+            },
+            {
+                id: 54,
+                theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
+                tag: "Options de traitement",
+                question: "Quelles sont les 4 options possibles de traitement d'un risque identifié dans le processus ISO 27005 ?",
+                options: [
+                    "La réduction (mesures de sécurité), le maintien (acceptation en l'état), le refus (arrêter l'activité risquée) et le partage/transfert (ex. assurance, sous-traitance).",
+                    "Le sniffing, le spoofing, le fuzzing et le crawling.",
+                    "Le XSS, la SQLi, le CSRF et le XXE.",
+                    "La défiguration, la répudiation, le déni de service et le vol."
+                ],
+                correct: 0,
+                explanation: "Les 4 options officielles de traitement du risque (Chap. 6 p. 4) : Réduction, Maintien, Refus, Partage (ou transfert)."
+            },
+            {
+                id: 55,
+                theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
+                tag: "Risque brut vs Risque résiduel",
+                question: "Qu'appelle-t-on le « risque résiduel » en gestion des risques ?",
+                options: [
+                    "Le niveau de risque qui subsiste APRÈS la mise en œuvre efficace du plan de traitement des risques, et qui doit être formellement accepté par le porteur du risque.",
+                    "Le risque initial avant toute mesure de sécurité (risque brut).",
+                    "Un risque dont la probabilité est strictement égale à 0 %.",
+                    "L'ensemble des logs effacés après un pentest."
+                ],
+                correct: 0,
+                explanation: "Risque brut = avant mesures de sécurité. Risque résiduel = risque restant une fois les mesures appliquées, qui doit être validé/accepté par le propriétaire du risque (Chap. 6 p. 4 & 9)."
+            }
+        ];
+
+        // Copie de travail (permet le mélange aléatoire comme sur Moodle)
+        let workingQuestions = cloneQuestions(BASE_QUESTIONS);
+        let userAnswers = {}; // { questionId: selectedOptionIndex }
+        let activeTheme = "ALL";
+
+        // État du chronomètre (30 minutes = 1800 secondes)
+        const EXAM_DURATION_SEC = 30 * 60;
+        let remainingSeconds = EXAM_DURATION_SEC;
+        let timerInterval = null;
+        let isTimerRunning = false;
+        let isTimeExpired = false;
+
+        const THEMES = ["ALL", ...new Set(BASE_QUESTIONS.map(q => q.theme))];
+
+        function cloneQuestions(list) {
+            return list.map(q => ({
+                ...q,
+                options: [...q.options]
+            }));
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("total-count").textContent = workingQuestions.length;
+            renderThemeFilters();
+            renderQuestions();
+            updateHeaderStats();
+
+            document.getElementById("btn-toggle-timer").addEventListener("click", toggleTimer);
+            document.getElementById("btn-shuffle-exam").addEventListener("click", startMoodleSimulation);
+            document.getElementById("btn-reset").addEventListener("click", resetQuiz);
+            document.getElementById("btn-show-summary").addEventListener("click", toggleSummary);
+            document.getElementById("btn-close-summary").addEventListener("click", () => {
+                document.getElementById("summary-panel").classList.add("hidden");
+            });
+            document.getElementById("btn-timeout-bilan").addEventListener("click", () => {
+                renderSummary();
+                document.getElementById("summary-panel").classList.remove("hidden");
+            });
+        });
+
+        // Gestion du chronomètre 30 minutes
+        function toggleTimer() {
+            if (isTimeExpired) return;
+            if (isTimerRunning) {
+                pauseTimer();
+            } else {
+                startTimer();
+            }
+        }
+
+        function startTimer() {
+            if (isTimerRunning || isTimeExpired) return;
+            isTimerRunning = true;
+            const btn = document.getElementById("btn-toggle-timer");
+            btn.textContent = "Pause";
+            btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white transition";
+
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                updateTimerDisplay();
+
+                if (remainingSeconds <= 0) {
+                    remainingSeconds = 0;
+                    updateTimerDisplay();
+                    handleTimeExpired();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            const btn = document.getElementById("btn-toggle-timer");
+            btn.textContent = "Reprendre";
+            btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition";
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(remainingSeconds / 60);
+            const secs = remainingSeconds % 60;
+            const display = document.getElementById("timer-display");
+            display.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+            if (remainingSeconds <= 300) {
+                display.classList.remove("text-amber-400");
+                display.classList.add("text-rose-400");
+            } else {
+                display.classList.remove("text-rose-400");
+                display.classList.add("text-amber-400");
+            }
+        }
+
+        function handleTimeExpired() {
+            pauseTimer();
+            isTimeExpired = true;
+            const btn = document.getElementById("btn-toggle-timer");
+            btn.textContent = "Terminé";
+            btn.disabled = true;
+
+            const stats = computeStats();
+            document.getElementById("timeout-summary").textContent =
+                `Tu as répondu à ${stats.answered} question(s) sur ${workingQuestions.length}. Note obtenue : ${stats.grade20} / 20 (${stats.grade20 >= 10 ? "Seuil de réussite atteint !" : "En dessous du seuil de 10/20"}).`;
+            document.getElementById("timeout-banner").classList.remove("hidden");
+            renderQuestions();
+        }
+
+        // Simulation exacte Moodle : mélange des questions et des réponses + chrono 30:00
+        function startMoodleSimulation() {
+            pauseTimer();
+            isTimeExpired = false;
+            remainingSeconds = EXAM_DURATION_SEC;
+            updateTimerDisplay();
+
+            const btn = document.getElementById("btn-toggle-timer");
+            btn.disabled = false;
+            btn.textContent = "Démarrer";
+
+            document.getElementById("timeout-banner").classList.add("hidden");
+            document.getElementById("summary-panel").classList.add("hidden");
+
+            userAnswers = {};
+            activeTheme = "ALL";
+
+            // Mélange Fisher-Yates des questions et des options de chaque question
+            const shuffled = cloneQuestions(BASE_QUESTIONS);
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            shuffled.forEach(q => {
+                const correctText = q.options[q.correct];
+                for (let i = q.options.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+                }
+                q.correct = q.options.indexOf(correctText);
+            });
+
+            workingQuestions = shuffled;
+            renderThemeFilters();
+            renderQuestions();
+            updateHeaderStats();
+            startTimer();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Filtres par chapitre
+        function renderThemeFilters() {
+            const container = document.getElementById("theme-filters");
+            container.innerHTML = "";
+
+            THEMES.forEach(theme => {
+                const isSelected = activeTheme === theme;
+                const count = theme === "ALL"
+                    ? workingQuestions.length
+                    : workingQuestions.filter(q => q.theme === theme).length;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = isSelected
+                    ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-sm transition"
+                    : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+                btn.textContent = theme === "ALL" ? `Tout (${count})` : `${theme} (${count})`;
+                btn.addEventListener("click", () => {
+                    activeTheme = theme;
+                    renderThemeFilters();
+                    renderQuestions();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        // Rendu des cartes de questions
+        function renderQuestions() {
+            const container = document.getElementById("questions-container");
+            container.innerHTML = "";
+
+            const filtered = activeTheme === "ALL"
+                ? workingQuestions
+                : workingQuestions.filter(q => q.theme === activeTheme);
+
+            filtered.forEach((q, displayIdx) => {
+                const answeredIndex = userAnswers[q.id];
+                const isAnswered = answeredIndex !== undefined;
+                const isCorrect = isAnswered && answeredIndex === q.correct;
+                const isLocked = isAnswered || isTimeExpired;
+
+                const card = document.createElement("article");
+                card.className = "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition";
+
+                const headerHtml = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-bold">
+                                ${displayIdx + 1}
+                            </span>
+                            <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-100">
+                                ${q.theme}
+                            </span>
+                            <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                ${q.tag}
+                            </span>
+                        </div>
+                        ${isAnswered ? `
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                ${isCorrect ? '✓ Bonne réponse' : '✕ À retenir'}
+                            </span>
+                        ` : ''}
+                    </div>
+                    <h3 class="text-base sm:text-lg font-semibold text-slate-900 leading-snug mb-4">
+                        ${escapeHtml(q.question)}
+                    </h3>
+                `;
+
+                const optionsContainer = document.createElement("div");
+                optionsContainer.className = "space-y-2.5";
+                const letters = ["A", "B", "C", "D"];
+
+                q.options.forEach((optText, idx) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.disabled = isLocked;
+
+                    let btnClasses = "w-full text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-3 ";
+                    let badgeClasses = "shrink-0 w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold border ";
+
+                    if (!isAnswered && !isTimeExpired) {
+                        btnClasses += "border-slate-200 hover:border-rose-400 hover:bg-rose-50/50 text-slate-700 cursor-pointer";
+                        badgeClasses += "border-slate-300 bg-slate-50 text-slate-600";
+                    } else if (idx === q.correct) {
+                        btnClasses += "border-emerald-500 bg-emerald-50/80 text-emerald-950 font-medium";
+                        badgeClasses += "border-emerald-600 bg-emerald-600 text-white";
+                    } else if (idx === answeredIndex && idx !== q.correct) {
+                        btnClasses += "border-rose-400 bg-rose-50/80 text-rose-950";
+                        badgeClasses += "border-rose-500 bg-rose-500 text-white";
+                    } else {
+                        btnClasses += "border-slate-100 bg-slate-50/50 text-slate-400";
+                        badgeClasses += "border-slate-200 bg-white text-slate-400";
+                    }
+
+                    btn.className = btnClasses;
+                    btn.innerHTML = `
+                        <span class="${badgeClasses}">${letters[idx]}</span>
+                        <span class="leading-relaxed">${escapeHtml(optText)}</span>
+                    `;
+
+                    if (!isLocked) {
+                        btn.addEventListener("click", () => handleAnswer(q.id, idx));
+                    }
+                    optionsContainer.appendChild(btn);
+                });
+
+                card.innerHTML = headerHtml;
+                card.appendChild(optionsContainer);
+
+                if (isAnswered) {
+                    const expDiv = document.createElement("div");
+                    expDiv.className = `mt-4 p-4 rounded-xl border text-sm leading-relaxed ${
+                        isCorrect
+                            ? "bg-emerald-50/70 border-emerald-200 text-emerald-900"
+                            : "bg-amber-50/80 border-amber-200 text-amber-950"
+                    }`;
+                    expDiv.innerHTML = `
+                        <div class="font-bold mb-1">
+                            ${isCorrect ? "💡 Point validé :" : "📘 Explication du cours :"}
+                        </div>
+                        <p>${escapeHtml(q.explanation)}</p>
+                    `;
+                    card.appendChild(expDiv);
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        function handleAnswer(questionId, optionIndex) {
+            if (isTimeExpired) return;
+            userAnswers[questionId] = optionIndex;
+            updateHeaderStats();
+            renderQuestions();
+            if (!document.getElementById("summary-panel").classList.contains("hidden")) {
+                renderSummary();
+            }
+        }
+
+        function computeStats() {
+            const answeredIds = Object.keys(userAnswers).map(Number);
+            let score = 0;
+            answeredIds.forEach(id => {
+                const q = workingQuestions.find(item => item.id === id);
+                if (q && userAnswers[id] === q.correct) score++;
+            });
+            const grade20 = ((score / workingQuestions.length) * 20).toFixed(1);
+            return {
+                answered: answeredIds.length,
+                score,
+                grade20: Number(grade20)
+            };
+        }
+
+        function updateHeaderStats() {
+            const stats = computeStats();
+            document.getElementById("answered-count").textContent = stats.answered;
+            document.getElementById("grade-20").textContent = stats.grade20.toFixed(1);
+
+            const pct = Math.round((stats.answered / workingQuestions.length) * 100);
+            document.getElementById("progress-bar").style.width = `${pct}%`;
+        }
+
+        function toggleSummary() {
+            const panel = document.getElementById("summary-panel");
+            if (panel.classList.contains("hidden")) {
+                renderSummary();
+                panel.classList.remove("hidden");
+                panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            } else {
+                panel.classList.add("hidden");
+            }
+        }
+
+        function renderSummary() {
+            const stats = computeStats();
+            const pctAnswered = stats.answered > 0 ? Math.round((stats.score / stats.answered) * 100) : 0;
+
+            document.getElementById("summary-subtitle").textContent =
+                `Score actuel : ${stats.score} / ${workingQuestions.length} bonnes réponses (Note : ${stats.grade20.toFixed(1)} / 20 — ${pctAnswered} % sur les questions traitées).`;
+
+            const breakdownEl = document.getElementById("theme-breakdown");
+            breakdownEl.innerHTML = "";
+
+            const chapters = THEMES.filter(t => t !== "ALL");
+            let weakestChapter = null;
+            let lowestRate = 101;
+
+            chapters.forEach(chap => {
+                const chapQuestions = workingQuestions.filter(q => q.theme === chap);
+                const chapAnswered = chapQuestions.filter(q => userAnswers[q.id] !== undefined);
+                const chapCorrect = chapAnswered.filter(q => userAnswers[q.id] === q.correct);
+                const rate = chapAnswered.length > 0 ? Math.round((chapCorrect.length / chapAnswered.length) * 100) : null;
+
+                if (rate !== null && rate < lowestRate) {
+                    lowestRate = rate;
+                    weakestChapter = chap;
+                }
+
+                const box = document.createElement("div");
+                box.className = "p-3.5 rounded-xl border border-slate-200 bg-slate-50";
+                box.innerHTML = `
+                    <div class="text-xs font-bold text-slate-700 truncate">${chap}</div>
+                    <div class="flex items-baseline justify-between mt-1.5">
+                        <span class="text-base font-extrabold text-slate-900">${chapCorrect.length} / ${chapQuestions.length}</span>
+                        <span class="text-xs font-semibold ${rate === null ? 'text-slate-400' : rate >= 70 ? 'text-emerald-600' : 'text-amber-600'}">
+                            ${rate === null ? 'Non commencé' : rate + ' %'}
+                        </span>
+                    </div>
+                `;
+                breakdownEl.appendChild(box);
+            });
+
+            const adviceEl = document.getElementById("review-advice");
+            if (stats.answered === 0) {
+                adviceEl.innerHTML = "<strong>Conseil examen (55 questions / 30 min = ~32 sec par question) :</strong> Utilise le bouton <em>Mode Examen Moodle</em> pour t'entraîner en conditions réelles avec mélange aléatoire et chronomètre.";
+            } else if (weakestChapter && lowestRate < 75) {
+                adviceEl.innerHTML = `<strong>Chapitre prioritaire à retravailler :</strong> <strong>${weakestChapter}</strong> (${lowestRate} % de réussite). Filtre ce chapitre ci-dessus pour ancrer les automatismes avant le jour J.`;
+            } else {
+                adviceEl.innerHTML = `<strong>Très solide (${stats.grade20.toFixed(1)}/20) !</strong> Tu as les bons réflexes rapides pour répondre sans fouiller dans tes PDF pendant les 30 minutes de l'examen.`;
+            }
+        }
+
+        function resetQuiz() {
+            pauseTimer();
+            isTimeExpired = false;
+            remainingSeconds = EXAM_DURATION_SEC;
+            updateTimerDisplay();
+
+            const btn = document.getElementById("btn-toggle-timer");
+            btn.disabled = false;
+            btn.textContent = "Démarrer";
+
+            userAnswers = {};
+            workingQuestions = cloneQuestions(BASE_QUESTIONS);
+            activeTheme = "ALL";
+
+            document.getElementById("timeout-banner").classList.add("hidden");
+            document.getElementById("summary-panel").classList.add("hidden");
+
+            renderThemeFilters();
+            renderQuestions();
+            updateHeaderStats();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
