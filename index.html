@@ -146,12 +146,12 @@
     <!-- Pied de page -->
     <footer class="bg-white border-t border-slate-200 py-5 mt-12">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <p>Support de révision — Cybersécurité Master 2 I2A (Chapitres 1 à 6 • Référentiels OWASP, MITRE CVE/CWE/CAPEC, ISO 27005)</p>
-            <p class="font-medium text-slate-600">Seuil de réussite examen : 10,0 / 20</p>
+            <p>Support de révision — Module Cybersécurité &amp; Sécurité des Applications Web (Master 2 I2A)</p>
+            <p class="font-medium text-slate-600">Seuil de réussite Moodle : 10,0 / 20 • 30 minutes</p>
         </div>
     </footer>
 
-    <!-- Banque de 55 questions + logique chronométrée & mélange aléatoire -->
+    <!-- Banque de 55 questions calibrées (longueurs homogènes & distracteurs crédibles) -->
     <script>
         const BASE_QUESTIONS = [
             // =========================================================================
@@ -161,211 +161,211 @@
                 id: 1,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Terminologie ANSSI",
-                question: "Quelle est la distinction exacte entre une « menace », une « vulnérabilité » et un « risque » selon la terminologie du cours (ANSSI) ?",
+                question: "Selon la terminologie de l'ANSSI présentée dans le Chapitre 1, quelle proposition distingue correctement menace, vulnérabilité et risque ?",
                 options: [
-                    "Une menace est une violation potentielle de la sécurité ; une vulnérabilité est une faille/faute dans le système ; un risque est la combinaison de la probabilité d'occurrence et de la gravité des conséquences.",
-                    "Une menace est un logiciel antivirus ; une vulnérabilité est un pare-feu ; un risque est une attaque déjà réussie.",
-                    "Une menace et une vulnérabilité sont synonymes ; le risque désigne uniquement le coût financier d'un serveur.",
-                    "Une vulnérabilité est toujours causée par un hacker externe, jamais par une erreur de configuration."
+                    "La menace est une faille technique dans le code ; la vulnérabilité est une attaque en cours ; le risque est le coût financier d'une indisponibilité.",
+                    "La menace est une violation potentielle de la sécurité ; la vulnérabilité est une faute de conception ou de configuration ; le risque combine probabilité et gravité.",
+                    "La menace désigne l'attaquant externe ; la vulnérabilité est l'absence d'antivirus ; le risque correspond uniquement aux attaques de type zero-day.",
+                    "La menace est une intrusion avérée dans un STAD ; la vulnérabilité est la perte de confidentialité ; le risque est l'impact juridique d'une fuite."
                 ],
-                correct: 0,
-                explanation: "Définitions clés du Chapitre 1 (p. 6 & 39) : Menace = violation potentielle ; Vulnérabilité = faille de conception/réalisation/configuration ; Risque (Criticité) = Gravité × Probabilité."
+                correct: 1,
+                explanation: "Terminologie officielle (Chap. 1 p. 6 & 39) : Menace = violation potentielle de la sécurité ; Vulnérabilité = faute dans les spécifications, la conception, la réalisation ou la configuration ; Risque = Probabilité × Gravité."
             },
             {
                 id: 2,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Vulnérabilité Zero-Day",
-                question: "Qu'appelle-t-on une vulnérabilité « zero-day » ?",
+                question: "Qu'est-ce qui caractérise précisément une vulnérabilité dite « zero-day » ?",
                 options: [
-                    "Une faille qui n'est exploitable que pendant 24 heures après l'installation d'un logiciel.",
-                    "Une faille exploitable par des attaquants pour laquelle il n'existe encore aucun correctif (patch) ni protection officielle.",
-                    "Une vulnérabilité dont le score CVSS est égal à 0,0.",
-                    "Une attaque par déni de service lancée le premier jour de l'année."
+                    "Une faille déjà référencée dans la base CVE depuis plus de six mois mais non encore corrigée par les administrateurs.",
+                    "Une faille critique dont le score CVSS de base est inférieur à 3,0 et qui ne nécessite aucune authentification.",
+                    "Une faille exploitable par des attaquants alors qu'aucun correctif ni mesure de protection officielle n'est encore disponible.",
+                    "Une vulnérabilité liée exclusivement aux protocoles sans chiffrement tels que Telnet, FTP et HTTP."
                 ],
-                correct: 1,
-                explanation: "Une vulnérabilité zero-day est une faille découverte et exploitable avant même que l'éditeur n'ait publié un correctif (0 jour pour se préparer)."
+                correct: 2,
+                explanation: "Une faille zero-day (Chap. 1 p. 6) est une vulnérabilité exploitable avant qu'un patch ou programme de protection ne soit publié par l'éditeur."
             },
             {
                 id: 3,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Failles historiques",
-                question: "Quelle faille critique découverte en 2021 dans une bibliothèque de journalisation Java/J2EE permet d'exécuter du code arbitraire à distance sans authentification ?",
+                question: "Quelle est la particularité technique de la faille critique « Apache Log4j » découverte en 2021 ?",
                 options: [
-                    "Shellshock (faille du shell Unix Bash de 2014)",
-                    "Apache Log4j (CVE-2021-44228)",
-                    "Samy Worm (attaque XSS sur MySpace en 2005)",
-                    "Beast (backdoor sur Windows XP en 2002)"
+                    "Elle affecte l'interpréteur de commandes Unix Bash lors de la transmission de variables d'environnement.",
+                    "Elle touche une bibliothèque Java de journalisation et permet l'exécution de code arbitraire à distance sans authentification.",
+                    "Elle exploite un débordement d'entités XML internes pour saturer la mémoire vive des serveurs SOAP.",
+                    "Elle repose sur une faille du protocole Windows DCOM RPC utilisée par le ver Blaster."
                 ],
                 correct: 1,
-                explanation: "La faille Log4j (2021) affecte la bibliothèque Java de logging Apache log4j et permet une exécution de code à distance (RCE) sans authentification, souvent masquée dans des sous-programmes."
+                explanation: "Log4j (Chap. 1 p. 4) est une bibliothèque de journalisation Java/J2EE très répandue (souvent appelée en sous-programme) permettant une RCE sans authentification."
             },
             {
                 id: 4,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Malwares",
-                question: "Quelle différence distingue un ver informatique (Worm) d'un virus classique ?",
+                question: "Sur le plan de leur mécanisme de propagation, qu'est-ce qui distingue un ver (Worm) d'un virus informatique ?",
                 options: [
-                    "Le virus se propage seul sur le réseau sans aucun fichier, tandis que le ver a besoin d'une clé USB.",
-                    "Le virus se greffe à un programme hôte pour se reproduire, alors que le ver se propage de manière autonome à travers le réseau sans programme hôte.",
-                    "Le ver ne chiffre que des images, alors que le virus ne touche que les routeurs.",
-                    "Il n'y a aucune différence : les deux nécessitent obligatoirement un fichier Word avec macro."
+                    "Le virus chiffre systématiquement les fichiers de la victime contre rançon, tandis que le ver se limite à l'affichage de publicités.",
+                    "Le virus nécessite un programme ou fichier hôte pour se reproduire, alors que le ver se propage de façon autonome à travers le réseau.",
+                    "Le ver ne peut infecter que les secteurs de démarrage (boot), tandis que le virus cible exclusivement les navigateurs web.",
+                    "Le ver est toujours installé manuellement via une clé USB, alors que le virus utilise uniquement le protocole ARP."
                 ],
                 correct: 1,
-                explanation: "Un virus a besoin d'un programme/fichier hôte bénin auquel il se greffe ; un ver (ex. Code Red, Blaster, I Love You) se propage tout seul via le réseau en exploitant des failles ou carnets d'adresses."
+                explanation: "Un virus se greffe à un programme hôte (exécutable, macro, secteur boot), tandis qu'un ver (ex. Code Red, Blaster, I Love You) se propage seul sur le réseau sans hôte (Chap. 1 p. 22-23)."
             },
             {
                 id: 5,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Malwares",
-                question: "Quel logiciel malveillant chiffre les données d'une machine cible (souvent après les avoir exfiltrées) afin d'exiger une rançon en échange de la clé de déchiffrement ?",
+                question: "Outre le chiffrement des fichiers et la demande de rançon, quelle pratique accompagne très fréquemment les attaques modernes par ransomware ?",
                 options: [
-                    "Un Adware (publiciel)",
-                    "Un Ransomware (rançongiciel)",
-                    "Un Browser Hijacker (pirate de navigateur)",
-                    "Un Sniffer réseau (comme Wireshark)"
+                    "La désactivation définitive des cartes réseau afin d'empêcher tout paiement en cryptomonnaie.",
+                    "L'exfiltration préalable des données sensibles avant chiffrement afin d'exercer un chantage à la publication.",
+                    "La publication automatique du code source du ransomware dans la base publique MITRE CAPEC.",
+                    "Le remplacement du noyau Linux par un serveur LDAP embarqué."
                 ],
                 correct: 1,
-                explanation: "Le ransomware (rançongiciel, ex. WannaCry, LockBit, REvil) chiffre les fichiers de la victime et exige une rançon, souvent couplé à une exfiltration préalable (double extorsion)."
+                explanation: "Comme indiqué dans le Chapitre 1 (p. 19), les ransomwares associent le plus souvent une exfiltration des données avant chiffrement (double extorsion), et parfois les données restent irrécupérables même après paiement."
             },
             {
                 id: 6,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Profils de Hackers",
-                question: "Comment qualifie-t-on un chercheur en sécurité qui découvre une faille, en informe l'entreprise, mais installe en parallèle une backdoor ou revend des données confidentielles aux concurrents ?",
+                question: "Comment le cours définit-il le profil d'un « Grey Hat » (chapeau gris) ?",
                 options: [
-                    "Un White Hat (chapeau blanc)",
-                    "Un Grey Hat (chapeau gris)",
-                    "Un Script Kiddie",
-                    "Un administrateur LDAP"
+                    "Un chercheur mandaté sous contrat par une entreprise dans le cadre d'un programme officiel de Bug Bounty.",
+                    "Un attaquant agissant uniquement pour des motivations idéologiques ou politiques sans rechercher de gain financier.",
+                    "Un profil hybride pouvant signaler une faille à une organisation tout en conservant une backdoor ou en monnayant des données confidentielles.",
+                    "Un ingénieur réseau chargé de configurer les règles de filtrage d'un pare-feu applicatif (WAF)."
                 ],
-                correct: 1,
-                explanation: "Le cours (p. 45-47) distingue : White Hat (éthique, autorisé, Bug Bounty), Black Hat / cracker (malveillant) et Grey Hat (intermédiaire : peut signaler la faille mais poser une backdoor ou monnayer des données)."
+                correct: 2,
+                explanation: "Le Grey Hat (Chap. 1 p. 47) se situe entre le White Hat et le Black Hat : il peut avertir l'entreprise d'une faille tout en installant une porte dérobée ou en vendant des informations."
             },
             {
                 id: 7,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Code Pénal (Art. 323-1)",
-                question: "En droit français (Article 323-1 du Code Pénal), que punit la loi concernant les Systèmes de Traitement Automatisé de Données (STAD) ?",
+                question: "Que prévoit l'article 323-1 du Code Pénal français concernant les atteintes aux Systèmes de Traitement Automatisé de Données (STAD) ?",
                 options: [
-                    "Uniquement le vol physique d'un ordinateur portable dans un train.",
-                    "Le simple fait d'accéder ou de se maintenir frauduleusement dans tout ou partie d'un STAD (2 ans d'emprisonnement et 60 000 € d'amende, aggravé s'il y a suppression/modification ou système de l'État).",
-                    "Uniquement les attaques qui causent une perte financière supérieure à 1 million d'euros.",
-                    "Rien tant que le pirate n'a pas modifié la page d'accueil du site."
+                    "L'accès ou le maintien frauduleux dans tout ou partie d'un STAD est puni de 2 ans d'emprisonnement et 60 000 € d'amende, même sans altération des données.",
+                    "Seule la suppression ou la modification effective de données personnelles constitue un délit pénal en France.",
+                    "Le test d'intrusion sans autorisation est légal dès lors que le chercheur applique une divulgation coordonnée.",
+                    "Les peines sont identiques que le système visé appartienne à une entreprise privée ou à l'État."
                 ],
-                correct: 1,
-                explanation: "L'article 323-1 sanctionne dès l'accès ou le maintien frauduleux dans un STAD (même sans dégât matériel), et l'art. 323-3-1 punit la détention/mise à disposition d'outils d'attaque sans motif légitime."
+                correct: 0,
+                explanation: "L'article 323-1 punit dès l'accès ou le maintien frauduleux (2 ans / 60 000 €), porte la peine à 3 ans / 100 000 € en cas d'altération, et aggrave encore la sanction (5 ans / 150 000 €) si le STAD est mis en œuvre par l'État (Chap. 1 p. 50)."
             },
             {
                 id: 8,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Attaques Réseau",
-                question: "En quoi consiste une attaque par « ARP Spoofing » sur un réseau local (LAN) ?",
+                question: "Quel mécanisme réseau est détourné lors d'une attaque de type « ARP Spoofing » ?",
                 options: [
-                    "Inonder un serveur web avec des requêtes HTTP GET depuis un botnet mondial.",
-                    "Corrompre le cache ARP des machines locales avec de fausses associations adresse IP / adresse MAC afin d'intercepter le trafic (Man-in-the-Middle).",
-                    "Injecter une balise <script> dans le champ prénom d'un formulaire.",
-                    "Remplacer le fichier /etc/passwd par une entité XML externe."
+                    "Les numéros de séquence TCP lors de l'établissement de la poignée de main en trois temps (SYN/ACK).",
+                    "La table de correspondance locale associant les adresses IPv4 aux adresses physiques MAC sur un segment Ethernet.",
+                    "La résolution récursive des noms de domaine publics sur les serveurs DNS racines.",
+                    "L'entête HTTP 'Referer' transmis lors de la redirection entre deux domaines web."
                 ],
                 correct: 1,
-                explanation: "L'ARP Spoofing empoisonne les tables ARP (association IPv4 <-> adresse MAC au niveau liaison) pour détourner les trames vers la machine de l'attaquant (écoute / Man-in-the-Middle)."
+                explanation: "L'ARP Spoofing (Chap. 1 p. 70-71) corrompt le cache ARP (couples IPv4 / adresse MAC) des machines d'un réseau local pour détourner le trafic et mener une écoute Man-in-the-Middle."
             },
             {
                 id: 9,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Attaques Réseau",
-                question: "Quel est le principe d'une attaque réseau de type « Smurf » ?",
+                question: "Comment fonctionne une attaque par déni de service de type « Smurf » ?",
                 options: [
-                    "Envoyer un paquet broadcast avec l'adresse IP source usurpée de la victime vers un réseau intermédiaire qui sert d'amplificateur en renvoyant massivement des réponses à la victime (DoS).",
-                    "Installer un keylogger matériel entre le clavier et la tour du PC.",
-                    "Deviner le mot de passe d'un utilisateur par dictionnaire.",
-                    "Modifier le cookie de session dans le navigateur avec Burp Suite."
+                    "L'attaquant établit des milliers de connexions TCP semi-ouvertes sans jamais renvoyer le paquet ACK final.",
+                    "L'attaquant envoie une requête en broadcast en usurpant l'IP source de la victime afin qu'un réseau tiers amplifie et renvoie massivement les réponses vers cette victime.",
+                    "L'attaquant injecte un cookie de session volé dans l'entête HTTP pour déconnecter l'utilisateur légitime.",
+                    "L'attaquant modifie la table de routage BGP pour rediriger tout le trafic d'un pays vers un trou noir."
                 ],
-                correct: 0,
-                explanation: "L'attaque Smurf (p. 75) combine usurpation d'adresse IP (celle de la cible B) et diffusion vers un réseau amplificateur A qui submerge la cible B de réponses (déni de service)."
+                correct: 1,
+                explanation: "Dans une attaque Smurf (Chap. 1 p. 75), l'émetteur usurpe l'IP de la cible B et sollicite un réseau amplificateur A qui submerge B de réponses."
             },
             {
                 id: 10,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Référentiels MITRE",
-                question: "Quelle est la différence entre les trois référentiels du MITRE : CVE, CWE et CAPEC ?",
+                question: "Quelle articulation relie les trois référentiels maintenus par le MITRE : CVE, CWE et CAPEC ?",
                 options: [
-                    "CVE recense les vulnérabilités spécifiques connues (1 faille = 1 ID) ; CWE classe les faiblesses logicielles en amont (causes, ex. CWE-89 SQLi) ; CAPEC répertorie les patterns/scénarios d'attaque.",
-                    "CVE est un antivirus, CWE est un pare-feu applicatif et CAPEC est un protocole chiffré remplaçant HTTPS.",
-                    "CVE concerne uniquement Linux, CWE uniquement Windows et CAPEC uniquement Android.",
-                    "CVE est payant, CWE est réservé à l'armée et CAPEC est l'ancien nom de l'OWASP."
+                    "CVE classe les patrons d'attaque ; CWE recense les failles spécifiques d'un logiciel ; CAPEC attribue un score de gravité de 0 à 10.",
+                    "CVE identifie chaque vulnérabilité avérée ; CWE recense les faiblesses logicielles en amont ; CAPEC décrit les patrons et scénarios d'attaque.",
+                    "CVE concerne les failles réseau ; CWE concerne les failles matérielles ; CAPEC concerne uniquement les failles applicatives web.",
+                    "CVE est la base privée des éditeurs ; CWE est le scanner de vulnérabilités ; CAPEC est le pare-feu applicatif."
                 ],
-                correct: 0,
-                explanation: "À retenir absolument (p. 87-94) : CVE = dictionnaire des vulnérabilités avérées ; CWE = taxonomie des faiblesses/erreurs de code en amont ; CAPEC = catalogue des patrons d'attaque."
+                correct: 1,
+                explanation: "Référentiels MITRE (Chap. 1 p. 87-94) : CVE = vulnérabilité connue (ex. CVE-2018-19998) ; CWE = faiblesse en amont (ex. CWE-89 SQL Injection) ; CAPEC = patron d'attaque (ex. CAPEC-66)."
             },
             {
                 id: 11,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Score CVSS",
-                question: "Quels sont les trois groupes de métriques agrégés par le système de notation CVSS (Common Vulnerability Scoring System, noté de 0 à 10) ?",
+                question: "Quels sont les trois groupes de métriques combinés par le système de notation CVSS (Common Vulnerability Scoring System) ?",
                 options: [
-                    "Confidentialité, Intégrité et Disponibilité uniquement.",
-                    "Base Metric Group (complexité, vecteur, impact CIA), Temporal Metric Group (exploitabilité, niveau de correctif) et Environmental Metric Group (contexte propre à l'organisation).",
-                    "SQLi, XSS et CSRF.",
-                    "White Hat, Grey Hat et Black Hat."
+                    "Métrique de confidentialité, métrique d'intégrité et métrique de disponibilité.",
+                    "Métrique statique, métrique dynamique et métrique boîte-grise.",
+                    "Métrique de base (Base), métrique temporelle (Temporal) et métrique environnementale (Environmental).",
+                    "Métrique réseau, métrique système et métrique applicative."
                 ],
-                correct: 1,
-                explanation: "CVSS agrège 3 groupes : Base (caractéristiques intrinsèques), Temporal (évolution dans le temps : exploit disponible, patch) et Environmental (impact spécifique à l'environnement cible)."
+                correct: 2,
+                explanation: "Le score CVSS (Chap. 1 p. 89) agrège le Base Metric Group (complexité, vecteur, impacts CIA), le Temporal Metric Group (exploitabilité, patch) et l'Environmental Metric Group (contexte propre)."
             },
             {
                 id: 12,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Divulgation de failles",
-                question: "Parmi les trois modes de divulgation d'une vulnérabilité (Full disclosure, Responsible/Coordinated disclosure, Non-disclosure), lequel fait aujourd'hui consensus ?",
+                question: "Quelle pratique de divulgation d'une vulnérabilité consiste à informer d'abord l'organisation concernée et à attendre la publication d'un correctif avant toute communication publique ?",
                 options: [
-                    "Full disclosure : publier immédiatement l'exploit complet sur Internet avant tout correctif.",
-                    "Responsible / Coordinated disclosure : signaler d'abord la faille à l'éditeur concerné afin qu'il publie un patch avant la communication publique.",
-                    "Non-disclosure : revendre l'exploit sur le darknet.",
-                    "Supprimer toutes les traces dans les journaux système sans prévenir personne."
+                    "La divulgation complète immédiate (Full disclosure).",
+                    "La divulgation coordonnée ou responsable (Responsible / Coordinated disclosure).",
+                    "La non-divulgation définitive (Non-disclosure).",
+                    "L'audit en boîte noire sans rapport (Black-box fuzzing)."
                 ],
                 correct: 1,
-                explanation: "La divulgation coordonnée/responsable (Coordinated disclosure, p. 96-97) laisse à l'organisation le temps de développer et déployer un correctif avant de rendre la faille publique."
+                explanation: "La Responsible / Coordinated disclosure (Chap. 1 p. 96-97) laisse à l'éditeur le temps de développer et déployer un patch avant de publier les détails techniques."
             },
             {
                 id: 13,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Menaces & Propriétés",
-                question: "Lorsqu'un attaquant modifie l'apparence de la page d'accueil d'un site web pour afficher un message politique ou revendicatif, de quelle menace s'agit-il ?",
+                question: "Quelle menace consiste pour un acteur à nier avoir émis ou reçu un message ou participé à une transaction électronique ?",
                 options: [
-                    "La répudiation",
-                    "La défiguration (defacement)",
-                    "Le sniffage passif",
-                    "La fuite de mémoire (memory leak)"
+                    "La défiguration (defacement).",
+                    "La répudiation (atteinte à la non-répudiation / traçabilité).",
+                    "Le ralentissement de service (downtime).",
+                    "Le piratage de navigateur (browser hijacking)."
                 ],
                 correct: 1,
-                explanation: "La défiguration (defacement, p. 17) est une modification non autorisée de l'interface d'un site web (atteinte à l'intégrité et à l'image)."
+                explanation: "La répudiation (Chap. 1 p. 16) consiste à contester sa participation à un échange (ex. en effaçant les preuves d'émission ou de réception)."
             },
             {
                 id: 14,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Outils Réseau",
-                question: "Pourquoi l'utilisation d'un sniffer réseau (comme Wireshark ou Tcpdump) est-elle redoutable face à des protocoles comme HTTP, FTP ou Telnet ?",
+                question: "Quelle limitation majeure possède un analyseur de protocole passif (sniffer comme Wireshark ou Tcpdump) face au trafic réseau ?",
                 options: [
-                    "Parce que ces protocoles transmettent les données et identifiants en clair sur le réseau, contrairement à HTTPS, SFTP ou SSH.",
-                    "Parce que Wireshark casse instantanément le chiffrement AES-256 en temps réel.",
-                    "Parce que HTTP et Telnet désactivent le pare-feu du routeur.",
-                    "Parce que Wireshark modifie automatiquement le code source Java sur le serveur."
+                    "Il ne peut capturer que les paquets UDP et ignore totalement les segments TCP.",
+                    "Il lit en clair le contenu des protocoles non chiffrés (HTTP, FTP, Telnet), mais ne peut pas déchiffrer directement les flux protégés par SSH ou TLS/HTTPS.",
+                    "Il bloque automatiquement toutes les requêtes contenant des caractères spéciaux SQL.",
+                    "Il ne fonctionne que sur des réseaux sans fil Wi-Fi ouverts."
                 ],
-                correct: 0,
-                explanation: "HTTP, FTP et Telnet ne chiffrent pas les échanges : toute trame interceptée avec un analyseur de protocole dévoile en clair les mots de passe et identifiants de session."
+                correct: 1,
+                explanation: "Un sniffer inspecte les trames qui transitent : les protocoles en clair exposent leurs données, tandis que SSH et SSL/TLS chiffrent la charge utile (Chap. 1 p. 62)."
             },
             {
                 id: 15,
                 theme: "Chap. 1 : Menaces & Référentiels",
                 tag: "Digital Forensics",
-                question: "Qu'est-ce que l'investigation numérique (« Digital Forensics ») évoquée dans le Chapitre 1 ?",
+                question: "Sur quelle source d'information repose principalement l'investigation numérique (« Digital Forensics ») après une intrusion ?",
                 options: [
-                    "La recherche de preuves et d'empreintes numériques (notamment via l'analyse des fichiers de logs) suite à un incident de sécurité.",
-                    "Le chiffrement des disques durs avant de les vendre.",
-                    "L'envoi massif de courriels publicitaires non sollicités.",
-                    "La création d'une clé USB bootable Windows."
+                    "La corrélation des journaux d'événements (logs internes, pare-feu, fournisseur de services) et des empreintes numériques laissées sur le système.",
+                    "L'envoi d'un questionnaire de satisfaction aux utilisateurs de l'application.",
+                    "La recompilation complète du noyau du système d'exploitation.",
+                    "L'exécution d'un scanner de vulnérabilités en mode boîte noire."
                 ],
                 correct: 0,
-                explanation: "Le Digital Forensics consiste à collecter et analyser les traces numériques (journaux système, réseau, mémoire) pour identifier l'origine et le déroulement d'une intrusion (traces disponibles dans plus de 84 % des cas selon Verizon)."
+                explanation: "Le Digital Forensics (Chap. 1 p. 51) s'appuie sur les logs (disponibles dans plus de 84 % des incidents étudiés par Verizon) pour reconstituer l'intrusion."
             },
 
             // =========================================================================
@@ -375,169 +375,169 @@
                 id: 16,
                 theme: "Chap. 2 : XSS & Injections SQL",
                 tag: "Cause commune",
-                question: "Quelle est la cause racine commune aux vulnérabilités Cross-Site Scripting (XSS) et Injections SQL (SQLi) ?",
+                question: "Quel défaut de conception constitue la cause commune aux vulnérabilités Cross-Site Scripting (XSS) et Injections SQL (SQLi) ?",
                 options: [
-                    "L'absence de contrôle et de nettoyage (sanitisation) des données fournies par l'utilisateur avant leur utilisation.",
-                    "L'utilisation d'un certificat SSL expiré.",
-                    "Un serveur DNS mal configuré.",
-                    "L'absence de batterie de secours sur le serveur."
+                    "L'utilisation d'identifiants de session trop courts dans les cookies.",
+                    "L'absence de contrôle, de validation et de nettoyage (sanitisation) des données fournies par l'utilisateur avant leur intégration dans une sortie HTML ou une requête SQL.",
+                    "La désactivation du chiffrement SSL/TLS entre le client et le serveur web.",
+                    "L'autorisation des requêtes HTTP POST sur les formulaires d'authentification."
                 ],
-                correct: 0,
-                explanation: "Comme souligné en introduction du Chapitre 2 (p. 3), XSS et SQLi proviennent toutes deux d'un défaut de validation/sanitisation des entrées utilisateur."
+                correct: 1,
+                explanation: "XSS et SQLi résultent toutes deux de l'absence de sanitisation des entrées utilisateur (Chap. 2 p. 3 & 14) : l'une altère le code interprété par le navigateur, l'autre la requête SQL exécutée par le SGBD."
             },
             {
                 id: 17,
                 theme: "Chap. 2 : XSS & Injections SQL",
                 tag: "Mécanisme XSS",
-                question: "Où s'exécute le code malveillant lors d'une attaque Cross-Site Scripting (XSS) ?",
+                question: "Lors d'une attaque Cross-Site Scripting (XSS) réussie, dans quel environnement le script malveillant est-il exécuté ?",
                 options: [
-                    "Sur le serveur de base de données MySQL.",
-                    "Dans le navigateur web de la victime (côté client), avec accès complet au DOM et aux cookies accessibles en JavaScript.",
-                    "Dans le BIOS de la carte mère du serveur.",
-                    "Uniquement dans le pare-feu réseau."
+                    "Dans le moteur de base de données relationnelle du serveur.",
+                    "Dans le navigateur web de la victime, avec les privilèges de sa session (accès au DOM et aux cookies non protégés).",
+                    "Au niveau du serveur DNS hébergeant le nom de domaine du site.",
+                    "Dans le module d'authentification LDAP du réseau interne."
                 ],
                 correct: 1,
-                explanation: "Contrairement à l'injection SQL (qui vise le SGBD côté serveur), le XSS injecte un script (souvent JavaScript) qui est interprété par le navigateur de la victime."
+                explanation: "Une attaque XSS (Chap. 2 p. 5-6) injecte du code (souvent JavaScript) qui est interprété par le navigateur de la victime lors du rendu de la page."
             },
             {
                 id: 18,
                 theme: "Chap. 2 : XSS & Injections SQL",
                 tag: "XSS Reflected vs Stored",
-                question: "Quelle est la différence majeure entre un XSS non-persistant (reflected) et un XSS persistant (stored) ?",
+                question: "Qu'est-ce qui différencie un XSS persistant (stored) d'un XSS non-persistant (reflected) ?",
                 options: [
-                    "Le XSS reflected est stocké en base de données pour tous les visiteurs, tandis que le XSS stored ne fonctionne que dans l'URL.",
-                    "Le XSS reflected renvoie immédiatement le script via la requête HTTP (ex. paramètre d'URL envoyé par phishing), alors que le XSS stored est enregistré sur le serveur (ex. message de forum) et infecte tous les visiteurs de la page.",
-                    "Le XSS stored est inoffensif alors que le XSS reflected détruit le disque dur.",
-                    "Le XSS reflected n'utilise jamais JavaScript."
+                    "Le XSS persistant s'exécute uniquement côté serveur en PHP, alors que le XSS non-persistant s'exécute côté client.",
+                    "Le XSS persistant enregistre la charge utile sur le serveur (ex. forum, profil) pour infecter tout visiteur ultérieur, tandis que le XSS non-persistant renvoie immédiatement la donnée reçue dans la requête.",
+                    "Le XSS non-persistant ne nécessite jamais que la victime clique sur un lien piégé, contrairement au XSS persistant.",
+                    "Le XSS persistant est automatiquement bloqué par tous les navigateurs modernes, contrairement au XSS non-persistant."
                 ],
                 correct: 1,
-                explanation: "XSS non-persistant (reflected) = renvoyé immédiatement dans la réponse (nécessite de piéger la victime via un lien). XSS persistant (stored) = enregistré côté serveur (ex. profil, forum, commentaire) et exécuté chez chaque visiteur."
+                explanation: "XSS reflected = la donnée malicieuse est immédiatement réfléchie dans la réponse (nécessite du phishing pour faire cliquer la victime). XSS stored = stocké en base/fichier et servi à tous les visiteurs (Chap. 2 p. 8-9)."
             },
             {
                 id: 19,
                 theme: "Chap. 2 : XSS & Injections SQL",
                 tag: "Défense XSS",
-                question: "Pourquoi la sanitisation par « liste noire » (ex. supprimer la chaîne '<script>') est-elle déconseillée face aux attaques XSS ?",
+                question: "Pourquoi la sanitisation par « liste noire » (ex. supprimer la balise '<script>') est-elle jugée insuffisante contre le XSS ?",
                 options: [
-                    "Parce qu'elle ralentit le processeur de 99 %.",
-                    "Parce qu'un attaquant peut contourner le filtre via des variantes d'encodage, d'autres balises/événements (onload, onerror) ou des imbrications comme <scr<script>ipt>.",
-                    "Parce que l'OWASP interdit d'échapper les caractères spéciaux.",
-                    "Parce qu'elle supprime également les requêtes SQL."
+                    "Parce qu'elle est interdite par la norme HTML5 et bloque l'affichage des feuilles CSS.",
+                    "Parce qu'elle peut être contournée par imbrication (ex. <scr<script>ipt>), par d'autres attributs d'événements (onload, onmouseover) ou par divers encodages.",
+                    "Parce qu'elle ne fonctionne que sur les requêtes HTTP POST et jamais sur les paramètres GET.",
+                    "Parce qu'elle expose automatiquement le code source PHP à l'utilisateur."
                 ],
                 correct: 1,
-                explanation: "La liste noire est facilement contournée (ex. <scr<script>ipt> devient <script> après suppression naïve, ou via <img onerror=...>, encodage hex/URL). L'OWASP recommande la liste blanche et l'encodage contextuel (htmlspecialchars, HTMLPurifier)."
+                explanation: "Le cours (Chap. 2 p. 10) montre l'exemple <scr<script>ipt> : après suppression de '<script>', la chaîne reconstitue '<script>'. L'OWASP recommande la liste blanche et l'encodage en entités HTML (htmlspecialchars, HTMLPurifier)."
             },
             {
                 id: 20,
                 theme: "Chap. 2 : XSS & Injections SQL",
                 tag: "Détection XSS",
-                question: "Quelle limite fondamentale présentent les scanners automatiques de vulnérabilités face au XSS persistant (stored) ?",
+                question: "Pourquoi les scanners automatiques de vulnérabilités peinent-ils à détecter de manière générale les failles XSS persistantes (stored) ?",
                 options: [
-                    "Ils ne savent pas envoyer de requêtes HTTP GET.",
-                    "S'ils injectent une donnée à un endroit et qu'elle n'est affichée que plusieurs pages plus loin dans l'application, ils peinent à corréler l'injection et son point de restitution.",
-                    "Ils ne fonctionnent que sur des sites sans formulaire.",
-                    "Ils corrigent automatiquement le code PHP sans prévenir."
+                    "Parce qu'ils ne sont capables d'envoyer des vecteurs d'attaque que dans les entêtes HTTP Cookies.",
+                    "Parce que lorsque la donnée injectée n'est pas rendue immédiatement sur la même page mais ailleurs dans l'application, le scanner ne sait pas toujours où vérifier son exécution.",
+                    "Parce que les scanners ne savent pas analyser le code HTML renvoyé par le serveur.",
+                    "Parce que le XSS persistant n'utilise jamais de balises HTML standard."
                 ],
                 correct: 1,
-                explanation: "Les scanners manquent de compréhension sémantique : si la donnée stockée ressort sur une autre page (ex. panneau d'administration), le scanner ne sait pas toujours où aller vérifier son exécution."
+                explanation: "Dépourvus de compréhension de la logique applicative, les scanners ne savent pas toujours sur quelle autre page (ex. vue administrateur) la donnée stockée sera affichée (Chap. 2 p. 11)."
             },
             {
                 id: 21,
                 theme: "Chap. 2 : XSS & Injections SQL",
                 tag: "Contournement Auth SQLi",
-                question: "Dans une requête 'SELECT * FROM accounts WHERE acct='$user' AND pw='$pass'', quel est l'effet de l'injection de « ' OR 1=1 ;# » dans le champ utilisateur ?",
+                question: "Dans une requête d'authentification vulnérable « SELECT * FROM accounts WHERE acct='$user' AND pw='$pass' », que produit l'injection de « ' OR 1=1 ;# » dans le champ $user ?",
                 options: [
-                    "La condition WHERE devient toujours vraie (OR 1=1) et le reste de la requête (vérification du mot de passe) est mis en commentaire (#), permettant de se connecter sans mot de passe.",
-                    "La table accounts est immédiatement supprimée.",
-                    "Le serveur chiffre automatiquement tous les mots de passe.",
-                    "La requête renvoie 0 ligne et bloque le compte."
+                    "La condition WHERE devient toujours vraie et la vérification du mot de passe est mise en commentaire, permettant de se connecter sans connaître le mot de passe.",
+                    "La base de données déclenche une erreur de syntaxe qui affiche la version de MySQL.",
+                    "La table accounts est supprimée immédiatement par exécution d'une requête enchaînée.",
+                    "Le moteur SQL compare le hash de '1=1' avec le mot de passe de l'administrateur."
                 ],
                 correct: 0,
-                explanation: "La quote ' ferme la chaîne SQL, OR 1=1 rend la clause WHERE toujours vraie, et # (ou --) commente la vérification du mot de passe."
+                explanation: "La quote ferme la chaîne, OR 1=1 rend la condition toujours vraie et ;# commente la fin de la requête (AND pw=...), connectant l'attaquant sur le premier compte de la table (Chap. 2 p. 15-16)."
             },
             {
                 id: 22,
                 theme: "Chap. 2 : XSS & Injections SQL",
                 tag: "Techniques SQLi",
-                question: "À quoi sert l'opérateur « UNION SELECT » lors d'une injection SQL ?",
+                question: "Quel est l'objectif d'une attaque par injection SQL utilisant l'opérateur « UNION SELECT » ?",
                 options: [
-                    "À fusionner les résultats de la requête légitime avec ceux d'une seconde requête SELECT forgée pour extraire des données d'autres tables (ex. information_schema.tables, @@VERSION).",
-                    "À créer un compte utilisateur sur le système Linux.",
-                    "À chiffrer la connexion entre le navigateur et le serveur.",
-                    "À bloquer les attaques par déni de service."
+                    "Provoquer un ralentissement volontaire du serveur par des boucles imbriquées.",
+                    "Concaténer aux résultats de la requête légitime des données extraites d'autres tables (ex. information_schema.tables) ou des fonctions système (@@VERSION).",
+                    "Forcer le navigateur de la victime à exécuter un script JavaScript dans le DOM.",
+                    "Réinitialiser l'identifiant de session PHP de tous les utilisateurs connectés."
                 ],
-                correct: 0,
-                explanation: "L'injection basée sur UNION permet d'ajouter au résultat attendu les colonnes extraites d'autres tables (à condition de respecter le même nombre de colonnes)."
+                correct: 1,
+                explanation: "UNION SELECT (Chap. 2 p. 16-17) permet d'extraire des informations d'autres tables ou schémas dans le flux de réponse de la requête initiale."
             },
             {
                 id: 23,
                 theme: "Chap. 2 : XSS & Injections SQL",
                 tag: "Blind SQL Injection",
-                question: "Qu'est-ce qu'une injection SQL « Blind » (à l'aveugle) et comment la détecte-t-on ?",
+                question: "Comment un attaquant détecte-t-il une faille d'injection SQL « Blind » (à l'aveugle) lorsque l'application masque tout message d'erreur SQL ?",
                 options: [
-                    "Une injection réalisée les yeux fermés sans clavier.",
-                    "Une injection dans une application qui masque les messages d'erreur SQL : l'attaquant déduit les informations en comparant le temps de réponse (time-based) ou les différences de comportement entre une condition vraie (OR 1=1) et fausse (AND 1=2).",
-                    "Une injection qui ne fonctionne que sur les bases NoSQL.",
-                    "Une injection bloquée automatiquement par un cookie HttpOnly."
+                    "En inspectant le code source JavaScript de la page d'accueil avec Wireshark.",
+                    "En comparant les temps de réponse ou les différences de contenu renvoyé entre une injection toujours vraie (OR 1=1) et une injection toujours fausse (AND 1=2).",
+                    "En remplaçant la méthode HTTP POST par la méthode TRACE.",
+                    "En ajoutant l'attribut ';secure' dans l'URL de recherche."
                 ],
                 correct: 1,
-                explanation: "En Blind SQLi (p. 17-18), aucun message d'erreur SQL n'est affiché ; l'attaquant procède par inférence booléenne (OR TRUE vs AND FALSE) ou temporelle (analyse différentielle des temps de réponse)."
+                explanation: "En Blind SQLi (Chap. 2 p. 17-18), on procède par analyse différentielle (temps de réponse ou comportement booléen OR TRUE vs AND FALSE)."
             },
             {
                 id: 24,
                 theme: "Chap. 2 : XSS & Injections SQL",
                 tag: "Défense SQLi",
-                question: "Quelle est la parade la plus efficace et standard en programmation défensive contre les injections SQL ?",
+                question: "Pourquoi l'utilisation de requêtes préparées (Prepared Statements avec bind_param) protège-t-elle efficacement contre les injections SQL ?",
                 options: [
-                    "Masquer les messages d'erreur SQL à l'écran.",
-                    "Utiliser des requêtes préparées (Prepared Statements avec paramètres liés / bind_param) afin de séparer la structure SQL compilée des données fournies par l'utilisateur.",
-                    "Interdire aux utilisateurs d'avoir un nom de famille contenant la lettre O.",
-                    "Activer le cache du navigateur."
+                    "Parce qu'elle chiffre automatiquement la base de données avec l'algorithme AES.",
+                    "Parce que la structure de la requête SQL est compilée séparément avant l'insertion des paramètres utilisateur, qui sont traités uniquement comme des valeurs littérales.",
+                    "Parce qu'elle interdit l'utilisation des clauses WHERE et LIKE dans les requêtes.",
+                    "Parce qu'elle supprime tous les messages d'erreur renvoyés par le serveur web."
                 ],
                 correct: 1,
-                explanation: "Les requêtes préparées compilent la structure SQL avant d'y injecter les paramètres : les entrées utilisateur sont traitées strictement comme des valeurs littérales, jamais comme du code SQL."
+                explanation: "Avec prepare() et bind_param() (Chap. 2 p. 19), le SGBD compile le plan d'exécution SQL avant de recevoir la donnée : l'entrée utilisateur ne peut plus altérer la syntaxe de la requête."
             },
             {
                 id: 25,
                 theme: "Chap. 2 : XSS & Injections SQL",
                 tag: "Prévention temps réel",
-                question: "Pourquoi n'existe-t-il pas de « gardien côté client » (dans le navigateur) contre les injections SQL, contrairement au XSS ?",
+                question: "En matière de prévention en temps réel (« gardien »), quelle différence existe entre la protection contre XSS et la protection contre SQLi ?",
                 options: [
-                    "Parce que les navigateurs ne supportent pas le langage SQL.",
-                    "Parce que les injections SQL ciblent le serveur de base de données (côté serveur), ce qui nécessite un WAF (Web Application Firewall) côté serveur.",
-                    "Parce que les injections SQL n'existent plus depuis 2005.",
-                    "Parce que le HTTPS empêche toute injection SQL."
+                    "Un gardien contre SQLi peut être intégré dans le navigateur client, alors que XSS ne se filtre que côté serveur.",
+                    "Un gardien contre XSS peut exister côté client (navigateur) ou côté serveur (WAF), tandis que SQLi ne se prévient que côté serveur (WAF) car l'attaque cible le SGBD.",
+                    "Les WAF (Web Application Firewalls) utilisent exclusivement des requêtes préparées pour bloquer le trafic.",
+                    "La prévention en temps réel remplace totalement le besoin de corriger le code source."
                 ],
                 correct: 1,
-                explanation: "Le XSS s'exécute dans le navigateur (d'où des filtres possibles côté client), alors que la SQLi s'exécute sur le SGBD côté serveur : seul un WAF côté serveur peut filtrer le trafic entrant."
+                explanation: "Chapitre 2 p. 11-12 & 20 : contrairement au XSS qui s'exécute dans le navigateur, la SQLi vise le serveur de données et ne peut être interceptée en temps réel que par un WAF côté serveur."
             },
             {
                 id: 26,
                 theme: "Chap. 2 : XSS & Injections SQL",
                 tag: "Outils SQLi",
-                question: "Quel outil open-source spécialisé en Python permet d'automatiser de bout en bout la détection et l'exploitation des failles d'injection SQL ?",
+                question: "Parmi ces outils cités dans le cours, lequel est un programme spécialisé permettant d'automatiser à la fois la détection et l'exploitation complète d'une injection SQL ?",
                 options: [
-                    "SQLmap",
-                    "HTMLPurifier",
-                    "Wireshark",
-                    "Nmap"
+                    "HTMLPurifier (bibliothèque de filtrage HTML)",
+                    "SQLmap (outil Python d'exploitation SQLi)",
+                    "Wireshark (analyseur de trames réseau)",
+                    "Tcpdump (sniffer en ligne de commande)"
                 ],
-                correct: 0,
-                explanation: "SQLmap est l'outil de référence cité dans le cours (p. 20 du Chap. 2 et p. 9 du Chap. 5) pour détecter et exploiter automatiquement les injections SQL."
+                correct: 1,
+                explanation: "Contrairement aux scanners généralistes (AppScan, Acunetix) qui s'arrêtent souvent à la détection, SQLmap permet de mener l'exploitation SQLi de bout en bout (Chap. 2 p. 19-20)."
             },
             {
                 id: 27,
                 theme: "Chap. 2 : XSS & Injections SQL",
                 tag: "Analyse statique",
-                question: "Dans l'analyse statique de code pour la détection de failles XSS, qu'appelle-t-on un « évier » (sink) ?",
+                question: "Lors d'une analyse statique du code source visant à détecter des failles XSS, que désigne le terme « évier » (sink) ?",
                 options: [
-                    "Une fonction ou instruction qui restitue une donnée vers le navigateur de l'utilisateur (ex. echo() en PHP).",
-                    "La corbeille du système d'exploitation.",
-                    "Un serveur de sauvegarde hors ligne.",
-                    "Une table SQL vide."
+                    "Un point d'entrée par lequel l'utilisateur soumet des données (ex. $_GET ou $_POST).",
+                    "Une fonction ou instruction qui écrit des données dans la sortie envoyée au navigateur (ex. echo() en PHP).",
+                    "Un fichier de journalisation contenant les erreurs SQL.",
+                    "Une règle de pare-feu rejetant les requêtes malformées."
                 ],
-                correct: 0,
-                explanation: "En analyse statique (p. 11), on trace le flux des données depuis les sources (entrées utilisateur) jusqu'aux éviers (sinks, comme echo()) pour vérifier qu'une sanitisation a bien eu lieu entre les deux."
+                correct: 1,
+                explanation: "En analyse statique (Chap. 2 p. 11), on vérifie si une donnée issue d'une source (entrée) atteint un évier (sink, ex. echo()) sans passer par une fonction de sanitisation."
             },
 
             // =========================================================================
@@ -547,141 +547,141 @@
                 id: 28,
                 theme: "Chap. 3 : CSRF & Sessions (VGAS)",
                 tag: "Principe du CSRF",
-                question: "Quelle différence fondamentale oppose une attaque XSS à une attaque CSRF (Cross-Site Request Forgery) ?",
+                question: "Comment le cours oppose-t-il le principe fondamental d'une attaque CSRF à celui d'une attaque XSS ?",
                 options: [
-                    "XSS exploite la confiance que l'utilisateur a envers un site web ; CSRF exploite la confiance qu'une application web a envers le navigateur d'un utilisateur authentifié.",
-                    "XSS ne fonctionne qu'en POST et CSRF uniquement en GET.",
-                    "CSRF vole le code source du serveur alors que XSS détruit la base SQL.",
-                    "XSS nécessite que la victime soit déconnectée, alors que CSRF nécessite qu'elle soit administrateur réseau."
+                    "CSRF exploite la confiance que l'application web accorde au navigateur d'un utilisateur connecté ; XSS exploite la confiance que l'utilisateur accorde à l'application.",
+                    "CSRF nécessite de voler le mot de passe en base de données ; XSS nécessite un accès physique au poste client.",
+                    "CSRF ne peut cibler que des requêtes GET ; XSS ne peut cibler que des requêtes POST.",
+                    "CSRF modifie le code source sur le serveur ; XSS modifie la table de routage ARP."
                 ],
                 correct: 0,
-                explanation: "Formule clé du Chapitre 3 (p. 5) : XSS exploite la confiance de l'utilisateur en l'application ; CSRF exploite la confiance de l'application en son utilisateur (via l'envoi automatique des cookies de session par le navigateur)."
+                explanation: "Formule clé du Chapitre 3 (p. 5) : XSS abuse de la confiance de l'utilisateur envers le site ; CSRF abuse de la confiance du site envers les requêtes envoyées automatiquement par le navigateur de l'utilisateur authentifié."
             },
             {
                 id: 29,
                 theme: "Chap. 3 : CSRF & Sessions (VGAS)",
                 tag: "Prérequis CSRF",
-                question: "Quelle condition est indispensable du côté de la victime pour qu'une attaque CSRF réussisse ?",
+                question: "Parmi les quatre facteurs conditionnant la réussite d'une attaque CSRF, lequel dépend directement de l'état de la victime au moment de l'attaque ?",
                 options: [
-                    "La victime doit avoir une session authentifiée active sur l'application cible au moment où son navigateur charge la requête forgée.",
-                    "La victime doit communiquer son mot de passe par téléphone à l'attaquant.",
-                    "La victime doit désactiver JavaScript dans son navigateur.",
-                    "La victime doit utiliser une adresse IP fixe."
+                    "La victime doit avoir une session authentifiée active sur l'application cible (cookie de session valide en cours).",
+                    "La victime doit utiliser un système d'exploitation Unix muni du shell Bash.",
+                    "La victime doit avoir désactivé l'attribut 'autocomplete' dans son navigateur.",
+                    "La victime doit saisir manuellement son jeton de synchronisation dans l'URL."
                 ],
                 correct: 0,
-                explanation: "Sans session active (cookie de session valide dans le navigateur), la requête forgée envoyée à l'insu de la victime sera rejetée par l'application cible (redirection vers le login)."
+                explanation: "Les 4 prérequis du CSRF (Chap. 3 p. 5-6) : 1. Envoi automatique des cookies par le navigateur ; 2. Connaissance des URL/paramètres par l'attaquant ; 3. Session identifiée uniquement via des éléments connus du navigateur ; 4. Session active de la victime."
             },
             {
                 id: 30,
                 theme: "Chap. 3 : CSRF & Sessions (VGAS)",
                 tag: "Idées fausses CSRF",
-                question: "Pourquoi le fait de n'accepter que les requêtes HTTP POST (et d'interdire GET) est-il INSUFFISANT pour protéger une application contre le CSRF ?",
+                question: "Pourquoi le fait de restreindre une action sensible aux seules requêtes HTTP POST est-il une parade insuffisante contre le CSRF ?",
                 options: [
-                    "Parce que les navigateurs n'envoient jamais de cookies avec les requêtes POST.",
-                    "Parce qu'un attaquant peut héberger sur son site malveillant un formulaire HTML caché en method=\"POST\" qui se soumet automatiquement vers l'URL cible.",
-                    "Parce que la méthode POST est obsolète depuis HTTP/1.1.",
-                    "Parce que POST affiche toujours le jeton dans l'URL."
+                    "Parce que le navigateur n'envoie les cookies de session que lors des requêtes POST.",
+                    "Parce qu'un site externe malveillant peut contenir un formulaire HTML caché en method=\"POST\" qui se soumet automatiquement vers l'application cible.",
+                    "Parce que les requêtes POST ne permettent pas de transporter de jeton de synchronisation.",
+                    "Parce que la norme HTTP interdit l'usage de POST pour modifier l'état du serveur."
                 ],
                 correct: 1,
-                explanation: "Idée fausse classique citée dans le cours (p. 8) : une page externe peut parfaitement déclencher une requête POST cross-site via un formulaire auto-soumis."
+                explanation: "Idée fausse dénoncée dans le cours (Chap. 3 p. 8) : un attaquant peut forger une page web contenant un formulaire POST auto-soumis vers l'application vulnérable."
             },
             {
                 id: 31,
                 theme: "Chap. 3 : CSRF & Sessions (VGAS)",
                 tag: "Protection CSRF",
-                question: "Quel est le mécanisme de défense standard le plus répandu contre les attaques CSRF ?",
+                question: "Quel mécanisme constitue la protection standard la plus répandue contre les attaques CSRF ?",
                 options: [
-                    "Le jeton de synchronisation (Synchronizer Token / jeton CSRF) : un jeton aléatoire lié à la session, inséré dans un champ caché du formulaire POST et vérifié côté serveur.",
-                    "Le stockage du mot de passe en clair dans un cookie.",
-                    "La mise en place d'une fenêtre pop-up 'Êtes-vous sûr ?' en JavaScript.",
-                    "L'ajout de l'ID de session dans l'URL."
+                    "L'ajout d'une étape de confirmation simple (« Cliquez sur OK pour valider ») sans secret aléatoire.",
+                    "L'intégration d'un jeton de synchronisation aléatoire (Synchronizer Token) lié à la session dans un champ caché du formulaire et vérifié côté serveur.",
+                    "Le passage de l'identifiant de session dans les paramètres de l'URL (URL Rewriting).",
+                    "Le stockage du couple identifiant/mot de passe dans un cookie persistant."
                 ],
-                correct: 0,
-                explanation: "Le Synchronizer Token Pattern (utilisé nativement par Spring Security avec th:action) génère un secret aléatoire par session que le site externe de l'attaquant ne peut ni lire ni deviner."
+                correct: 1,
+                explanation: "Le Synchronizer Token Pattern (Chap. 3 p. 8-9) associe un jeton aléatoire à la session utilisateur : un site tiers ne pouvant pas lire ce jeton, sa requête forgée est rejetée."
             },
             {
                 id: 32,
                 theme: "Chap. 3 : CSRF & Sessions (VGAS)",
                 tag: "Jeton CSRF et GET",
-                question: "Pourquoi est-il fortement déconseillé de transmettre un jeton CSRF (ou un identifiant de session) dans l'URL d'une requête GET ?",
+                question: "Pourquoi est-il fortement déconseillé de faire transiter un jeton CSRF ou un identifiant de session dans l'URL d'une requête GET ?",
                 options: [
-                    "Parce que les URL ne peuvent pas contenir plus de 8 caractères.",
-                    "Parce que l'URL risque de fuiter via l'historique du navigateur, les logs du serveur web, le partage de lien ou l'entête HTTP 'Referer' lors d'un clic vers un site externe.",
-                    "Parce que le protocole HTTPS chiffre uniquement les requêtes POST.",
-                    "Parce que les bases de données refusent les requêtes issues d'un GET."
+                    "Parce que les URLs en GET ne sont jamais chiffrées même lorsque le site utilise HTTPS.",
+                    "Parce que l'URL risque de fuiter via l'historique du navigateur, les journaux HTTP et l'entête 'Referer' lors d'un clic vers un site externe.",
+                    "Parce que les navigateurs refusent de mettre en cache les pages appelées en GET.",
+                    "Parce que la méthode GET empêche le serveur de lire les cookies associés au domaine."
                 ],
                 correct: 1,
-                explanation: "Toute donnée sensible dans l'URL (jeton CSRF ou JSESSIONID via URL Rewriting) est exposée dans l'historique, les logs et surtout l'entête HTTP Referer si l'utilisateur clique sur un lien externe (p. 9 & 13-14)."
+                explanation: "Une donnée sensible dans l'URL (jeton CSRF ou JSESSIONID) est enregistrée dans l'historique, les logs et transmise dans l'entête HTTP Referer vers des sites externes (Chap. 3 p. 9 & 13-14)."
             },
             {
                 id: 33,
                 theme: "Chap. 3 : CSRF & Sessions (VGAS)",
                 tag: "Scanners & CSRF",
-                question: "Que dit le cours sur l'efficacité des scanners automatiques de vulnérabilités pour détecter les failles CSRF ?",
+                question: "Quelle performance les statistiques citées dans le cours attribuent-elles aux scanners automatiques de vulnérabilités pour la détection du CSRF ?",
                 options: [
-                    "Ils détectent 100 % des failles CSRF sans aucun faux positif.",
-                    "Ils sont peu fiables sur le CSRF (taux de détection inférieur à 50 %), d'où l'importance des tests manuels et audits boîte-grise.",
-                    "Ils corrigent automatiquement les formulaires HTML.",
-                    "Ils ne fonctionnent que si le serveur est éteint."
+                    "Une capacité de détection supérieure à 95 %, équivalente à celle sur le XSS réfléchi.",
+                    "Une fiabilité faible avec une capacité de détection inférieure à 50 %, rendant nécessaire le test manuel ou l'audit boîte-grise.",
+                    "Une détection impossible tant que l'application n'utilise pas de base de données XML.",
+                    "Une détection parfaite uniquement lorsque le serveur est protégé par un WAF."
                 ],
                 correct: 1,
-                explanation: "D'après le cours (p. 9), les scanners automatiques ont une capacité de détection inférieure à 50 % sur les failles CSRF."
+                explanation: "Selon le Chapitre 3 (p. 9), les scanners de vulnérabilités ont un taux de détection inférieur à 50 % pour le CSRF."
             },
             {
                 id: 34,
                 theme: "Chap. 3 : CSRF & Sessions (VGAS)",
                 tag: "Stockage des mots de passe",
-                question: "Quelle est la bonne pratique pour stocker les mots de passe des utilisateurs dans une base de données côté serveur ?",
+                question: "Dans quelle situation précise le cours indique-t-il qu'un mot de passe utilisateur doit être chiffré (réversible) plutôt que hashé (irréversible) en base de données ?",
                 options: [
-                    "Les stocker sous forme hashée (fonction non réversible) avec un sel (salt) unique, et non chiffrés (sauf si l'application a impérativement besoin de retrouver le mot de passe en clair).",
-                    "Les stocker en clair dans un fichier texte protégé par un nom de dossier secret.",
-                    "Les hasher uniquement côté client en JavaScript avant l'envoi sur HTTP.",
-                    "Utiliser le même identifiant de session comme mot de passe."
+                    "Dans tous les cas, car le hashage est vulnérable aux attaques par injection SQL.",
+                    "Uniquement lorsque l'application a besoin de récupérer le mot de passe en clair, par exemple pour s'authentifier auprès d'une application tierce.",
+                    "Lorsque l'application n'utilise pas le protocole SSL/TLS pour les échanges réseau.",
+                    "Uniquement pour les comptes ayant des privilèges d'administrateur."
                 ],
-                correct: 0,
-                explanation: "Le hashage avec sel est irréversible (même en cas de fuite de la base, on ne retrouve pas directement le mot de passe). Le chiffrement réversible n'est toléré que si le clair est indispensable (p. 15)."
+                correct: 1,
+                explanation: "Règle du Chapitre 3 (p. 15) : on privilégie toujours le hashage (non réversible) avec sel ; le chiffrement réversible n'est utilisé que si la version claire est requise pour se connecter à un autre système."
             },
             {
                 id: 35,
                 theme: "Chap. 3 : CSRF & Sessions (VGAS)",
                 tag: "Gestion de session",
-                question: "À quel moment critique faut-il impérativement régénérer l'identifiant de session (Session ID) d'un utilisateur ?",
+                question: "Quelle bonne pratique relative à l'identifiant de session (Session ID) permet de contrer les attaques par fixation de session ?",
                 options: [
-                    "Uniquement une fois par an.",
-                    "Lors de l'authentification (connexion) et lors du passage d'une communication HTTP à HTTPS (afin d'éviter la fixation de session).",
-                    "Jamais, l'ID de session doit rester identique toute la vie de l'utilisateur.",
-                    "À chaque mouvement de souris."
+                    "Conserver le même identifiant de session avant et après la connexion afin d'assurer la continuité du panier.",
+                    "Régénérer systématiquement un nouvel identifiant de session lors de l'authentification et lors du passage à une communication chiffrée SSL.",
+                    "Laisser l'utilisateur choisir lui-même son identifiant de session via un paramètre caché.",
+                    "Fixer une durée d'expiration (time-out) illimitée pour éviter les déconnexions intempestives."
                 ],
                 correct: 1,
-                explanation: "Régénérer l'ID de session au moment du login (et du basculement vers SSL/TLS) empêche un attaquant ayant imposé ou intercepté un ID avant connexion de récupérer la session authentifiée (p. 15-16)."
+                explanation: "L'ID de session doit être long, aléatoire, et régénéré lors de l'authentification ou du passage en HTTPS (Chap. 3 p. 15-16)."
             },
             {
                 id: 36,
                 theme: "Chap. 3 : CSRF & Sessions (VGAS)",
                 tag: "Attributs des Cookies",
-                question: "Quel attribut d'un cookie de session indique au navigateur de ne le transmettre QUE sur une connexion chiffrée HTTPS/SSL ?",
+                question: "Lors de l'audit d'un cookie de session, quel rôle joue l'attribut « ;secure » ?",
                 options: [
-                    ";secure",
-                    ";domain=*",
-                    ";autocomplete=on",
-                    ";path=/"
+                    "Il interdit l'accès au cookie depuis les scripts JavaScript côté client (document.cookie).",
+                    "Il indique au navigateur que le cookie ne doit être transmis que sur un canal chiffré (HTTPS/SSL).",
+                    "Il restreint la validité du cookie à un sous-répertoire précis du serveur web.",
+                    "Il force la suppression automatique du cookie dès que l'utilisateur change d'onglet."
                 ],
-                correct: 0,
-                explanation: "L'attribut ';secure' (p. 17) impose au navigateur de n'envoyer le cookie que sur un canal chiffré (HTTPS), empêchant sa fuite si une requête HTTP en clair est émise."
+                correct: 1,
+                explanation: "L'attribut ';secure' impose l'usage d'un protocole chiffré (HTTPS) pour transmettre le cookie (Chap. 3 p. 17)."
             },
             {
                 id: 37,
                 theme: "Chap. 3 : CSRF & Sessions (VGAS)",
                 tag: "Attaque Walk-By & Ré-authentification",
-                question: "Pourquoi une application doit-elle exiger une ré-authentification (saisie du mot de passe actuel) avant de modifier l'adresse e-mail ou le mot de passe d'un compte ?",
+                question: "Quelle mesure prévient efficacement la prise de contrôle définitive d'un compte lors d'une attaque « walk-by » (session laissée ouverte sur un poste public) ?",
                 options: [
-                    "Pour ralentir le serveur de base de données.",
-                    "Pour empêcher un attaquant profitant d'une session laissée ouverte sur un poste public (attaque 'walk-by') ou d'un vol temporaire de session de s'approprier définitivement le compte.",
-                    "Parce que le protocole SMTP l'exige.",
-                    "Pour désactiver l'attribut ;expires du cookie."
+                    "Afficher l'identifiant technique du compte plutôt qu'un pseudonyme dans l'espace public.",
+                    "Exiger une ré-authentification (saisie du mot de passe actuel) avant toute modification de l'adresse e-mail ou du mot de passe.",
+                    "Utiliser la méthode HTTP GET pour soumettre le formulaire de changement de mot de passe.",
+                    "Stocker le délai d'expiration de la session directement dans un cookie modifiable par le client."
                 ],
                 correct: 1,
-                explanation: "Une personne passant devant un ordinateur resté connecté en bibliothèque/cybercafé (walk-by) pourrait sinon changer l'adresse mail et réinitialiser le mot de passe pour prendre le contrôle permanent du compte (p. 15)."
+                explanation: "Même avec une session ouverte, les fonctions critiques (modification de mail ou mot de passe) doivent imposer une ré-authentification (Chap. 3 p. 10 & 15)."
             },
 
             // =========================================================================
@@ -691,113 +691,113 @@
                 id: 38,
                 theme: "Chap. 4 : XML External Entities (XXE)",
                 tag: "Principe XXE",
-                question: "Sur quelle fonctionnalité du standard XML 1.0 reposent les attaques XXE (XML External Entities) ?",
+                question: "Quelle condition technique côté serveur est indispensable pour qu'une attaque XXE permette la lecture de fichiers locaux (comme /etc/passwd) ?",
                 options: [
-                    "Sur la déclaration d'une DTD (Document Type Definition) définissant une entité externe via un identificateur SYSTEM ou PUBLIC pointant vers une URI (fichier local ou URL distante) résolue par le parseur XML.",
-                    "Sur la balise HTML <canvas>.",
-                    "Sur une injection SQL dans une colonne VARCHAR.",
-                    "Sur l'usurpation d'adresse MAC dans un switch Ethernet."
+                    "Le serveur doit exécuter une base de données relationnelle MySQL sans requête préparée.",
+                    "Le parseur XML doit être configuré pour valider les DTD et résoudre les entités externes définies avec un identificateur SYSTEM ou PUBLIC.",
+                    "L'application doit obligatoirement transmettre les données XML via la méthode HTTP GET.",
+                    "Le document XML doit contenir l'attribut standalone=\"yes\" dans son prologue."
                 ],
-                correct: 0,
-                explanation: "Lorsqu'un parseur XML accepte et résout les DTD et entités externes (<!ENTITY xxe SYSTEM \"file:///etc/passwd\">), il remplace la référence &xxe; par le contenu de la ressource ciblée (p. 9-10)."
+                correct: 1,
+                explanation: "Prérequis d'une attaque XXE (Chap. 4 p. 9) : l'application parse du XML, accepte une DTD et son parseur résout les entités externes."
             },
             {
                 id: 39,
                 theme: "Chap. 4 : XML External Entities (XXE)",
                 tag: "Protocoles Web XML",
-                question: "Quels protocoles web cités dans le Chapitre 4 utilisent XML comme format d'échange et sont potentiellement exposés aux failles XXE ?",
+                question: "Parmi les technologies suivantes, lesquelles reposent sur XML et sont citées dans le cours comme des cibles typiques d'attaques XXE ?",
                 options: [
-                    "SOAP (Simple Object Access Protocol), XML-RPC et SAML (SSO).",
-                    "ARP, ICMP et Ethernet.",
-                    "SSH, SFTP et Telnet.",
-                    "DHCP et DNS uniquement."
+                    "Les protocoles de messagerie de services web SOAP / XML-RPC et le standard d'authentification SSO SAML.",
+                    "Les protocoles de couche liaison ARP et Ethernet.",
+                    "Les requêtes SQL préparées avec le pilote mysqli.",
+                    "Les analyseurs de trames réseau Tcpdump et Wireshark."
                 ],
                 correct: 0,
-                explanation: "SOAP, XML-RPC et SAML (standard d'authentification SSO) reposent sur le parsing de documents XML et constituent des vecteurs classiques d'attaques XXE (p. 3 & 8-9)."
+                explanation: "SOAP, XML-RPC et SAML (Security Assertion Markup Language, utilisé pour le SSO) échangent des documents XML susceptibles d'être vulnérables aux XXE (Chap. 4 p. 3 & 8-9)."
             },
             {
                 id: 40,
                 theme: "Chap. 4 : XML External Entities (XXE)",
                 tag: "Attaque Billion Laughs",
-                question: "Qu'est-ce que l'attaque « Billion Laughs » dans le contexte XML ?",
+                question: "Quel est le mécanisme de l'attaque XML appelée « Billion Laughs » ?",
                 options: [
-                    "Une attaque par déni de service (DoS) utilisant des entités internes imbriquées sur plusieurs niveaux dont l'expansion exponentielle génère plusieurs gigaoctets en mémoire et sature le CPU.",
-                    "Une attaque par phishing envoyant un lien humoristique sur Facebook.",
-                    "Un vol de fichier /etc/passwd via FTP.",
-                    "Une attaque par force brute sur un formulaire de connexion."
+                    "L'injection d'une entité externe pointant vers une URL distante qui renvoie un flux infini de données.",
+                    "L'imbrication récursive sur plusieurs niveaux d'entités internes dont l'expansion exponentielle sature la mémoire et le CPU du parseur.",
+                    "La répétition linéaire d'une unique entité très longue sans aucune imbrication de niveaux.",
+                    "Le vol de l'assertion SAML d'un fournisseur d'identité (Identity Provider)."
                 ],
-                correct: 0,
-                explanation: "Billion Laughs (p. 11) est une bombe XML : 10 niveaux d'entités imbriquées (10^9 répétitions d'une petite chaîne) qui saturent la RAM et le processeur du parseur."
+                correct: 1,
+                explanation: "Billion Laughs (Chap. 4 p. 11) empile plusieurs niveaux d'entités internes (dos1 à dos9) provoquant une expansion exponentielle en mémoire."
             },
             {
                 id: 41,
                 theme: "Chap. 4 : XML External Entities (XXE)",
                 tag: "Quadratic Blowup",
-                question: "En quoi l'attaque « Quadratic Blowup » diffère-t-elle de « Billion Laughs » ?",
+                question: "Pourquoi un attaquant peut-il préférer l'attaque « Quadratic Blowup » à « Billion Laughs » face à certains parseurs XML ?",
                 options: [
-                    "Elle définit une seule entité interne très longue et la référence des milliers de fois dans le document, évitant ainsi les protections qui bloquent l'imbrication récursive d'entités.",
-                    "Elle utilise uniquement des requêtes SQL.",
-                    "Elle ne fonctionne que sur les images JPEG.",
-                    "Elle nécessite d'avoir un accès physique au serveur."
+                    "Parce que Quadratic Blowup permet d'exfiltrer le fichier /etc/shadow vers un serveur externe.",
+                    "Parce qu'elle n'utilise qu'un seul niveau d'entité (une longue chaîne répétée des milliers de fois), contournant les parseurs qui bloquent les imbrications profondes.",
+                    "Parce qu'elle fonctionne même lorsque les DTD sont totalement désactivées sur le parseur.",
+                    "Parce qu'elle repose sur une entité paramètre externe hébergée sur un serveur FTP."
                 ],
-                correct: 0,
-                explanation: "Quadratic Blowup (p. 11) contourne les parseurs qui limitent la profondeur d'imbrication en répétant des milliers de fois une unique entité de grande taille (complexité quadratique O(n²))."
+                correct: 1,
+                explanation: "Quadratic Blowup (Chap. 4 p. 11) évite l'imbrication d'entités en référençant de très nombreuses fois une unique entité volumineuse."
             },
             {
                 id: 42,
                 theme: "Chap. 4 : XML External Entities (XXE)",
                 tag: "Entités Générales vs Paramètres",
-                question: "Quelle différence syntaxique et fonctionnelle existe entre une entité générale et une entité paramètre dans une DTD ?",
+                question: "Quelle différence distingue une entité paramètre d'une entité générale dans une DTD XML ?",
                 options: [
-                    "L'entité paramètre comporte un '%' dans sa déclaration (<!ENTITY % nom ...>), est référencée par '%nom;' et ne peut être utilisée qu'à l'intérieur de la DTD (contrairement à '&nom;' dans le corps XML).",
-                    "L'entité paramètre est chiffrée en RSA alors que l'entité générale est en clair.",
-                    "L'entité paramètre ne peut jamais pointer vers une URL.",
-                    "Il n'y a aucune différence."
+                    "L'entité paramètre est déclarée avec '%' (ENTITY % nom), référencée par '%nom;' et utilisable uniquement à l'intérieur de la DTD.",
+                    "L'entité paramètre est référencée par '&nom;' dans le corps du document XML et ne peut jamais contenir d'URI.",
+                    "L'entité générale ne peut être déclarée que dans un fichier .dtd externe, jamais dans le document XML.",
+                    "L'entité paramètre sert uniquement à définir l'encodage UTF-8 du prologue XML."
                 ],
                 correct: 0,
-                explanation: "Les entités paramètres (%nom;) servent à modulariser l'intérieur d'une DTD et sont indispensables dans les attaques Out-of-Band Blind XXE (p. 7 & 12-13)."
+                explanation: "Les entités paramètres (%nom;) sont réservées à l'intérieur des DTD (modularisation et attaques Blind XXE Out-of-Band), tandis que les entités générales (&nom;) s'utilisent dans le corps XML (Chap. 4 p. 6-7)."
             },
             {
                 id: 43,
                 theme: "Chap. 4 : XML External Entities (XXE)",
                 tag: "Out-of-Band Blind XXE",
-                question: "Dans une attaque « Out-of-Band Blind XXE » (lorsque le serveur cible ne renvoie pas le résultat du parsing XML), pourquoi l'attaquant doit-il héberger une DTD externe sur son propre serveur ?",
+                question: "Dans une attaque « Out-of-Band Blind XXE », pourquoi est-il nécessaire d'inclure une DTD externe hébergée sur le serveur de l'attaquant ?",
                 options: [
-                    "Parce que la spécification XML interdit de référencer une entité paramètre (%file;) à l'intérieur d'une déclaration d'entité dans le sous-ensemble interne d'une DTD, alors que c'est autorisé dans une DTD externe.",
-                    "Parce que le serveur cible n'a pas de disque dur.",
-                    "Pour accélérer la vitesse du réseau local.",
-                    "Parce que le protocole HTTP ne supporte pas la méthode POST."
+                    "Parce que les navigateurs web bloquent l'envoi de requêtes HTTP POST contenant une déclaration DOCTYPE.",
+                    "Parce que le standard XML interdit de référencer une entité paramètre (%file;) à l'intérieur d'une déclaration d'entité dans le sous-ensemble interne d'une DTD, alors que c'est permis dans une DTD externe.",
+                    "Parce que le fichier /etc/lsb-release n'est accessible que via le protocole PUBLIC et jamais via SYSTEM.",
+                    "Parce que la DTD interne ne peut contenir qu'une seule déclaration d'entité."
                 ],
-                correct: 0,
-                explanation: "Point technique clé du cours (p. 13) : référencer %file; dans la définition d'une autre entité échoue dans la DTD interne, mais est valide dans une DTD externe chargée depuis le serveur de l'attaquant."
+                correct: 1,
+                explanation: "Règle syntaxique XML (Chap. 4 p. 13) : référencer %file; dans une déclaration d'entité échoue dans le sous-ensemble interne ('cannot occur within markup in the internal subset'), d'où le recours à une DTD externe."
             },
             {
                 id: 44,
                 theme: "Chap. 4 : XML External Entities (XXE)",
                 tag: "Parade contre XXE",
-                question: "Quel est le moyen le plus simple et le plus efficace recommandé par l'OWASP pour protéger une application contre les attaques XXE ?",
+                question: "Quelle est la recommandation principale de l'OWASP pour éliminer efficacement les vulnérabilités XXE (vol de données et Billion Laughs) ?",
                 options: [
+                    "Appliquer une liste noire filtrant les mots-clés 'file://' et '/etc/passwd' avant le parsing.",
                     "Désactiver complètement le traitement des DTD (et à défaut, désactiver la résolution des entités externes) dans la configuration du parseur XML.",
-                    "Filtrer uniquement le mot 'passwd' par liste noire.",
-                    "Remplacer XML par des fichiers Word.",
-                    "Activer le mode 'autocomplete=off' sur les formulaires."
+                    "Encapsuler systématiquement les documents XML dans des requêtes préparées SQL.",
+                    "Remplacer l'attribut SYSTEM par l'attribut PUBLIC dans toutes les entités."
                 ],
-                correct: 0,
-                explanation: "Contrairement au XSS/SQLi où l'on nettoie une valeur isolée, on reçoit ici un document XML entier : la parade la plus sûre consiste à désactiver les DTD dans le parseur XML (p. 14)."
+                correct: 1,
+                explanation: "La sanitisation par liste blanche/noire étant très complexe sur un document XML complet, la parade recommandée est de désactiver les DTD au niveau du parseur (Chap. 4 p. 14)."
             },
             {
                 id: 45,
                 theme: "Chap. 4 : XML External Entities (XXE)",
                 tag: "Attribut standalone XML",
-                question: "Dans la déclaration d'en-tête <?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"no\"?>, que signifie standalone=\"no\" ?",
+                question: "Dans le prologue XML <?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"no\"?>, quel rôle joue le paramètre standalone=\"no\" ?",
                 options: [
-                    "Que le document XML fait appel à des déclarations ou entités externes (il n'est pas autonome).",
-                    "Que le document XML est interdit d'accès sur le réseau.",
-                    "Que le parseur doit ignorer toutes les balises.",
-                    "Que le document est écrit en HTML4."
+                    "Il interdit au parseur XML de charger toute feuille de style XSLT ou DTD externe.",
+                    "Il indique au processeur XML que le document dépend de déclarations ou d'entités externes pour son interprétation complète.",
+                    "Il force le serveur web à renvoyer une erreur HTTP 403 si le fichier n'est pas valide.",
+                    "Il active automatiquement la compression des balises XML."
                 ],
-                correct: 0,
-                explanation: "standalone=\"yes\" indique qu'il n'y a aucune dépendance externe ; standalone=\"no\" signale la présence de dépendances vers des entités ou DTD externes (p. 4)."
+                correct: 1,
+                explanation: "standalone=\"yes\" signifie que le document est autonome ; standalone=\"no\" signale qu'il fait référence à des déclarations/entités externes (Chap. 4 p. 4)."
             },
 
             // =========================================================================
@@ -807,146 +807,163 @@
                 id: 46,
                 theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
                 tag: "Statique vs Dynamique",
-                question: "Quelle différence oppose une technique de test statique (SAST / revue de code) à une technique de test dynamique (DAST / pentest / scanner web) ?",
+                question: "Quelle distinction fondamentale sépare les techniques statiques (revue de code, SAST) des techniques dynamiques (pentest, scanners DAST) ?",
                 options: [
-                    "Le test statique analyse le code source/binaire sans exécuter l'application, tandis que le test dynamique exécute l'application en lui envoyant des vecteurs d'attaque.",
-                    "Le test statique ne s'applique qu'aux serveurs éteints et le test dynamique aux câbles réseau.",
-                    "Le test dynamique ne détecte jamais le XSS, alors que le test statique détecte 100 % des failles.",
-                    "Le test statique est illégal en France."
+                    "Les techniques statiques s'exécutent en production sur les utilisateurs réels, tandis que les techniques dynamiques ne s'appliquent qu'aux maquettes.",
+                    "Les techniques statiques analysent le code source ou binaire sans exécuter le programme, tandis que les techniques dynamiques testent l'application en cours d'exécution en injectant des vecteurs d'attaque.",
+                    "Les techniques statiques détectent principalement le XSS réfléchi, tandis que les techniques dynamiques détectent uniquement les fuites mémoire.",
+                    "Les techniques statiques sont toujours automatisées, tandis que les techniques dynamiques sont exclusivement manuelles."
                 ],
-                correct: 0,
-                explanation: "Typologie du Chapitre 5 (p. 3) : Statique = analyse du code sans exécution (revue de code, SAST) ; Dynamique = exécution du système avec injection de vecteurs (pentest manuel, scanners web DAST)."
+                correct: 1,
+                explanation: "Typologie du Chapitre 5 (p. 3) : Statique = analyse sans exécution (manuelle ou automatisée) ; Dynamique = exécution du système sous test avec injection de charges utiles."
             },
             {
                 id: 47,
                 theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
                 tag: "Faux positif vs Faux négatif",
-                question: "Dans le vocabulaire des scanners de vulnérabilités, qu'est-ce qu'un « faux négatif » (false-negative) ?",
+                question: "Dans le bilan d'un scanner d'applications web, pourquoi un « faux négatif » (false-negative) est-il particulièrement critique ?",
                 options: [
-                    "Une alerte déclenchée par le scanner sur une faille qui n'existe pas en réalité.",
-                    "L'absence de détection d'une vulnérabilité pourtant bien réelle et présente dans l'application.",
-                    "Un test de pénétration réalisé sans autorisation écrite.",
-                    "Une attaque par déni de service."
+                    "Parce qu'il signale une faille imaginaire qui fait perdre du temps aux développeurs.",
+                    "Parce qu'il correspond à l'absence de détection d'une vulnérabilité pourtant bien réelle, laissant l'application exposée à une attaque.",
+                    "Parce qu'il bloque l'accès des administrateurs au panneau de contrôle.",
+                    "Parce qu'il efface automatiquement les journaux d'audit du serveur."
                 ],
                 correct: 1,
-                explanation: "Faux négatif = le scanner rate une vraie faille (danger silencieux). Faux positif = fausse alerte sur un comportement sain (p. 5)."
+                explanation: "Faux négatif = faille existante non détectée par l'outil. Faux positif = alerte déclenchée à tort sur un élément sain (Chap. 5 p. 5)."
             },
             {
                 id: 48,
                 theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
                 tag: "Terminologie Pentest",
-                question: "Quel est le rôle d'un « Crawler » (ou « Spider ») lors d'un audit de sécurité d'une application web ?",
+                question: "Dans le fonctionnement d'un scanner d'applications web en 4 étapes, quelle est la fonction de la première étape assurée par un « Crawler / Spider » ?",
                 options: [
-                    "Parcourir automatiquement les liens et formulaires de l'application pour en dresser la cartographie complète des pages et points d'entrée.",
-                    "Chiffrer la base de données MySQL.",
-                    "Bloquer les adresses IP malveillantes au niveau du pare-feu.",
-                    "Générer des certificats SSL."
+                    "Exploiter les injections SQL détectées pour extraire le contenu des tables.",
+                    "Explorer automatiquement les pages, liens et formulaires de l'application pour en dresser la cartographie et recenser les points d'entrée.",
+                    "Générer le rapport CVSS final à destination de la direction générale.",
+                    "Chiffrer les cookies de session avec l'attribut ';secure'."
                 ],
-                correct: 0,
-                explanation: "Un crawler/spider explore l'arborescence de l'application web afin d'identifier toutes les URL et tous les points d'entrée utilisateur avant la phase de scan/injection (p. 5 & 9)."
+                correct: 1,
+                explanation: "Les 4 étapes d'un scanner web (Chap. 5 p. 10-11) : 1. Découverte/Crawling -> 2. Catalogage & préparation -> 3. Scan/Injection -> 4. Restitution/Rapport."
             },
             {
                 id: 49,
                 theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
                 tag: "Fuzzing & Proxy intrusif",
-                question: "Quelle technique consiste à envoyer massivement des données aléatoires, malformées ou corrompues dans les entrées d'un programme afin de provoquer des comportements inattendus ou des plantages ?",
+                question: "En quoi consiste la technique de test de sécurité appelée « Fuzzing » ?",
                 options: [
-                    "Le Fuzzing",
-                    "Le Responsible Disclosure",
-                    "Le Single Sign-On (SAML)",
-                    "L'URL Rewriting"
+                    "À intercepter manuellement une requête HTTP avec Burp Suite pour modifier un paramètre de session.",
+                    "À soumettre massivement des données corrompues, aléatoires ou malformées aux entrées d'une application afin de révéler des failles ou plantages.",
+                    "À vérifier que tous les développeurs utilisent des requêtes préparées dans leur code.",
+                    "À cartographier les ports ouverts d'un réseau avec Nmap."
                 ],
-                correct: 0,
-                explanation: "Le Fuzzing (p. 5 & 12) injecte massivement des données corrompues/aléatoires pour tester la robustesse d'une application face aux entrées imprévues."
+                correct: 1,
+                explanation: "Le Fuzzing (Chap. 5 p. 5 & 12) consiste à injecter massivement des données corrompues/inattendues pour observer les défaillances du programme."
             },
             {
                 id: 50,
                 theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
                 tag: "Méthodologie Pentest",
-                question: "Quelle est la 6e et dernière phase d'une campagne professionnelle de test de pénétration (pentest) juste après la rédaction du rapport ?",
+                question: "Quel est l'ordre chronologique exact des 6 phases d'une campagne méthodique de test de pénétration ?",
                 options: [
-                    "Le nettoyage : effacer toutes les traces, fichiers et comptes de test créés durant l'audit afin de remettre le système dans son état initial.",
-                    "La revente des vulnérabilités sur un forum public.",
-                    "La suppression de la base de données de production.",
-                    "L'installation permanente d'un botnet."
+                    "Collecte d'info -> Planification -> Exploitation -> Détection -> Nettoyage -> Rapport.",
+                    "Planification/Préparation -> Analyse de risque & collecte d'info -> Détection de vulnérabilité -> Exploitation -> Mise en forme des résultats (rapport) -> Nettoyage.",
+                    "Détection -> Planification -> Nettoyage -> Exploitation -> Analyse de risque -> Rapport.",
+                    "Planification -> Détection -> Nettoyage -> Rapport -> Collecte d'info -> Exploitation."
                 ],
-                correct: 0,
-                explanation: "Les 6 phases du pentest (p. 6-9) : 1. Planification/Préparation -> 2. Analyse de risque & collecte d'info -> 3. Détection -> 4. Exploitation -> 5. Rapport -> 6. Nettoyage."
+                correct: 1,
+                explanation: "Méthodologie officielle en 6 phases (Chap. 5 p. 6-9) : 1. Planification -> 2. Analyse de risque & collecte -> 3. Détection -> 4. Exploitation -> 5. Rapport -> 6. Nettoyage."
             },
             {
                 id: 51,
                 theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
                 tag: "Trigramme DICT / CIA",
-                question: "Que signifient les lettres du trigramme français DICT (équivalent enrichi de la triade anglo-saxonne CIA) en sécurité des systèmes d'information ?",
+                question: "Quel critère le trigramme français DICT ajoute-t-il explicitement par rapport à la triade anglo-saxonne CIA (Confidentiality, Integrity, Availability) ?",
                 options: [
-                    "Disponibilité, Intégrité, Confidentialité, Traçabilité (preuves/audit).",
-                    "Détection, Intrusion, Cryptographie, Téléchargement.",
-                    "Données, Internet, Contrôleur, Terminal.",
-                    "Déni, Injection, Cookie, Token."
+                    "La Détection automatique des intrusions (IDS).",
+                    "La Traçabilité (conservation des preuves et journaux des actions réalisées sur le SI).",
+                    "La Distribution horizontale des serveurs d'application.",
+                    "La Désactivation des entités externes XML."
                 ],
-                correct: 0,
-                explanation: "DICT = Disponibilité, Intégrité, Confidentialité et Traçabilité (CIA = Confidentiality, Integrity, Availability en anglais, Chap. 6 p. 3)."
+                correct: 1,
+                explanation: "DICT = Disponibilité, Intégrité, Confidentialité et Traçabilité (la preuve étant intégrée transversalement dans CIA en anglais, Chap. 6 p. 3)."
             },
             {
                 id: 52,
                 theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
                 tag: "Méthodes d'analyse de risque",
-                question: "Quelle méthode qualitative d'analyse de risque est soutenue et recommandée par l'ANSSI en France, en complément de la norme ISO 27005 ?",
+                question: "Parmi les méthodes suivantes, lesquelles sont des méthodes qualitatives d'analyse de risque citées dans le Chapitre 6 (en lien avec ISO 27005) ?",
                 options: [
-                    "EBIOS RM (EBIOS Risk Manager) ainsi que MéHARi.",
-                    "Billion Laughs.",
-                    "WebGoat.",
-                    "ARP Spoofing."
+                    "EBIOS RM (recommandée par l'ANSSI), MéHARi et AMDEC.",
+                    "SQLmap, AppScan et OWASP ZAP.",
+                    "Billion Laughs et Quadratic Blowup.",
+                    "ARP Spoofing et TCP Session Hijacking."
                 ],
                 correct: 0,
-                explanation: "Le Chapitre 6 (p. 6 & 13) cite la norme ISO 27005 et les méthodes qualitatives EBIOS RM (soutenue par l'ANSSI) et MéHARi."
+                explanation: "Chapitre 6 p. 5-6 : méthodes qualitatives = EBIOS RM, MéHARi, AMDEC, analyse causes-effets ; méthodes quantitatives = analyse probabiliste et analyse coûts-avantages."
             },
             {
                 id: 53,
                 theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
                 tag: "Grille de mesure",
-                question: "Pourquoi le cours recommande-t-il vivement d'utiliser une échelle à nombre PAIR de niveaux (ex. 4 niveaux : 1 à 4) plutôt qu'impair lors d'une analyse de risque ?",
+                question: "Pourquoi le cours déconseille-t-il d'utiliser une grille d'évaluation à nombre impair de niveaux (ex. 1 à 3 ou 1 à 5) lors d'une analyse de risque ?",
                 options: [
-                    "Parce que sur une échelle impaire, l'être humain a tendance à choisir par défaut la valeur médiane (refuge), ce qui fausse l'évaluation.",
-                    "Parce que les matrices carrées n'existent qu'en dimension paire.",
-                    "Parce que la norme ISO 27005 interdit le chiffre 3.",
-                    "Parce que le calcul de criticité ne fonctionne pas avec des nombres impairs."
+                    "Parce que la norme ISO 27005 impose strictement une échelle binaire (0 ou 1).",
+                    "Parce que les évaluateurs ont tendance à se réfugier par défaut sur la valeur médiane, ce qui biaise et fausse l'analyse.",
+                    "Parce que le produit Gravité × Vraisemblance ne peut pas être calculé sur un nombre impair.",
+                    "Parce qu'une grille impaire interdit de définir un porteur de risque."
                 ],
-                correct: 0,
-                explanation: "Astuce méthodologique du Chapitre 6 (p. 6) : éviter le biais de tendance centrale où l'évaluateur se réfugie sur le niveau moyen d'une échelle impaire."
+                correct: 1,
+                explanation: "Recommandation méthodologique du Chapitre 6 (p. 6) : privilégier un nombre pair de niveaux (ex. 4 niveaux : 1 à 4) pour éviter le biais de tendance centrale."
             },
             {
                 id: 54,
                 theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
                 tag: "Options de traitement",
-                question: "Quelles sont les 4 options possibles de traitement d'un risque identifié dans le processus ISO 27005 ?",
+                question: "Quelles sont les quatre options de traitement d'un risque prévues dans la démarche de gestion des risques ?",
                 options: [
-                    "La réduction (mesures de sécurité), le maintien (acceptation en l'état), le refus (arrêter l'activité risquée) et le partage/transfert (ex. assurance, sous-traitance).",
-                    "Le sniffing, le spoofing, le fuzzing et le crawling.",
-                    "Le XSS, la SQLi, le CSRF et le XXE.",
-                    "La défiguration, la répudiation, le déni de service et le vol."
+                    "La prévention, la détection, la réaction et l'investigation numérique.",
+                    "La réduction (mesures de sécurité), le maintien (acceptation), le refus (arrêt de l'activité) et le partage/transfert (ex. assurance).",
+                    "L'identification, l'analyse, l'évaluation et la surveillance.",
+                    "La confidentialité, l'intégrité, la disponibilité et la traçabilité."
                 ],
-                correct: 0,
-                explanation: "Les 4 options officielles de traitement du risque (Chap. 6 p. 4) : Réduction, Maintien, Refus, Partage (ou transfert)."
+                correct: 1,
+                explanation: "Les 4 options de traitement du risque (Chap. 6 p. 4) : Réduction, Maintien, Refus, Partage (ou transfert)."
             },
             {
                 id: 55,
                 theme: "Chap. 5 & 6 : Tests & Analyse de Risque",
                 tag: "Risque brut vs Risque résiduel",
-                question: "Qu'appelle-t-on le « risque résiduel » en gestion des risques ?",
+                question: "Comment se définit le « risque résiduel » par opposition au « risque brut » dans une étude ISO 27005 ?",
                 options: [
-                    "Le niveau de risque qui subsiste APRÈS la mise en œuvre efficace du plan de traitement des risques, et qui doit être formellement accepté par le porteur du risque.",
-                    "Le risque initial avant toute mesure de sécurité (risque brut).",
-                    "Un risque dont la probabilité est strictement égale à 0 %.",
-                    "L'ensemble des logs effacés après un pentest."
+                    "Le risque brut est l'impact financier maximal ; le risque résiduel est la probabilité d'occurrence avant toute mesure.",
+                    "Le risque brut est le risque initial avant remédiation ; le risque résiduel est le niveau de risque subsistant après déploiement efficace du plan de traitement.",
+                    "Le risque résiduel désigne uniquement les risques négligeables de niveau 1 qui ne nécessitent aucun porteur de risque.",
+                    "Le risque résiduel correspond aux vulnérabilités zero-day non encore découvertes par l'éditeur."
                 ],
-                correct: 0,
-                explanation: "Risque brut = avant mesures de sécurité. Risque résiduel = risque restant une fois les mesures appliquées, qui doit être validé/accepté par le propriétaire du risque (Chap. 6 p. 4 & 9)."
+                correct: 1,
+                explanation: "Risque brut = avant mesures de sécurité. Risque résiduel = risque restant après mise en œuvre du plan de traitement, qui doit être formellement accepté par le porteur du risque (Chap. 6 p. 4, 9 & 13)."
             }
         ];
 
-        // Copie de travail (permet le mélange aléatoire comme sur Moodle)
-        let workingQuestions = cloneQuestions(BASE_QUESTIONS);
+        // Fonction utilitaire pour mélanger les options de chaque question
+        function shuffleQuestionOptions(list) {
+            return list.map(q => {
+                const opts = [...q.options];
+                const correctText = opts[q.correct];
+                for (let i = opts.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [opts[i], opts[j]] = [opts[j], opts[i]];
+                }
+                return {
+                    ...q,
+                    options: opts,
+                    correct: opts.indexOf(correctText)
+                };
+            });
+        }
+
+        // Copie de travail : options déjà mélangées dès le chargement pour éviter tout biais de position
+        let workingQuestions = shuffleQuestionOptions(BASE_QUESTIONS);
         let userAnswers = {}; // { questionId: selectedOptionIndex }
         let activeTheme = "ALL";
 
@@ -1326,7 +1343,7 @@
             btn.textContent = "Démarrer";
 
             userAnswers = {};
-            workingQuestions = cloneQuestions(BASE_QUESTIONS);
+            workingQuestions = shuffleQuestionOptions(BASE_QUESTIONS);
             activeTheme = "ALL";
 
             document.getElementById("timeout-banner").classList.add("hidden");
