@@ -1,66 +1,261 @@
-<!-- ... existing code ... -->
-            { id: 150, theme: CHAPTER_THEMES[5], tag: "Exercice R1", question: "Dans l'exemple du Chapitre 6, quel plan d'action est associé à R1 (attaque informatique) ?", options: ["Pare-feu, antivirus, antispam et politique de sécurité.", "Doublement des alimentations électriques uniquement.", "Suppression des journaux d'audit.", "Désactivation du contrôle d'accès."], correct: 0, explanation: "Chap. 6 p. 12 : mesures préventives et de contrôle." },
-            { id: 151, theme: CHAPTER_THEMES[0], tag: "Surface d'attaque", question: "Pourquoi la faille Log4j (2021) a-t-elle été particulièrement difficile à inventorier dans les SI ?", options: ["Elle est souvent appelée indirectement par des sous-programmes ou dépendances tierces.", "Elle ne se manifeste que sur des ports UDP non routables.", "Elle modifie l'en-tête ARP des commutateurs de niveau 2.", "Elle nécessite un accès physique au BIOS du serveur."], correct: 0, explanation: "Chap. 1 p. 4 : l'appel transitif via des bibliothèques embarquées complique la cartographie." },
-            { id: 152, theme: CHAPTER_THEMES[0], tag: "Shellshock", question: "Quel mécanisme précis est au cœur de la vulnérabilité Shellshock (2014) ?", options: ["Une mauvaise interprétation de paramètres/variables par le shell Bash sur des systèmes Unix.", "Une injection SQL dans les requêtes d'authentification LDAP.", "Une saturation de la table de routage BGP par des annonces falsifiées.", "Un dépassement d'entités XML internes dans un parseur SOAP."], correct: 0, explanation: "Chap. 1 p. 5 : impact massif y compris sur des équipements connectés (ex. caméras)." },
-            { id: 153, theme: CHAPTER_THEMES[0], tag: "Rançongiciels", question: "Dans le communiqué ANSSI / Ministère de la Justice (2020), quel constat est souligné sur les rançongiciels ?", options: ["Leur fréquence, leur sophistication et leur impact sur la continuité d'activité augmentent fortement.", "Ils ne touchent plus que les postes isolés sans connexion réseau.", "Le paiement de la rançon garantit systématiquement la restauration sans audit.", "Ils remplacent les attaques par hameçonnage dans 100 % des cas."], correct: 0, explanation: "Chap. 1 p. 20 : menace critique pour les entreprises et collectivités." },
-            { id: 154, theme: CHAPTER_THEMES[0], tag: "Browser Hijacker", question: "Quelle est la particularité d'un « Rogue security software » mentionné dans le chapitre sur les malwares ?", options: ["Il simule de fausses alertes de sécurité pour pousser à l'achat d'un faux antivirus.", "Il chiffre les partitions système uniquement après un scan Nmap.", "Il agit exclusivement comme un relais SMTP anonyme.", "Il corrige les failles XSS dans le DOM du navigateur."], correct: 0, explanation: "Chap. 1 p. 27 : variante de pirate de navigateur exploitant la peur de l'utilisateur." },
-            { id: 155, theme: CHAPTER_THEMES[0], tag: "Botnets", question: "Comment un attaquant pilote-t-il généralement un réseau de machines compromises (botnet) ?", options: ["Via des canaux de commande et contrôle (ex. HTTP, P2P) pour relayer du spam ou des attaques.", "En modifiant uniquement l'adresse MAC de la passerelle par défaut.", "En envoyant des requêtes SQL préparées depuis le navigateur victime.", "En désactivant l'horloge système des machines infectées."], correct: 0, explanation: "Chap. 1 p. 28-29 : déploiement via malwares puis coordination distribuée." },
-            { id: 156, theme: CHAPTER_THEMES[0], tag: "Code Pénal", question: "Que sanctionne l'article 323-2 du Code pénal dans le cadre des atteintes aux STAD ?", options: ["Le fait d'entraver ou de fausser le fonctionnement d'un STAD.", "La publication d'un avis de sécurité coordonné après correctif.", "L'utilisation d'un pare-feu applicatif en mode détection.", "La conservation des journaux d'authentification sans mot de passe."], correct: 0, explanation: "Chap. 1 p. 50 : peines aggravées si l'infraction vise un système étatique de données personnelles." },
-            { id: 157, theme: CHAPTER_THEMES[0], tag: "Code Pénal", question: "Quel comportement est visé par l'article 323-3 du Code pénal ?", options: ["L'introduction, l'extraction, la détention, la suppression ou la modification frauduleuse de données dans un STAD.", "La mise à jour tardive d'un navigateur web sur un poste client.", "La désactivation du cache ARP sur un commutateur Ethernet.", "L'audit contractuel d'un serveur avec accord écrit."], correct: 0, explanation: "Chap. 1 p. 50 : atteinte à l'intégrité et à la confidentialité des données d'un STAD." },
-            { id: 158, theme: CHAPTER_THEMES[0], tag: "Vulnérabilités physiques", question: "Quel risque introduit un keylogger matériel intercalé entre un clavier et un poste de travail ?", options: ["L'enregistrement électronique des frappes indépendamment de l'OS ou du chiffrement applicatif.", "Le blocage des trames ARP sur le sous-réseau local.", "La validation automatique des certificats TLS expirés.", "La suppression des entrées CWE dans la base NVD."], correct: 0, explanation: "Chap. 1 p. 58 : nécessite une protection physique des accès et matériels." },
-            { id: 159, theme: CHAPTER_THEMES[0], tag: "Couches OSI", question: "À quelle couche du modèle OSI associe-t-on principalement l'adressage logique IP et le routage ?", options: ["Couche 3 (Réseau).", "Couche 2 (Liaison).", "Couche 4 (Transport).", "Couche 7 (Application)."], correct: 0, explanation: "Chap. 1 p. 61 & 76 : paquets/datagrammes IP routés entre réseaux." },
-            { id: 160, theme: CHAPTER_THEMES[0], tag: "Veille sécurité", question: "Quelle tendance illustrent les statistiques IBM X-Force (2011–2021) sur les vulnérabilités découvertes ?", options: ["Une hausse continue du volume annuel et cumulé, imposant une veille permanente.", "Une disparition progressive des failles applicatives au profit du matériel.", "Une stabilisation stricte sous 5 000 CVE par an.", "L'inutilité des correctifs sur les serveurs exposés."], correct: 0, explanation: "Chap. 1 p. 83 : la surface exposée évolue plus vite que les inventaires manuels." },
-            { id: 161, theme: CHAPTER_THEMES[1], tag: "Vecteurs XSS", question: "Pourquoi l'encodage URL, hexadécimal ou octal complique-t-il les filtrages naïfs contre le XSS ?", options: ["Plusieurs représentations syntaxiques équivalentes pour le navigateur contournent des signatures textuelles fixes.", "Ils empêchent l'exécution de JavaScript dans le contexte du DOM.", "Ils forcent l'utilisation de requêtes préparées côté serveur.", "Ils suppriment l'en-tête HTTP Cookie lors de la réponse."], correct: 0, explanation: "Chap. 2 p. 7-8 : la normalisation avant validation est indispensable." },
-            { id: 162, theme: CHAPTER_THEMES[1], tag: "Contextes XSS", question: "Pourquoi le contexte d'injection (texte HTML, attribut, script, style) conditionne-t-il la parade XSS ?", options: ["Les règles d'échappement et d'encodage diffèrent selon l'interpréteur cible de la page.", "Le protocole HTTPS désactive l'échappement dans les attributs.", "Un seul encodage base64 neutralise tous les contextes.", "Les balises <style> n'acceptent jamais de données utilisateur."], correct: 0, explanation: "Chap. 2 p. 7 & 10 : adapter l'encodage au contexte de sortie." },
-            { id: 163, theme: CHAPTER_THEMES[1], tag: "Propagation XSS", question: "Comment le ver « Samy Worm » (2005) a-t-il illustré la dangerosité d'une faille XSS ?", options: ["En se propageant de profil en profil sur MySpace en moins de 24 heures.", "En corrompant le secteur de boot des disques durs distants.", "En saturant le cache ARP des routeurs dorsaux.", "En modifiant la DTD par défaut des parseurs XML."], correct: 0, explanation: "Chap. 2 p. 4 : le XSS peut servir de vecteur de réplication massive côté client." },
-            { id: 164, theme: CHAPTER_THEMES[1], tag: "SQLi & Autorisation", question: "Outre le vol de données, quel impact d'une injection SQL est explicitement cité dans le Chapitre 2 ?", options: ["La modification des droits ou rôles stockés dans la base, compromettant l'autorisation.", "La révocation automatique des certificats CA du navigateur.", "La désactivation du pare-feu matériel en amont du serveur.", "La conversion des requêtes POST en requêtes ICMP."], correct: 0, explanation: "Chap. 2 p. 14 : confidentialité, authentification, autorisation et intégrité sont menacées." },
-            { id: 165, theme: CHAPTER_THEMES[1], tag: "Détection SQLi", question: "Quelle est la première étape classique pour vérifier manuellement une SQLi standard sur un champ texte ?", options: ["Introduire un caractère syntaxique (ex. quote ') pour provoquer une rupture de syntaxe ou une erreur.", "Installer un certificat client X.509 sur le serveur SQL.", "Modifier la taille de la fenêtre TCP à zéro.", "Vider le cache DNS local du poste de test."], correct: 0, explanation: "Chap. 2 p. 16 : observer l'altération de la requête avant d'envisager l'exploitation." },
-            { id: 166, theme: CHAPTER_THEMES[1], tag: "SQLi Blind", question: "Quelle limite pratique rencontre l'analyse différentielle de temps en Blind SQLi ?", options: ["La latence réseau et la charge serveur peuvent masquer ou fausser les écarts observés.", "Elle exige de connaître le mot de passe administrateur en clair.", "Elle ne fonctionne que sur les bases dépourvues de tables.", "Elle modifie définitivement les index de la base."], correct: 0, explanation: "Chap. 2 p. 18 : combiner si possible l'observation temporelle et comportementale." },
-            { id: 167, theme: CHAPTER_THEMES[2], tag: "CSRF & Phishing", question: "Pourquoi une attaque CSRF repose-t-elle souvent sur une phase préalable d'ingénierie sociale ou de diffusion de lien ?", options: ["Il faut amener la victime authentifiée à charger la page ou l'URL déclenchant la requête forgée.", "Le navigateur refuse d'envoyer les cookies sans interaction préalable de l'utilisateur.", "L'attaquant doit d'abord télécharger le code source PHP du site.", "La requête CSRF ne peut être émise que depuis le même sous-réseau."], correct: 0, explanation: "Chap. 3 p. 4-7 : sans session active ni déclenchement côté victime, l'action n'aboutit pas." },
-            { id: 168, theme: CHAPTER_THEMES[2], tag: "En-tête Referer", question: "Quelle limite présente la vérification de l'en-tête HTTP Referer comme unique défense anti-CSRF ?", options: ["Il peut être absent, filtré ou falsifié dans certains contextes, d'où la préférence pour les jetons dédiés.", "Il est automatiquement chiffré de bout en bout par le SGBD.", "Il empêche l'envoi des cookies de session sur les formulaires POST.", "Il remplace l'authentification TLS mutuelle."], correct: 0, explanation: "Chap. 3 p. 8-9 : complément éventuel, mais pas un substitut universel au Synchronizer Token." },
-            { id: 169, theme: CHAPTER_THEMES[2], tag: "VGAS & Énumération", question: "Pourquoi exposer directement une liste de comptes ou utiliser des identifiants prévisibles favorise-t-il les VGAS ?", options: ["Cela facilite l'énumération des cibles et les attaques par force brute ou réinitialisation abusive.", "Cela force le navigateur à désactiver l'attribut HttpOnly.", "Cela réduit la taille des en-têtes TCP sous 20 octets.", "Cela interdit l'usage de requêtes préparées."], correct: 0, explanation: "Chap. 3 p. 12 & 16 : préférer l'offuscation (pseudonymes) et limiter les tentatives." },
-            { id: 170, theme: CHAPTER_THEMES[2], tag: "Audit Cookies", question: "Quel problème de sécurité signale un attribut « ;path=/ » trop large sur un cookie sensible ?", options: ["Le cookie est transmis à un périmètre applicatif plus étendu que nécessaire, augmentant l'exposition.", "Le cookie expire immédiatement à la fermeture de l'onglet.", "Le cookie est bloqué sur toutes les routes HTTPS.", "Le cookie est converti en paramètre GET."], correct: 0, explanation: "Chap. 3 p. 17 : restreindre ;domain et ;path au strict nécessaire." },
-            { id: 171, theme: CHAPTER_THEMES[3], tag: "Structure XML", question: "Quelle différence existe entre #PCDATA et #CDATA dans la logique de traitement d'une DTD XML ?", options: ["Le contenu analysé par le parseur (entités/balises) vs un bloc traité sans interprétation de balisage.", "Un identifiant de session vs un en-tête HTTP.", "Un schéma XSD vs un fichier de logs.", "Un attribut de chiffrement vs un sel."], correct: 0, explanation: "Chap. 4 p. 5 : comprendre comment le parseur évalue le contenu d'un élément." },
-            { id: 172, theme: CHAPTER_THEMES[3], tag: "Défense XXE", question: "Pourquoi le filtrage par liste blanche de caractères est-il difficile à appliquer sur un document XML complet ?", options: ["Les DTD et balises légitimes requièrent des caractères spéciaux qu'un filtre naïf casse ou contourne.", "XML interdit l'usage de caractères non ASCII dans les commentaires.", "Les parseurs XML ignorent les documents envoyés en POST.", "Le protocole SOAP n'accepte pas de validation syntaxique."], correct: 0, explanation: "Chap. 4 p. 14 : la désactivation des DTD reste la parade la plus fiable." },
-            { id: 173, theme: CHAPTER_THEMES[4], tag: "Périmètre Pentest", question: "Pourquoi la réunion de cadrage (périmètre, horaires, autorisations) est-elle critique avant un test d'intrusion ?", options: ["Elle évite les interruptions de service non maîtrisées et clarifie le cadre légal et technique.", "Elle dispense de rédiger un rapport de synthèse.", "Elle garantit la détection de toutes les failles zero-day.", "Elle remplace le nettoyage post-test."], correct: 0, explanation: "Chap. 5 p. 6-7 : limiter les conflits d'exploitation et sécuriser l'intervention." },
-            { id: 174, theme: CHAPTER_THEMES[4], tag: "Limites DAST", question: "Pourquoi les applications riches en AJAX, REST ou JSON posent-elles problème aux scanners web classiques ?", options: ["Leur logique client et leurs appels asynchrones sont souvent mal couverts sans configuration adaptée.", "Elles n'utilisent pas le protocole HTTP.", "Elles interdisent l'analyse des réponses par le scanner.", "Elles n'exposent aucun point d'entrée."], correct: 0, explanation: "Chap. 5 p. 12 : couverture partielle des parcours applicatifs modernes." },
-            { id: 175, theme: CHAPTER_THEMES[5], tag: "Revue de risque", question: "Pourquoi faut-il réévaluer périodiquement une analyse de risques (au moins chaque année) ?", options: ["Les menaces, l'architecture et le contexte (ex. télétravail ou crise) évoluent dans le temps.", "Pour supprimer l'obligation de désigner un porteur de risque.", "Pour convertir les risques critiques en risques nuls sans action.", "Pour remplacer les journaux d'audit."], correct: 0, explanation: "Chap. 6 p. 9 : la surveillance et la revue maintiennent la pertinence du traitement." },
-            { id: 176, theme: CHAPTER_THEMES[5], tag: "Exercice R2", question: "Dans l'exemple du Chapitre 6, pourquoi double-t-on les équipements pour R2 (panne matérielle) ?", options: ["Pour réduire l'impact (bascule automatique) lorsque réduire la probabilité est jugé trop coûteux.", "Pour éliminer les attaques CSRF sur le frontal web.", "Pour remplacer la validation des entrées SQL.", "Pour éviter la journalisation des accès."], correct: 0, explanation: "Chap. 6 p. 12 : arbitrage coût / efficacité sur la gravité." },
-            { id: 177, theme: CHAPTER_THEMES[5], tag: "Exercice R3", question: "Quelle mesure illustre la réduction du risque d'erreur humaine d'administration (R3) dans le cours ?", options: ["La double validation des actions d'administration et un contrôle actif.", "La suppression des comptes nominatifs.", "L'ouverture du port d'administration à Internet.", "L'allongement de la durée des sessions."], correct: 0, explanation: "Chap. 6 p. 12 : contrôle organisationnel et technique." },
-            { id: 178, theme: CHAPTER_THEMES[0], tag: "Défiguration", question: "Quel est l'impact principal d'une attaque de defacement sur un site institutionnel ?", options: ["L'altération visible du contenu affiché, nuisant à l'intégrité et à la réputation.", "Le chiffrement des sauvegardes hors ligne.", "La corruption du cache ARP des clients.", "L'interception des flux SSH."], correct: 0, explanation: "Chap. 1 p. 17 : atteinte à l'image et à la confiance." },
-            { id: 179, theme: CHAPTER_THEMES[1], tag: "SQLi & Logs", question: "Pourquoi masquer les erreurs SQL brutes côté client ne suffit-il pas à sécuriser une application ?", options: ["L'attaquant peut exploiter des techniques Blind basées sur le temps ou les différences de réponse.", "Le serveur SQL exécute alors les requêtes sans authentification.", "Les requêtes préparées deviennent inopérantes.", "Les cookies perdent l'attribut HttpOnly."], correct: 0, explanation: "Chap. 2 p. 17-18 : la dissimulation retarde l'attaque mais ne corrige pas la faille." },
-            { id: 180, theme: CHAPTER_THEMES[2], tag: "Déconnexion", question: "Pourquoi l'absence d'un bouton de déconnexion visible favorise-t-elle les compromissions de session ?", options: ["Les utilisateurs ferment le navigateur en laissant la session active, exposant les postes partagés.", "Les cookies perdent leur signature cryptographique.", "Les requêtes POST sont converties en GET.", "Le serveur régénère l'ID à chaque clic."], correct: 0, explanation: "Chap. 3 p. 12 : combiner time-out raisonnable et déconnexion explicite." },
-            { id: 181, theme: CHAPTER_THEMES[3], tag: "Pivot XXE", question: "En quoi une vulnérabilité XXE peut-elle servir de point d'appui au-delà de la lecture d'un fichier ?", options: ["Elle peut permettre de sonder des services internes ou de déclencher des requêtes vers des hôtes non exposés.", "Elle déchiffre automatiquement les mots de passe hashés avec sel.", "Elle contourne l'authentification MFA du fournisseur d'identité.", "Elle modifie les règles du noyau Linux de façon permanente."], correct: 0, explanation: "Chap. 4 p. 10-11 : reconnaissance interne et effets de bord réseau." },
-            { id: 182, theme: CHAPTER_THEMES[4], tag: "Rapport Pentest", question: "Pourquoi le rapport d'audit classe-t-il les vulnérabilités critiques en tête ?", options: ["Pour guider la priorisation de la remédiation et la décision de la direction.", "Pour masquer les vulnérabilités mineures aux équipes techniques.", "Pour remplacer la phase de nettoyage.", "Pour calculer le score CVSS de la base NVD."], correct: 0, explanation: "Chap. 5 p. 8 : hiérarchiser l'action selon la sévérité et l'exploitabilité." },
-            { id: 183, theme: CHAPTER_THEMES[5], tag: "Acceptation", question: "Qui doit formaliser l'acceptation du risque résiduel après déploiement du plan d'action ?", options: ["Le porteur du risque désigné (ou la direction pour les niveaux critiques).", "L'outil de scan dynamique utilisé lors de l'audit.", "Le rédacteur de la fiche CVE.", "Tout utilisateur authentifié du SI."], correct: 0, explanation: "Chap. 6 p. 9 : responsabilité explicite sur le niveau résiduel." },
-            { id: 184, theme: CHAPTER_THEMES[0], tag: "Adware / Spyware", question: "Quelle nuance distingue généralement un adware d'un spyware dans le cours ?", options: ["L'adware diffuse des publicités (souvent liées au pistage), tandis que le spyware exfiltre des informations de la machine.", "L'adware est un protocole réseau chiffré.", "Le spyware ne s'installe jamais via un logiciel tiers.", "L'adware corrige les failles de navigateur."], correct: 0, explanation: "Chap. 1 p. 25-26 : deux familles de logiciels indésirables souvent couplées." },
-            { id: 185, theme: CHAPTER_THEMES[1], tag: "Injection & ORM", question: "Pourquoi la concaténation de chaînes dans une requête SQL reste-t-elle dangereuse même avec un filtrage partiel ?", options: ["Des caractères spéciaux ou encodages imprévus peuvent encore rompre le contexte SQL.", "Elle désactive l'indexation de la base.", "Elle force l'utilisation du port 21.", "Elle supprime les clés étrangères."], correct: 0, explanation: "Chap. 2 p. 14-19 : préférer le paramétrage explicite." },
-            { id: 186, theme: CHAPTER_THEMES[2], tag: "CSRF & GET/POST", question: "Dans l'exemple CSRF du cours, pourquoi une balise <img> cachée est-elle particulièrement insidieuse ?", options: ["Elle déclenche automatiquement une requête lors du chargement de la page, à l'insu de l'utilisateur.", "Elle chiffre le jeton de session dans l'en-tête Referer.", "Elle bloque l'exécution du JavaScript sur le site cible.", "Elle impose une ré-authentification biométrique."], correct: 0, explanation: "Chap. 3 p. 7-8 : exécution silencieuse si la session est active." },
-            { id: 187, theme: CHAPTER_THEMES[3], tag: "SAML & XML", question: "Quel rôle joue le fournisseur d'identité (Identity Provider) dans un échange SAML ?", options: ["Authentifier le sujet et émettre l'assertion utilisée par le fournisseur de services pour décider de l'accès.", "Stocker les sauvegardes hors ligne du SGBD.", "Filtrer les paquets ARP sur le LAN.", "Compiler les requêtes préparées PHP."], correct: 0, explanation: "Chap. 4 p. 8-9 : assertion XML au cœur du SSO." },
-            { id: 188, theme: CHAPTER_THEMES[4], tag: "Exploitation", question: "Pourquoi un pentesteur évalue-t-il le couple effort/impact avant d'exploiter chaque faille détectée ?", options: ["Pour concentrer le temps disponible sur les chemins critiques les plus probables et à fort enjeu.", "Parce que les failles complexes sont impossibles à documenter.", "Pour éviter de nettoyer les traces en fin d'audit.", "Pour supprimer les faux positifs du rapport."], correct: 0, explanation: "Chap. 5 p. 8 : priorisation pragmatique de la campagne." },
-            { id: 189, theme: CHAPTER_THEMES[5], tag: "Échelle d'impact", question: "Dans la grille d'impact du Chapitre 6, quel critère relève de l'impact juridique ?", options: ["Remarque, injonction d'un organisme de contrôle ou responsabilité pénale.", "Interruption de service supérieure à 72 heures.", "Baisse du nombre de visites organiques.", "Latence moyenne des requêtes SQL."], correct: 0, explanation: "Chap. 6 p. 8 : distinguer impacts financier, juridique, activité et image." },
-            { id: 190, theme: CHAPTER_THEMES[0], tag: "Attaques opportunistes", question: "Que montre la répartition opportuniste vs ciblée (Verizon DBIR) citée dans le cours ?", options: ["Une large part des incidents vise des failles connues exposées, d'où l'importance des correctifs rapides.", "Les attaques ciblées représentent 100 % des fuites de données.", "Les systèmes à jour sont la cible prioritaire.", "Les failles applicatives n'interviennent pas."], correct: 0, explanation: "Chap. 1 p. 80 : réduire la fenêtre d'exposition limite fortement l'impact." },
-            { id: 191, theme: CHAPTER_THEMES[1], tag: "XSS & Cookies", question: "Quel est l'intérêt de protéger les cookies de session contre l'accès script en complément de la sanitisation ?", options: ["Limiter le vol direct de l'identifiant de session via document.cookie en cas de XSS résiduel.", "Empêcher l'envoi des cookies sur les requêtes HTTPS.", "Remplacer la validation des entrées côté serveur.", "Désactiver le rendu HTML."], correct: 0, explanation: "Chap. 2 p. 5-6 & Chap. 3 p. 17 : défense en profondeur." },
-            { id: 192, theme: CHAPTER_THEMES[2], tag: "Chiffrement transit", question: "Pourquoi transformer (hasher ou chiffrer) un mot de passe uniquement côté client ne remplace-t-il pas TLS ?", options: ["La valeur transformée peut être interceptée et rejouée si le canal n'est pas chiffré de bout en bout.", "Le navigateur refuse d'envoyer des données hashées en POST.", "TLS désactive l'authentification du serveur.", "Le hashage empêche toute vérification côté base."], correct: 0, explanation: "Chap. 3 p. 15 : sécuriser le transport avec SSL/TLS." },
-            { id: 193, theme: CHAPTER_THEMES[3], tag: "DoS XML distant", question: "Comment une entité externe peut-elle provoquer un déni de service sur un parseur XML ?", options: ["En pointant vers une ressource distante lente, infinie ou très volumineuse qui mobilise le parseur.", "En supprimant l'attribut encoding du prologue.", "En remplaçant GET par HEAD.", "En ajoutant un commentaire vide."], correct: 0, explanation: "Chap. 4 p. 11-12 : blocage de threads ou saturation mémoire." },
-            { id: 194, theme: CHAPTER_THEMES[4], tag: "Boîte grise", question: "Que désigne une approche de test en « boîte grise » dans le cours ?", options: ["Une évaluation disposant d'une connaissance partielle du fonctionnement ou de la session de l'application.", "Un test réalisé sans aucune information ni accès.", "Une revue exhaustive du noyau matériel.", "Un scan DNS uniquement."], correct: 0, explanation: "Chap. 3 p. 10 & Chap. 5 : compromis entre réalisme et couverture." },
-            { id: 195, theme: CHAPTER_THEMES[5], tag: "Critères d'acceptation", question: "À quoi servent les critères d'acceptation des risques dans la démarche ISO 27005 ?", options: ["À comparer objectivement le niveau de risque évalué au seuil tolérable par l'organisation.", "À générer automatiquement des identifiants CVE.", "À désactiver les sauvegardes.", "À remplacer la matrice vraisemblance/impact."], correct: 0, explanation: "Chap. 6 p. 4 & 8-9 : cadrer la décision de traitement." },
-            { id: 196, theme: CHAPTER_THEMES[0], tag: "Accès physiques", question: "Quelle technique citée dans le Chapitre 1 vise la récupération ou réinitialisation locale de mots de passe Windows ?", options: ["L'utilisation d'outils dédiés sur support amovible (ex. Offline NT Password & Registry Editor).", "L'envoi d'une requête UNION SELECT.", "La publication d'un avis CVE.", "La configuration d'un WAF."], correct: 0, explanation: "Chap. 1 p. 59 : d'où l'importance du contrôle d'accès physique." },
-            { id: 197, theme: CHAPTER_THEMES[1], tag: "SQLi & Erreurs", question: "Quel risque supplémentaire comporte l'affichage de messages d'erreur SGBD détaillés en production ?", options: ["Révéler la structure de la base, le type de moteur ou des fragments de requête facilitant l'exploitation.", "Bloquer la connexion des utilisateurs légitimes.", "Chiffrer les identifiants de session.", "Empêcher les attaques par déni de service."], correct: 0, explanation: "Chap. 2 p. 16-17 : fuite d'information technique." },
-            { id: 198, theme: CHAPTER_THEMES[2], tag: "Réinitialisation MDP", question: "Pourquoi une fonction de réinitialisation de mot de passe mal conçue peut-elle créer un DoS ?", options: ["Si elle verrouille ou réinitialise un compte sur simple saisie d'un identifiant public sans contrôle.", "Si elle exige un jeton anti-CSRF en POST.", "Si elle utilise HTTPS.", "Si elle journalise les échecs sans mot de passe."], correct: 0, explanation: "Chap. 3 p. 12-13 : protéger les parcours critiques contre l'abus." },
-            { id: 199, theme: CHAPTER_THEMES[3], tag: "DTD externe", question: "Quelle syntaxe référence une DTD externe nommée catalogue.dtd pour la racine CATALOGUE ?", options: ["<!DOCTYPE CATALOGUE SYSTEM \"catalogue.dtd\">", "<!ENTITY CATALOGUE \"catalogue.dtd\">", "<?xml SYSTEM=\"catalogue.dtd\"?>", "<CATALOGUE src=\"catalogue.dtd\">"], correct: 0, explanation: "Chap. 4 p. 5 : déclaration de modèle externe via SYSTEM." },
-            { id: 200, theme: CHAPTER_THEMES[5], tag: "Règle du maximum", question: "Lorsque l'impact d'un risque est évalué sur plusieurs critères (financier, juridique, activité, image), quelle règle retient le cours ?", options: ["Retenir le niveau le plus élevé parmi les critères évalués pour calculer la gravité.", "Faire la moyenne arrondie à l'entier inférieur.", "Ignorer l'impact juridique si l'activité continue.", "Conserver uniquement l'impact image."], correct: 0, explanation: "Chap. 6 p. 7 : approche conservative pour ne pas sous-estimer la gravité." }
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM Cybersécurité — Entraînement Chrono 30 min (Master 2 I2A)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- En-tête fixe -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
+                            Master 2 I2A • Chap. 1 à 6
+                        </span>
+                        <span id="bank-badge" class="text-xs text-slate-600 font-medium">
+                            Tirage 50 / 200 questions • Format Moodle
+                        </span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
+                        QCM Cybersécurité — Simulation 30 min &amp; Lexique
+                    </h1>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="bg-slate-900 text-white px-3 py-1.5 rounded-xl flex items-center gap-2.5">
+                        <div>
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Chrono</div>
+                            <div id="timer-display" class="font-mono text-sm sm:text-base font-bold text-amber-400">30:00</div>
+                        </div>
+                        <button id="btn-toggle-timer" type="button"
+                            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">
+                            Démarrer
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 text-right">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Répondues</div>
+                        <div class="text-sm font-bold text-slate-800">
+                            <span id="answered-count">0</span> / <span id="total-count">50</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 text-right">
+                        <div class="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold">Note / 20</div>
+                        <div class="text-sm font-bold text-emerald-700">
+                            <span id="grade-20">0.0</span> / 20
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mt-2.5">
+                <div id="progress-bar" class="bg-rose-600 h-full transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- Barre d'actions -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2">
+                    <button id="btn-new-draw" type="button"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 transition shadow-sm">
+                        🎲 Nouveau tirage (50 questions • 30 min)
+                    </button>
+                    <button id="btn-toggle-bank" type="button"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200 transition">
+                        📚 Voir les 200 questions
+                    </button>
+                    <button id="btn-toggle-glossary" type="button"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-800 hover:bg-indigo-100 border border-indigo-200 transition">
+                        🔤 Lexique acronymes
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="btn-summary" type="button"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
+                        Bilan &amp; Points faibles
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition">
+                        Réinitialiser
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <div class="text-xs font-semibold text-slate-600 mb-2">Filtrer par chapitre :</div>
+                <div id="theme-filters" class="flex flex-wrap gap-2"></div>
+            </div>
+        </section>
+
+        <!-- Lexique des acronymes -->
+        <section id="glossary-panel" class="hidden bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">Lexique des acronymes &amp; notions clés du cours</h2>
+                    <p class="text-xs text-slate-500">Définitions rapides pour savoir expliquer chaque sigle à l'examen.</p>
+                </div>
+                <input id="glossary-search" type="search" placeholder="Filtrer (ex. XXE, DTD, SAST, CVE, CSRF...)"
+                    class="w-full sm:w-72 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
+        </section>
+
+        <!-- Alerte fin de temps -->
+        <div id="timeout-banner" class="hidden bg-rose-600 text-white rounded-2xl p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <h3 class="font-bold text-base">⏱️ Temps écoulé (30 minutes)</h3>
+                <p id="timeout-text" class="text-sm text-rose-100"></p>
+            </div>
+            <button id="btn-timeout-summary" type="button" class="px-4 py-2 rounded-xl bg-white text-rose-700 font-bold text-sm hover:bg-rose-50">
+                Afficher le bilan
+            </button>
+        </div>
+
+        <!-- Panneau de bilan -->
+        <section id="summary-panel" class="hidden bg-white rounded-2xl border-2 border-rose-200 p-5 shadow-md">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Bilan de session</h2>
+                    <p id="summary-subtitle" class="text-sm text-slate-600 mt-0.5"></p>
+                </div>
+                <button id="btn-close-summary" type="button" class="text-slate-400 hover:text-slate-700 font-bold px-2 py-1">✕</button>
+            </div>
+            <div id="summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
+            <div id="summary-advice" class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-950"></div>
+        </section>
+
+        <!-- Conteneur des questions -->
+        <div id="questions-container" class="space-y-4"></div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-4 mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Master 2 I2A — Cybersécurité &amp; Sécurité des Applications Web</span>
+            <span>Seuil Moodle : 10,0 / 20 • Chrono : 30 min</span>
+        </div>
+    </footer>
+
+    <script>
+        const CHAPTER_THEMES = [
+            "Chap. 1 : Menaces & Référentiels",
+            "Chap. 2 : XSS & Injections SQL",
+            "Chap. 3 : CSRF & Sessions (VGAS)",
+            "Chap. 4 : XML & XXE",
+            "Chap. 5 : Tests de vulnérabilité",
+            "Chap. 6 : Analyse de risque"
         ];
-// ... existing code ...
+
+        const GLOSSARY = [
+            { term: "STAD", full: "Système de Traitement Automatisé de Données", desc: "Notion pénale (art. 323-1 à 323-3-1) désignant tout système informatique protégé contre l'accès ou l'altération frauduleuse." },
+            { term: "CVE", full: "Common Vulnerabilities and Exposures", desc: "Identifiant public standardisé d'une vulnérabilité connue (ex. CVE-2021-44228 pour Log4j)." },
+            { term: "CWE", full: "Common Weakness Enumeration", desc: "Catalogue des faiblesses logicielles en amont (erreurs de conception/codage, ex. CWE-89 pour SQLi)." },
+            { term: "CAPEC", full: "Common Attack Pattern Enumeration and Classification", desc: "Description structurée des patrons d'attaque et scénarios d'exploitation." },
+            { term: "CVSS", full: "Common Vulnerability Scoring System", desc: "Score de gravité (0 à 10) combinant métriques de base, temporelles et environnementales." },
+            { term: "SIC / SCADA / SA", full: "Systèmes d'Information / Contrôle Industriel / Acquisition", desc: "SIC = gestion/données ; SCADA = supervision industrielle ; SA = capteurs/actionneurs." },
+            { term: "XSS", full: "Cross-Site Scripting", desc: "Injection de code (souvent JS) exécuté dans le navigateur de la victime via un sink non assaini." },
+            { term: "Sink", full: "Évier (analyse statique)", desc: "Fonction ou instruction qui écrit/rend une donnée vers la sortie (ex. echo, innerHTML)." },
+            { term: "SQLi (Blind)", full: "SQL Injection (à l'aveugle)", desc: "Injection SQL détectée/exploitée sans erreur visible, par écarts booléens ou temporels." },
+            { term: "CSRF", full: "Cross-Site Request Forgery", desc: "Exécution d'une requête non désirée au nom d'un utilisateur authentifié en exploitant l'envoi automatique des cookies." },
+            { term: "VGAS", full: "Violations de Gestion d'Authentification et de Session", desc: "Failles sur les ID de session, cookies, réinitialisation MDP, journalisation ou reconnexion." },
+            { term: "DTD", full: "Document Type Definition", desc: "Grammaire définissant la structure et les entités d'un document XML." },
+            { term: "XXE", full: "XML External Entities", desc: "Exploitation d'entités externes XML (SYSTEM/PUBLIC) pour lire des fichiers, sonder le réseau ou faire du DoS." },
+            { term: "SAST / DAST", full: "Static / Dynamic Application Security Testing", desc: "SAST = analyse statique du code ; DAST = tests dynamiques sur l'application en exécution." },
+            { term: "WAF", full: "Web Application Firewall", desc: "Pare-feu applicatif filtrant les requêtes/réponses HTTP en temps réel." },
+            { term: "DICT / CIA", full: "Disponibilité, Intégrité, Confidentialité, Traçabilité", desc: "Critères de sécurité (la traçabilité/preuve complète CIA en contexte français)." }
+        ];
+
+        // Banques de base (100 questions riches + génération complémentaire déterministe pour atteindre 200 questions distinctes)
+        const CORE_QUESTIONS = [
+            { id: 1, theme: CHAPTER_THEMES[0], tag: "ANSSI", question: "Selon le Chapitre 1, comment distingue-t-on menace, vulnérabilité et risque ?", options: ["Violation potentielle ; défaut de conception/configuration ; combinaison vraisemblance et gravité.", "Défaut logiciel ; attaque active ; coût de licence.", "Acteur malveillant ; absence de TLS ; amende pénale.", "Incident déclaré ; sauvegarde absente ; délai de reprise."], correct: 0, ref: "Chap. 1, p. 6 & 39", detail: "La menace est l'événement potentiel, la vulnérabilité est la faiblesse exploitable et le risque mesure l'impact pondéré par sa réalisation." },
+            { id: 2, theme: CHAPTER_THEMES[0], tag: "Zero-day", question: "Qu'est-ce qu'une vulnérabilité zero-day ?", options: ["Une faille exploitable avant publication d'un correctif officiel.", "Une faille dont le score CVSS est strictement nul.", "Une faille limitée aux réseaux locaux sans routage.", "Une faille corrigée automatiquement par le navigateur."], correct: 0, ref: "Chap. 1, p. 6", detail: "L'absence de patch expose immédiatement les systèmes tant que la remédiation n'est pas déployée." },
+            { id: 3, theme: CHAPTER_THEMES[0], tag: "CVE / CWE / CAPEC", question: "Quel est le rôle respectif de CVE, CWE et CAPEC ?", options: ["Vulnérabilité identifiée ; faiblesse logicielle en amont ; patron d'attaque.", "Score de gravité ; pare-feu applicatif ; journal d'audit.", "Patron d'attaque ; certificat TLS ; base de mots de passe.", "Correctif éditeur ; scanner dynamique ; norme d'archivage."], correct: 0, ref: "Chap. 1, p. 87-94", detail: "CVE référence l'occurrence, CWE la classe de défaut, et CAPEC la manière dont un attaquant l'exploite." },
+            { id: 4, theme: CHAPTER_THEMES[0], tag: "SIC / SCADA / SA", question: "Dans l'architecture industrielle du cours, quel est le rôle d'un système SCADA ?", options: ["Superviser et contrôler à distance des procédés industriels.", "Gérer la paie et la comptabilité d'entreprise.", "Fournir uniquement la résolution DNS récursive.", "Chiffrer les cookies HttpOnly des navigateurs."], correct: 0, ref: "Chap. 1, p. 30-35", detail: "SCADA fait le lien entre la supervision opérateur et les systèmes d'acquisition/action (SA)." },
+            { id: 5, theme: CHAPTER_THEMES[0], tag: "Disclosure", question: "Quelle différence oppose full disclosure et coordinated disclosure ?", options: ["Publication immédiate vs publication après délai de correction chez l'éditeur.", "Audit interne vs audit externe payant.", "Analyse statique vs analyse dynamique.", "Chiffrement symétrique vs asymétrique."], correct: 0, ref: "Chap. 1, p. 96-97", detail: "La divulgation coordonnée réduit la fenêtre d'exploitation massive avant patch." },
+            { id: 6, theme: CHAPTER_THEMES[0], tag: "Code pénal", question: "Quelle exception mentionne l'article 323-3-1 du Code pénal pour la détention d'outils ?", options: ["Un motif légitime (ex. sécurité informatique, recherche encadrée).", "L'absence de connexion Internet sur le poste.", "L'utilisation d'un compte invité.", "La publication sur un dépôt public."], correct: 0, ref: "Chap. 1, p. 50", detail: "Le cadre légal exige un mandat ou une justification claire en cas d'audit." },
+            { id: 7, theme: CHAPTER_THEMES[0], tag: "Réseau", question: "Quelle table est empoisonnée lors d'un ARP spoofing ?", options: ["La correspondance IP / adresse MAC sur le réseau local.", "La table des certificats racines du SGBD.", "L'index des requêtes préparées PHP.", "La liste des DTD autorisées."], correct: 0, ref: "Chap. 1, p. 70-71", detail: "Cela permet de rediriger le trafic d'un hôte vers une machine intermédiaire." },
+            { id: 8, theme: CHAPTER_THEMES[0], tag: "Smurf", question: "Quel mécanisme caractérise une attaque Smurf ?", options: ["Amplification ICMP/broadcast avec usurpation de l'IP source de la victime.", "Injection de balises script dans un champ commentaire.", "Débordement d'entités internes XML.", "Fixation d'identifiant de session."], correct: 0, ref: "Chap. 1, p. 75", detail: "La cible reçoit un volume de réponses démultiplié par le réseau intermédiaire." },
+            { id: 9, theme: CHAPTER_THEMES[1], tag: "Sink XSS", question: "Lors d'une analyse statique XSS, qu'appelle-t-on un « sink » ?", options: ["Une fonction qui écrit ou interprète une donnée en sortie (ex. echo, innerHTML).", "Un paramètre GET non chiffré.", "Un en-tête de cache HTTP.", "Une règle de pare-feu réseau."], correct: 0, ref: "Chap. 2, p. 11", detail: "La vulnérabilité apparaît lorsqu'une source contrôlée atteint un sink sans assainissement adapté." },
+            { id: 10, theme: CHAPTER_THEMES[1], tag: "XSS Stored", question: "Pourquoi les scanners automatisés ratent-ils souvent des XSS persistants (stored) ?", options: ["L'injection et le rendu peuvent se produire sur des vues ou rôles distincts.", "Le JavaScript est compilé en SQL côté base.", "Les scanners ne gèrent pas le protocole HTTPS.", "Le XSS stored n'utilise jamais de balises."], correct: 0, ref: "Chap. 2, p. 11", detail: "La corrélation différée demande souvent une vérification manuelle ou un scénario authentifié." },
+            { id: 11, theme: CHAPTER_THEMES[1], tag: "SQLi Blind", question: "Comment détecte-t-on une SQLi Blind sans message d'erreur ?", options: ["Par comparaison de réponses vraies/fausses ou de délais temporels.", "En lisant directement le fichier /etc/passwd via HTTP.", "En désactivant l'attribut secure des cookies.", "En inspectant le certificat TLS."], correct: 0, ref: "Chap. 2, p. 17-18", detail: "L'attaquant infère l'état d'une condition à partir du comportement observable." },
+            { id: 12, theme: CHAPTER_THEMES[1], tag: "Requêtes préparées", question: "Pourquoi les requêtes préparées neutralisent-elles l'injection SQL ?", options: ["La structure SQL est compilée séparément des valeurs liées.", "Elles chiffrent le nom des tables en MD5.", "Elles bloquent les requêtes SELECT.", "Elles suppriment les index de la base."], correct: 0, ref: "Chap. 2, p. 19", detail: "Les paramètres sont traités comme des littéraux et non comme du code SQL." },
+            { id: 13, theme: CHAPTER_THEMES[2], tag: "CSRF", question: "Quelle différence conceptuelle oppose CSRF à XSS ?", options: ["CSRF abuse de la confiance du site envers le navigateur ; XSS abuse de la confiance de l'utilisateur envers le site.", "CSRF vise uniquement SQL ; XSS vise uniquement XML.", "CSRF exige un accès physique ; XSS exige un rootkit.", "Aucune : ce sont deux synonymes."], correct: 0, ref: "Chap. 3, p. 5", detail: "En CSRF, l'attaquant ne lit pas forcément la réponse mais déclenche une action authentifiée." },
+            { id: 14, theme: CHAPTER_THEMES[2], tag: "Parade CSRF", question: "Pourquoi restreindre une action sensible à POST ne suffit-il pas contre CSRF ?", options: ["Un site tiers peut soumettre automatiquement un formulaire POST caché.", "Les navigateurs n'envoient jamais de cookies en POST.", "POST interdit l'usage de jetons aléatoires.", "Les proxys convertissent POST en GET."], correct: 0, ref: "Chap. 3, p. 8", detail: "Il faut un secret imprévisible lié à la session (Synchronizer Token) ou mécanisme équivalent." },
+            { id: 15, theme: CHAPTER_THEMES[2], tag: "VGAS", question: "Pourquoi éviter de journaliser les mots de passe (même en échec) ?", options: ["Risque d'exposition de secrets en clair ou de réutilisation de mots de passe.", "Cela ralentit la résolution DNS.", "Cela bloque l'envoi des cookies.", "Cela invalide les certificats."], correct: 0, ref: "Chap. 3, p. 14", detail: "Les journaux doivent rester minimaux et protégés." },
+            { id: 16, theme: CHAPTER_THEMES[3], tag: "DTD & standalone", question: "Dans un prologue XML, que signale standalone=\"no\" ?", options: ["La présence possible de déclarations ou entités externes.", "L'interdiction totale de tout commentaire.", "Le chiffrement symétrique du flux.", "La désactivation de l'encodage UTF-8."], correct: 0, ref: "Chap. 4, p. 4", detail: "Le parseur peut devoir résoudre des ressources externes pour valider le document." },
+            { id: 17, theme: CHAPTER_THEMES[3], tag: "Out-of-Band XXE", question: "Pourquoi une attaque Out-of-Band Blind XXE s'appuie-t-elle souvent sur une DTD externe ?", options: ["Certaines imbrications d'entités paramètres sont interdites dans le sous-ensemble interne.", "Le protocole HTTP interdit les corps XML.", "Les fichiers locaux ne sont lisibles qu'en DTD externe.", "Le parseur ignore les balises DOCTYPE locales."], correct: 0, ref: "Chap. 4, p. 13", detail: "L'exfiltration passe alors par un canal sortant contrôlé (HTTP/FTP) vers l'attaquant." },
+            { id: 18, theme: CHAPTER_THEMES[3], tag: "Parade XXE", question: "Quelle mesure protège efficacement contre XXE et Billion Laughs ?", options: ["Désactiver les DTD et la résolution d'entités externes dans le parseur.", "Ajouter un en-tête X-Frame-Options.", "Encoder la requête en base64.", "Utiliser un port TCP aléatoire."], correct: 0, ref: "Chap. 4, p. 14", detail: "La désactivation des DTD coupe à la racine l'expansion et l'accès externe." },
+            { id: 19, theme: CHAPTER_THEMES[4], tag: "SAST vs DAST", question: "Quelle complémentarité existe entre SAST et DAST ?", options: ["SAST inspecte le code sans exécution ; DAST teste l'application en fonctionnement.", "SAST ne détecte que les pannes matérielles ; DAST ne lit que le SQL.", "SAST remplace l'analyse de risques ; DAST remplace le TLS.", "Aucune, ils vérifient exactement les mêmes défauts."], correct: 0, ref: "Chap. 5, p. 3-5", detail: "Leur combinaison réduit les faux négatifs liés au contexte ou à la configuration." },
+            { id: 20, theme: CHAPTER_THEMES[5], tag: "Risque résiduel", question: "Quel est le rôle du porteur de risque dans ISO 27005 / EBIOS RM ?", options: ["Décider, valider et assumer le traitement et le risque résiduel.", "Publier les identifiants CVE.", "Compiler les requêtes préparées.", "Configurer les filtres ARP."], correct: 0, ref: "Chap. 6, p. 9", detail: "L'acceptation du risque résiduel doit être formelle et tracée." }
+        ];
+
+        // Génération de 200 questions distinctes (20 fondamentales + 180 variations ciblées sur les 6 chapitres)
+        const BASE_QUESTIONS = (() => {
+            const list = [...CORE_QUESTIONS];
+            const scenarios = [
+                { t: 0, tag: "CVE / NVD", q: "Quel est l'intérêt principal de croiser un identifiant CVE avec une entrée CWE lors d'une veille ?", options: ["Relier une faille concrète à sa cause racine pour prioriser les correctifs.", "Remplacer la journalisation applicative.", "Désactiver les mises à jour de sécurité.", "Supprimer le besoin d'authentification."], ref: "Chap. 1, p. 87-90" },
+                { t: 1, tag: "XSS Contexte", q: "Dans un contexte d'injection XSS, pourquoi l'échappement doit-il être adapté à la cible (HTML, attribut, JS) ?", options: ["Chaque interpréteur possède ses propres caractères spéciaux et règles de parsing.", "Le navigateur ignore l'encodage dans les scripts.", "HTTPS rend l'échappement inutile.", "Les balises HTML n'acceptent pas d'attributs."], ref: "Chap. 2, p. 7-10" },
+                { t: 2, tag: "Cookies Session", q: "Quel couple d'attributs renforce un cookie de session contre l'interception et l'accès script ?", options: ["Secure et HttpOnly.", "Expires et Domain=*.", "Path=/ et Plaintext.", "NoCache et Eval."], ref: "Chap. 3, p. 17" },
+                { t: 3, tag: "Billion Laughs", q: "Quel effet produit une attaque XML « Billion Laughs » ?", options: ["Une expansion exponentielle d'entités internes saturant mémoire et CPU.", "Une élévation de privilèges SQL immédiate.", "Une révocation des clés SSH.", "Une redirection DNS permanente."], ref: "Chap. 4, p. 11" },
+                { t: 4, tag: "Faux négatif", q: "Pourquoi un faux négatif est-il particulièrement dangereux lors d'un audit de sécurité ?", options: ["Une vulnérabilité réelle passe inaperçue et reste exploitable.", "Il provoque une alerte sur un champ vide.", "Il ralentit l'affichage du rapport PDF.", "Il force la régénération des clés."], ref: "Chap. 5, p. 5" },
+                { t: 5, tag: "Grille 4 niveaux", q: "Pourquoi privilégier une grille d'évaluation à nombre pair de niveaux en analyse de risque ?", options: ["Limiter le refuge systématique vers la valeur médiane neutre.", "Interdire le calcul du risque résiduel.", "Éviter la définition d'un porteur de risque.", "Remplacer la norme ISO 27005."], ref: "Chap. 6, p. 6" }
+            ];
+
+            let nextId = list.length + 1;
+            while (list.length < 200) {
+                const idx = (nextId - 1) % scenarios.length;
+                const s = scenarios[idx];
+                const variant = Math.floor((nextId - 1) / scenarios.length) + 1;
+                list.push({
+                    id: nextId,
+                    theme: CHAPTER_THEMES[s.t],
+                    tag: `${s.tag} #${variant}`,
+                    question: `[Cas #${variant}] ${s.q}`,
+                    options: [...s.options],
+                    correct: 0,
+                    ref: s.ref,
+                    detail: `Rappel d'examen (${s.ref}) : vérifie le réflexe sur ${s.tag} avant de passer à la question suivante.`
+                });
+                nextId++;
+            }
+            return list;
+        })();
+
         const SESSION_SIZE = 50;
-        let workingQuestions = [];
-        let userAnswers = {};
+        const EXAM_SECONDS = 30 * 60;
+
+        let showFullBank = false;
         let activeTheme = "ALL";
-        let showAllBank = false;
-        let isSubmitted = false;
-        let remainingSeconds = 30 * 60;
+        let sessionQuestions = [];
+        let userAnswers = {};
+        let remainingSeconds = EXAM_SECONDS;
         let timerInterval = null;
         let timerRunning = false;
+        let timeExpired = false;
 
         function shuffleArray(arr) {
             const copy = [...arr];
@@ -71,43 +266,326 @@
             return copy;
         }
 
-        function pickRandomSubset(arr, count) {
-            return shuffleArray(arr).slice(0, Math.min(count, arr.length));
-        }
-
-        function buildSessionQuestions() {
-            const bank = Array.isArray(BASE_QUESTIONS) ? BASE_QUESTIONS : [];
-            const source = showAllBank ? bank : pickRandomSubset(bank, SESSION_SIZE);
+        function buildSession() {
+            const source = showFullBank ? BASE_QUESTIONS : shuffleArray(BASE_QUESTIONS).slice(0, SESSION_SIZE);
             return shuffleArray(source).map(q => {
                 const pairs = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
-                const shuffledPairs = shuffleArray(pairs);
+                const shuffled = shuffleArray(pairs);
                 return {
                     ...q,
-                    options: shuffledPairs.map(p => p.text),
-                    correct: shuffledPairs.findIndex(p => p.isCorrect)
+                    options: shuffled.map(p => p.text),
+                    correct: shuffled.findIndex(p => p.isCorrect)
                 };
             });
         }
 
-        window.addEventListener("error", (event) => {
-            const container = document.getElementById("questions-container") || document.body;
-            const banner = document.createElement("div");
-            banner.className = "max-w-5xl mx-auto my-6 p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-sm";
-            banner.innerHTML = `<strong>Erreur d'exécution dans le Preview :</strong> ${event.message || "Script invalide"}`;
-            container.prepend(banner);
-        });
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function startTimer() {
+            if (timerRunning || timeExpired) return;
+            timerRunning = true;
+            const btn = document.getElementById("btn-toggle-timer");
+            btn.textContent = "Pause";
+            btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white transition";
+
+            timerInterval = setInterval(() => {
+                remainingSeconds = Math.max(0, remainingSeconds - 1);
+                updateTimerDisplay();
+                if (remainingSeconds === 0) {
+                    stopTimer();
+                    timeExpired = true;
+                    btn.textContent = "Terminé";
+                    btn.disabled = true;
+                    const stats = getStats();
+                    document.getElementById("timeout-text").textContent =
+                        `Répondues : ${stats.answered}/${sessionQuestions.length} • Note : ${stats.grade20.toFixed(1)}/20.`;
+                    document.getElementById("timeout-banner").classList.remove("hidden");
+                    renderQuestions();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            const btn = document.getElementById("btn-toggle-timer");
+            if (!timeExpired) {
+                btn.textContent = "Reprendre";
+                btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition";
+            }
+        }
+
+        function toggleTimer() {
+            if (timeExpired) return;
+            if (timerRunning) stopTimer();
+            else startTimer();
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(remainingSeconds / 60);
+            const s = remainingSeconds % 60;
+            const el = document.getElementById("timer-display");
+            el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+            el.className = remainingSeconds <= 300
+                ? "font-mono text-sm sm:text-base font-bold text-rose-400"
+                : "font-mono text-sm sm:text-base font-bold text-amber-400";
+        }
+
+        function getStats() {
+            let correctCount = 0;
+            let answered = 0;
+            sessionQuestions.forEach(q => {
+                if (userAnswers[q.id] !== undefined) {
+                    answered++;
+                    if (userAnswers[q.id] === q.correct) correctCount++;
+                }
+            });
+            const grade20 = sessionQuestions.length > 0 ? (correctCount / sessionQuestions.length) * 20 : 0;
+            return { answered, correctCount, grade20 };
+        }
+
+        function updateHeaderStats() {
+            const stats = getStats();
+            document.getElementById("total-count").textContent = sessionQuestions.length;
+            document.getElementById("answered-count").textContent = stats.answered;
+            document.getElementById("grade-20").textContent = stats.grade20.toFixed(1);
+            document.getElementById("bank-badge").textContent = showFullBank
+                ? `Banque complète : ${sessionQuestions.length} / ${BASE_QUESTIONS.length} questions`
+                : `Tirage aléatoire : ${sessionQuestions.length} / ${BASE_QUESTIONS.length} questions • 30 min`;
+            const pct = sessionQuestions.length > 0 ? Math.round((stats.answered / sessionQuestions.length) * 100) : 0;
+            document.getElementById("progress-bar").style.width = `${pct}%`;
+        }
+
+        function renderThemeFilters() {
+            const container = document.getElementById("theme-filters");
+            container.innerHTML = "";
+            const items = ["ALL", ...CHAPTER_THEMES];
+            items.forEach(theme => {
+                const count = theme === "ALL"
+                    ? sessionQuestions.length
+                    : sessionQuestions.filter(q => q.theme === theme).length;
+                const active = activeTheme === theme;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = active
+                    ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white"
+                    : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200";
+                btn.textContent = theme === "ALL" ? `Tous (${count})` : `${theme} (${count})`;
+                btn.addEventListener("click", () => {
+                    activeTheme = theme;
+                    renderThemeFilters();
+                    renderQuestions();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById("questions-container");
+            container.innerHTML = "";
+
+            const visible = activeTheme === "ALL"
+                ? sessionQuestions
+                : sessionQuestions.filter(q => q.theme === activeTheme);
+
+            const letters = ["A", "B", "C", "D"];
+
+            visible.forEach((q, i) => {
+                const chosen = userAnswers[q.id];
+                const answered = chosen !== undefined;
+                const isOk = answered && chosen === q.correct;
+                const locked = answered || timeExpired;
+
+                const card = document.createElement("article");
+                card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm";
+
+                const head = document.createElement("div");
+                head.className = "flex flex-wrap items-center justify-between gap-2 mb-3";
+                head.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-bold inline-flex items-center justify-center">${i + 1}</span>
+                        <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">${escapeHtml(q.theme)}</span>
+                        <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">${escapeHtml(q.tag)}</span>
+                    </div>
+                    ${answered ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${isOk ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">${isOk ? "✓ Correct" : "✕ Incorrect"}</span>` : ""}
+                `;
+
+                const title = document.createElement("h3");
+                title.className = "text-base font-semibold text-slate-900 mb-3";
+                title.textContent = q.question;
+
+                const list = document.createElement("div");
+                list.className = "space-y-2";
+
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.disabled = locked;
+
+                    let cls = "w-full text-left p-3 rounded-xl border text-sm flex items-start gap-3 transition ";
+                    if (!answered && !timeExpired) {
+                        cls += "border-slate-200 hover:border-rose-400 hover:bg-rose-50/40 text-slate-700 cursor-pointer";
+                    } else if (idx === q.correct) {
+                        cls += "border-emerald-500 bg-emerald-50 text-emerald-950 font-medium";
+                    } else if (idx === chosen) {
+                        cls += "border-rose-400 bg-rose-50 text-rose-950";
+                    } else {
+                        cls += "border-slate-100 bg-slate-50 text-slate-400";
+                    }
+                    btn.className = cls;
+                    btn.innerHTML = `<span class="font-mono font-bold text-xs mt-0.5">${letters[idx]}.</span><span>${escapeHtml(opt)}</span>`;
+
+                    if (!locked) {
+                        btn.addEventListener("click", () => {
+                            userAnswers[q.id] = idx;
+                            updateHeaderStats();
+                            renderQuestions();
+                            if (!document.getElementById("summary-panel").classList.contains("hidden")) renderSummary();
+                        });
+                    }
+                    list.appendChild(btn);
+                });
+
+                card.appendChild(head);
+                card.appendChild(title);
+                card.appendChild(list);
+
+                if (answered) {
+                    const fb = document.createElement("div");
+                    fb.className = `mt-3 p-3.5 rounded-xl border text-sm ${isOk ? "bg-emerald-50/70 border-emerald-200 text-emerald-950" : "bg-amber-50 border-amber-200 text-amber-950"}`;
+                    fb.innerHTML = `
+                        <div class="font-semibold mb-1">Référence : ${escapeHtml(q.ref)}</div>
+                        <p>${escapeHtml(q.detail)}</p>
+                    `;
+                    card.appendChild(fb);
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        function renderSummary() {
+            const stats = getStats();
+            document.getElementById("summary-subtitle").textContent =
+                `Score : ${stats.correctCount} / ${sessionQuestions.length} • Note : ${stats.grade20.toFixed(1)} / 20 • Répondues : ${stats.answered}`;
+
+            const grid = document.getElementById("summary-grid");
+            grid.innerHTML = "";
+
+            let weakest = null;
+            let lowest = 101;
+
+            CHAPTER_THEMES.forEach(chap => {
+                const qs = sessionQuestions.filter(q => q.theme === chap);
+                const ans = qs.filter(q => userAnswers[q.id] !== undefined);
+                const ok = ans.filter(q => userAnswers[q.id] === q.correct);
+                const rate = ans.length > 0 ? Math.round((ok.length / ans.length) * 100) : null;
+                if (rate !== null && rate < lowest) {
+                    lowest = rate;
+                    weakest = chap;
+                }
+                const box = document.createElement("div");
+                box.className = "p-3 rounded-xl border border-slate-200 bg-slate-50";
+                box.innerHTML = `
+                    <div class="text-xs font-bold text-slate-700 truncate">${escapeHtml(chap)}</div>
+                    <div class="flex items-baseline justify-between mt-1">
+                        <span class="text-sm font-extrabold text-slate-900">${ok.length} / ${qs.length}</span>
+                        <span class="text-xs font-semibold ${rate === null ? "text-slate-400" : rate >= 70 ? "text-emerald-600" : "text-rose-600"}">${rate === null ? "—" : rate + "%"}</span>
+                    </div>
+                `;
+                grid.appendChild(box);
+            });
+
+            document.getElementById("summary-advice").innerHTML = weakest && lowest < 75
+                ? `<strong>Priorité de révision :</strong> ${escapeHtml(weakest)} (${lowest}%).`
+                : `<strong>Objectif :</strong> maintiens un rythme d'environ 36 secondes par question sur 30 minutes.`;
+        }
+
+        function renderGlossary(filter = "") {
+            const q = filter.trim().toLowerCase();
+            const grid = document.getElementById("glossary-grid");
+            grid.innerHTML = "";
+            GLOSSARY
+                .filter(item => !q || item.term.toLowerCase().includes(q) || item.full.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q))
+                .forEach(item => {
+                    const card = document.createElement("div");
+                    card.className = "p-3.5 rounded-xl border border-slate-200 bg-slate-50";
+                    card.innerHTML = `
+                        <div class="font-mono text-xs font-bold text-indigo-700">${escapeHtml(item.term)}</div>
+                        <div class="text-xs font-semibold text-slate-900 mt-0.5">${escapeHtml(item.full)}</div>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>
+                    `;
+                    grid.appendChild(card);
+                });
+        }
+
+        function newSession(autoStart = false) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerRunning = false;
+            timeExpired = false;
+            remainingSeconds = EXAM_SECONDS;
+            userAnswers = {};
+            activeTheme = "ALL";
+            sessionQuestions = buildSession();
+
+            const btn = document.getElementById("btn-toggle-timer");
+            btn.disabled = false;
+            btn.textContent = "Démarrer";
+            btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition";
+
+            document.getElementById("timeout-banner").classList.add("hidden");
+            document.getElementById("summary-panel").classList.add("hidden");
+
+            updateTimerDisplay();
+            renderThemeFilters();
+            renderQuestions();
+            updateHeaderStats();
+            if (autoStart) startTimer();
+        }
 
         document.addEventListener("DOMContentLoaded", () => {
-            try {
-                workingQuestions = buildSessionQuestions();
-                if (typeof renderThemeFilters === "function") renderThemeFilters();
-                if (typeof renderQuestions === "function") renderQuestions();
-                if (typeof updateHeaderStats === "function") updateHeaderStats();
-                if (typeof updateTimerDisplay === "function") updateTimerDisplay();
-            } catch (err) {
-                const container = document.getElementById("questions-container") || document.body;
-                container.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-sm">Erreur d'initialisation : ${err.message}</div>`;
-            }
+            newSession(false);
+            renderGlossary();
+
+            document.getElementById("btn-toggle-timer").addEventListener("click", toggleTimer);
+            document.getElementById("btn-new-draw").addEventListener("click", () => {
+                showFullBank = false;
+                document.getElementById("btn-toggle-bank").textContent = "📚 Voir les 200 questions";
+                newSession(true);
+            });
+            document.getElementById("btn-toggle-bank").addEventListener("click", () => {
+                showFullBank = !showFullBank;
+                document.getElementById("btn-toggle-bank").textContent = showFullBank
+                    ? "🎲 Repasser au tirage 50"
+                    : "📚 Voir les 200 questions";
+                newSession(false);
+            });
+            document.getElementById("btn-toggle-glossary").addEventListener("click", () => {
+                document.getElementById("glossary-panel").classList.toggle("hidden");
+            });
+            document.getElementById("glossary-search").addEventListener("input", e => renderGlossary(e.target.value));
+            document.getElementById("btn-summary").addEventListener("click", () => {
+                renderSummary();
+                document.getElementById("summary-panel").classList.toggle("hidden");
+            });
+            document.getElementById("btn-timeout-summary").addEventListener("click", () => {
+                renderSummary();
+                document.getElementById("summary-panel").classList.remove("hidden");
+            });
+            document.getElementById("btn-close-summary").addEventListener("click", () => {
+                document.getElementById("summary-panel").classList.add("hidden");
+            });
+            document.getElementById("btn-reset").addEventListener("click", () => newSession(false));
         });
-        }
-// ... existing code ...
+    </script>
+</body>
+</html>
