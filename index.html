@@ -177,30 +177,159 @@
             { id: 15, c: 5, type: "qcu", tag: "Risque brut / résiduel", q: "Quelle différence oppose risque brut et risque résiduel ?", opts: ["Avant mesures vs après mise en œuvre des mesures.", "Après mesures vs après transfert assurantiel.", "Vraisemblance initiale vs gravité pondérée.", "Périmètre interne vs périmètre externe."], ans: 0, ref: "Chap. 6, p. 4 & 13", exp: "Le risque brut reflète l'exposition initiale ; le risque résiduel mesure ce qui subsiste après traitement et doit être accepté." }
         ];
 
-        // Compléter à 140 questions distinctes en variant les formulations et chapitres
-        const BANK = [...CORE_QUESTIONS];
-        const TEMPLATES = [
-            { tag: "Mécanisme", q: (ch) => `${ch} : quel critère doit guider en priorité la remédiation d'une vulnérabilité confirmée ?`, opts: ["La conjugaison de l'exploitabilité, de l'exposition et de l'impact métier.", "L'ordre alphabétique de l'identifiant technique.", "La taille du fichier source ou de la page HTML.", "La couleur dominante du rapport d'audit."], ans: 0, exp: "La priorisation croise faisabilité technique, accessibilité et criticité des actifs (DICT / CIA)." },
-            { tag: "Défense", q: (ch) => `${ch} : quelle approche limite le mieux l'ampleur d'une compromission applicative ?`, opts: ["La défense en profondeur associée au moindre privilège.", "La désactivation globale des journaux applicatifs.", "L'ouverture des ports d'administration sur Internet.", "Le partage d'un compte d'administration unique."], ans: 0, exp: "Cumuler contrôles préventifs, détection et cloisonnement réduit l'impact d'une compromission." },
-            { tag: "Traçabilité", q: (ch) => `${ch} : quel élément est indispensable pour reconstituer une intrusion après coup ?`, opts: ["Des journaux horodatés, intègres et corrélés.", "Une capture d'écran isolée sans contexte.", "La purge systématique des caches locaux.", "Un redémarrage immédiat sans sauvegarde."], ans: 0, exp: "La traçabilité (DICT) permet de reconstituer la chronologie et de contenir l'attaque." },
-            { tag: "Audit", q: (ch) => `${ch} : quelle limite faut-il garder à l'esprit lors de l'interprétation d'un rapport d'audit ?`, opts: ["La distinction entre faux positifs, faux négatifs et contexte métier.", "La présomption d'exhaustivité absolue de l'outil.", "L'absence de vérification manuelle des cas critiques.", "L'ignorance des configurations serveur et réseau."], ans: 0, exp: "Un audit combine automatisation et vérification manuelle pour éviter les angles morts." },
-            { tag: "Gouvernance", q: (ch) => `${ch} : quelle condition rend acceptable le traitement d'un risque résiduel ?`, opts: ["Une validation explicite par le porteur de risque et un suivi périodique.", "Une mention informelle dans un compte rendu oral.", "La suppression de la menace dans le registre.", "Le report indéfini de la revue de sécurité."], ans: 0, exp: "Le risque résiduel doit être assumé formellement par l'autorité compétente." }
+        // Banques d'angles distincts par chapitre pour éviter toute répétition identique
+        const CHAPTER_ANGLES = [
+            [
+                { tag: "Zero-day", q: "Qu'est-ce qui caractérise une vulnérabilité zero-day ?", opts: ["Elle est exploitable avant publication d'un correctif officiel.", "Son score CVSS est toujours inférieur à 2,0.", "Elle n'affecte que les protocoles UDP sans état.", "Elle nécessite l'accès physique au poste client."], ans: 0, ref: "Chap. 1, p. 6", exp: "Zero-day = absence de patch connu au moment de l'exploitation ; la mitigation repose sur le cloisonnement et la détection." },
+                { tag: "Code pénal", q: "Quel principe encadre l'article 323-1 du Code pénal ?", opts: ["La répression de l'accès ou du maintien frauduleux dans un STAD.", "L'autorisation implicite des scans de ports externes.", "L'immunité des audits sans ordre de mission.", "La dépénalisation des altérations sans préjudice."], ans: 0, ref: "Chap. 1, p. 50", exp: "L'accès ou le maintien frauduleux est déjà punissable, avec aggravation en cas d'altération ou de cible étatique." },
+                { tag: "ARP spoofing", q: "Quel mécanisme est falsifié lors d'un ARP spoofing ?", opts: ["La correspondance IP/MAC dans le cache ARP local.", "La signature DNSSEC des zones racines.", "Les certificats X.509 de l'autorité racine.", "Les tables BGP inter-AS."], ans: 0, ref: "Chap. 1, p. 70-71", exp: "L'empoisonnement du cache ARP détourne le trafic L2 vers l'attaquant sur un réseau local non segmenté." },
+                { tag: "Smurf", q: "Quel principe caractérise une attaque Smurf ?", opts: ["Amplification broadcast avec usurpation d'IP source.", "Épuisement des sessions TLS par renégociation.", "Injection d'entités externes dans un flux SOAP.", "Désynchronisation de cookies SameSite."], ans: 0, ref: "Chap. 1, p. 75", exp: "L'usurpation de l'adresse victime dirige les réponses amplifiées vers la cible." },
+                { tag: "CAPEC", q: "À quoi sert le référentiel CAPEC ?", opts: ["Décrire les patrons et scénarios d'attaque récurrents.", "Attribuer un identifiant aux correctifs Linux.", "Calculer le coût d'assurance cyber.", "Remplacer les journaux d'audit système."], ans: 0, ref: "Chap. 1, p. 92-94", exp: "CAPEC relie les faiblesses (CWE) aux modes opératoires observables de l'attaquant." },
+                { tag: "CVSS", q: "Quel groupe CVSS adapte la note au contexte propre de l'organisation ?", opts: ["Le groupe environnemental (Environmental).", "Le groupe lexical (Lexical).", "Le groupe binaire (Binary).", "Le groupe passif (Passive)."], ans: 0, ref: "Chap. 1, p. 89", exp: "Le score environnemental pondère l'impact selon les contrôles et actifs réellement présents." },
+                { tag: "SCADA", q: "Quel est le rôle principal d'un système SCADA ?", opts: ["Superviser et contrôler des procédés à distance.", "Gérer la paie et la comptabilité générale.", "Compiler les dépôts Git d'une équipe.", "Fournir un annuaire LDAP grand public."], ans: 0, ref: "Chap. 1, p. 30-35", exp: "SCADA assure télésurveillance et télécommande des infrastructures industrielles." },
+                { tag: "Non-répudiation", q: "Que garantit la non-répudiation dans un échange ?", opts: ["L'impossibilité de nier l'émission ou la réception prouvée.", "La confidentialité absolue face au stockage local.", "La compression automatique des trames.", "L'anonymat complet de l'émetteur."], ans: 0, ref: "Chap. 1, p. 16", exp: "La preuve cryptographique et la journalisation intègre soutiennent la non-répudiation." },
+                { tag: "Sniffing", q: "Quelle limite rencontre un sniffer passif face à HTTPS ?", opts: ["Il ne lit pas la charge utile chiffrée sans clés.", "Il bloque automatiquement les requêtes POST.", "Il réécrit les en-têtes TCP en transit.", "Il remplace le routage IP."], ans: 0, ref: "Chap. 1, p. 62", exp: "Le chiffrement de transport empêche la lecture en clair des identifiants sur le lien." },
+                { tag: "Forensics", q: "Quelle source est la plus déterminante en investigation numérique ?", opts: ["Les journaux corrélés et horodatés des systèmes.", "Les suppositions sans artefacts persistants.", "La purge préventive des fichiers temporaires.", "L'arrêt sans capture mémoire."], ans: 0, ref: "Chap. 1, p. 51", exp: "La chronologie repose sur des traces intègres issues des hôtes, réseaux et services." }
+            ],
+            [
+                { tag: "Stored XSS", q: "Pourquoi le XSS persistant est-il plus critique que le XSS réfléchi ?", opts: ["Il touche tout visiteur consultant la ressource stockée.", "Il s'exécute uniquement dans le SGBD.", "Il contourne l'obligation d'authentification.", "Il supprime le besoin de navigateur."], ans: 0, ref: "Chap. 2, p. 8-9", exp: "La charge utile survit côté serveur et se déclenche sans ciblage individuel par lien." },
+                { tag: "Liste noire", q: "Pourquoi filtrer uniquement '<script>' échoue-t-il contre le XSS ?", opts: ["D'autres balises, événements et encodages exécutent du JS.", "Le navigateur ignore les attributs HTML.", "Les entités HTML sont interdites en UTF-8.", "La balise script est obligatoire pour l'injection."], ans: 0, ref: "Chap. 2, p. 10", exp: "L'encodage contextuel en sortie et la validation stricte remplacent avantageusement les listes noires." },
+                { tag: "Scanners XSS", q: "Pourquoi un scanner DAST rate-t-il souvent un XSS stocké ?", opts: ["Le rendu peut survenir sur une autre vue ou un autre rôle.", "Les scanners n'envoient jamais de chaînes.", "Le stockage désactive l'exécution JS.", "Les formulaires POST sont exclus."], ans: 0, ref: "Chap. 2, p. 11", exp: "La corrélation différée entre saisie et affichage dépasse souvent l'exploration automatique." },
+                { tag: "DOM XSS", q: "Qu'est-ce qui caractérise une faille DOM XSS ?", opts: ["Le flux source → sink reste côté client dans le DOM.", "La requête SQL est exécutée sans paramètres.", "Le cookie perd l'attribut Path.", "Le certificat TLS est auto-signé."], ans: 0, ref: "Chap. 2, p. 7-11", exp: "Des API comme location.hash alimentant innerHTML créent une exécution locale." },
+                { tag: "Auth SQLi", q: "Quel effet produit une rupture de chaîne suivie de 'OR 1=1' dans un filtre ?", opts: ["Elle modifie la logique booléenne de la clause WHERE.", "Elle chiffre les colonnes de la table.", "Elle force l'usage de requêtes préparées.", "Elle ferme le port TCP 3306."], ans: 0, ref: "Chap. 2, p. 15-16", exp: "Sans paramétrage, l'entrée utilisateur change la structure syntaxique de la requête." },
+                { tag: "UNION SQLi", q: "Quelle contrainte technique encadre l'extraction via UNION SELECT ?", opts: ["La compatibilité du nombre et du type des colonnes.", "La désactivation du moteur de stockage.", "L'absence de clé primaire.", "L'usage exclusif de requêtes DELETE."], ans: 0, ref: "Chap. 2, p. 16-17", exp: "L'union exige un schéma projeté cohérent avec la requête d'origine." },
+                { tag: "Blind temporel", q: "Quand recourt-on à une inférence temporelle en SQLi ?", opts: ["Quand ni erreur ni différence visible n'apparaît.", "Quand la base renvoie le dump complet.", "Quand le WAF bloque tout trafic HTTP.", "Quand l'authentification est MFA."], ans: 0, ref: "Chap. 2, p. 17-18", exp: "La latence induite révèle la vérité d'une condition évaluée par le SGBD." },
+                { tag: "SQLmap", q: "Quel rôle joue SQLmap par rapport à un simple scanner passif ?", opts: ["Automatiser la détection et l'exploitation de SQLi.", "Auditer les licences open source.", "Générer des certificats clients.", "Surveiller la charge CPU."], ans: 0, ref: "Chap. 2, p. 19-20", exp: "L'outil teste et exploite différents vecteurs d'injection sous contrôle." },
+                { tag: "Échappement", q: "Pourquoi l'encodage doit-il être contextuel (HTML, attribut, JS) ?", opts: ["Chaque contexte possède ses propres métacaractères.", "L'encodage HTML suffit pour tout script.", "Le contexte JS ignore les guillemets.", "La base réencode automatiquement."], ans: 0, ref: "Chap. 2, p. 10-12", exp: "Un échappement inadapté au contexte laisse subsister des vecteurs d'exécution." },
+                { tag: "Source / Sink", q: "Quel couple modélise le flux vulnérable en analyse statique ?", opts: ["Une source non fiable vers un sink sans assainissement.", "Un index SQL vers une vue matérialisée.", "Un en-tête TLS vers un socket UDP.", "Un cron vers un pare-feu."], ans: 0, ref: "Chap. 2, p. 11", exp: "La taint analysis suit la propagation des entrées jusqu'aux fonctions sensibles." }
+            ],
+            [
+                { tag: "Mécanisme CSRF", q: "Quelle confiance est détournée dans une attaque CSRF ?", opts: ["Celle du serveur envers les identifiants joints automatiquement.", "Celle du SGBD envers les vues SQL.", "Celle du DNS envers les zones privées.", "Celle du BIOS envers l'USB."], ans: 0, ref: "Chap. 3, p. 5", exp: "Le navigateur joint cookies/auth de la cible à une requête déclenchée depuis un tiers." },
+                { tag: "POST seul", q: "Pourquoi exiger POST ne suffit-il pas contre le CSRF ?", opts: ["Un formulaire tiers peut auto-soumettre du POST.", "POST n'envoie jamais les cookies.", "GET est interdit par HTTP.", "POST désactive la session."], ans: 0, ref: "Chap. 3, p. 8", exp: "La méthode seule ne prouve pas l'origine volontaire de la requête." },
+                { tag: "Jeton en GET", q: "Quel risque crée un jeton anti-CSRF dans une URL GET ?", opts: ["Exposition via historique, logs et en-tête Referer.", "Impossibilité de charger la page.", "Chiffrement désactivé sur TLS.", "Expiration immédiate du cookie."], ans: 0, ref: "Chap. 3, p. 9 & 13", exp: "Les paramètres d'URL fuient plus facilement que les champs corps ou en-têtes." },
+                { tag: "Salage", q: "Quel problème résout le salage d'un mot de passe haché ?", opts: ["Neutraliser les tables arc-en-ciel et homonymies d'empreintes.", "Rendre le hachage réversible par l'admin.", "Remplacer le protocole HTTPS.", "Réduire la longueur du mot de passe."], ans: 0, ref: "Chap. 3, p. 15", exp: "Un sel aléatoire unique par utilisateur empêche les précalculs mutualisés." },
+                { tag: "Chiffrement vs hash", q: "Quand un chiffrement réversible de mot de passe est-il envisagé ?", opts: ["Uniquement si le système doit rejouer le secret en clair.", "Systématiquement pour tout compte web.", "Pour remplacer le contrôle d'accès.", "Pour accélérer la connexion."], ans: 0, ref: "Chap. 3, p. 15", exp: "Le hachage lent salé reste la norme ; la réversibilité accroît le risque en cas de fuite." },
+                { tag: "Fixation session", q: "Quelle mesure limite la fixation de session ?", opts: ["Régénérer l'identifiant après authentification.", "Réutiliser l'ID anonyme initial.", "Publier l'ID dans les logs d'accès.", "Désactiver l'expiration."], ans: 0, ref: "Chap. 3, p. 15-16", exp: "Changer l'ID au changement de privilège invalide un jeton pré-positionné." },
+                { tag: "Attribut Secure", q: "Quel effet produit l'attribut Secure sur un cookie ?", opts: ["Interdire sa transmission hors canal chiffré.", "Bloquer sa lecture par le serveur.", "Effacer le cookie à chaque clic.", "Autoriser l'accès cross-origin."], ans: 0, ref: "Chap. 3, p. 17", exp: "Secure protège le transport contre l'interception sur liaison non chiffrée." },
+                { tag: "Ré-authentification", q: "Quelle action critique justifie une ré-authentification ?", opts: ["Modification d'adresse e-mail ou de mot de passe.", "Consultation du catalogue public.", "Changement de langue d'affichage.", "Ouverture de la page d'accueil."], ans: 0, ref: "Chap. 3, p. 10 & 15", exp: "Confirmer le secret limite l'impact d'une session laissée ouverte." },
+                { tag: "Détection CSRF", q: "Pourquoi l'audit manuel complète-t-il les scanners sur CSRF ?", opts: ["La détection automatique reste limitée sur la logique métier.", "Les scanners ne lisent pas les réponses HTTP.", "CSRF n'existe pas sur les SPA.", "Les en-têtes sont chiffrés."], ans: 0, ref: "Chap. 3, p. 9", exp: "Vérifier quelles actions changent d'état demande une analyse fonctionnelle." },
+                { tag: "ID en URL", q: "Pourquoi éviter l'identifiant de session dans l'URL ?", opts: ["Risque de capture par partage de lien et Referer.", "Interdiction syntaxique RFC.", "Perte de compatibilité TLS.", "Blocage par les proxys."], ans: 0, ref: "Chap. 3, p. 13-14", exp: "Les cookies dédiés offrent un meilleur cadrage de portée et d'attributs." }
+            ],
+            [
+                { tag: "Prérequis XXE", q: "Quelle condition rend une application vulnérable aux XXE ?", opts: ["Un parseur acceptant des DTD et résolvant des entités externes.", "L'absence d'index sur la base SQL.", "L'usage de JSON sans schéma.", "La compression GZIP activée."], ans: 0, ref: "Chap. 4, p. 9", exp: "Sans résolution d'entités externes ni DTD actives, l'injection XML n'accède pas aux ressources." },
+                { tag: "Protocole SAML", q: "Pourquoi SAML est-il concerné par les enjeux XXE ?", opts: ["Il repose sur des assertions XML échangées pour l'SSO.", "Il remplace le routage IP.", "Il compile du bytecode Java.", "Il chiffre les disques locaux."], ans: 0, ref: "Chap. 4, p. 8-9", exp: "Le traitement d'assertions XML non durcies peut exposer à des lectures ou validations falsifiées." },
+                { tag: "Billion laughs", q: "Quel mécanisme provoque l'attaque Billion Laughs ?", opts: ["L'expansion exponentielle d'entités internes imbriquées.", "L'inondation SYN sur le port 443.", "La collision MD5 sur un jeton.", "Le contournement du pare-feu ARP."], ans: 0, ref: "Chap. 4, p. 11", exp: "Une faible charge XML génère un volume mémoire/CPU massif lors du développement." },
+                { tag: "Quadratic blowup", q: "En quoi Quadratic Blowup diffère-t-il de Billion Laughs ?", opts: ["Il répète une entité volumineuse sans imbrication profonde.", "Il exfiltre /etc/shadow par DNS.", "Il modifie le schéma SQL.", "Il exige un accès SSH."], ans: 0, ref: "Chap. 4, p. 11", exp: "Utile pour contourner des garde-fous ciblant uniquement la profondeur d'imbrication." },
+                { tag: "Entité paramètre", q: "À quoi sert une entité paramètre (%nom;) en DTD ?", opts: ["Composer ou déclencher des résolutions au sein de la DTD.", "Remplacer les balises HTML body.", "Signer un certificat TLS.", "Indexer une table."], ans: 0, ref: "Chap. 4, p. 6-7", exp: "La syntaxe en '%' est propre aux déclarations de DTD." },
+                { tag: "DTD externe", q: "Pourquoi recourir à une DTD externe en Blind XXE ?", opts: ["Certaines références d'entités sont interdites en interne.", "La DTD interne est ignorée par HTTP.", "Le parseur refuse tout DOCTYPE local.", "L'encodage UTF-8 l'exige."], ans: 0, ref: "Chap. 4, p. 13", exp: "La grammaire XML limite l'imbrication de références dans le sous-ensemble interne." },
+                { tag: "standalone", q: "Que signifie standalone=\"no\" dans un prologue XML ?", opts: ["Le document peut dépendre de déclarations externes.", "Le parseur doit ignorer les erreurs.", "Le flux est chiffré de bout en bout.", "Aucune DTD n'est autorisée."], ans: 0, ref: "Chap. 4, p. 4", exp: "Indique l'existence potentielle de dépendances hors du document principal." },
+                { tag: "Limites filtres", q: "Pourquoi une liste noire de mots-clés est-elle fragile face aux XXE ?", opts: ["Encodages, schémas alternatifs et variantes contournent le filtre.", "XML interdit les commentaires.", "Les parseurs ignorent SYSTEM.", "La validation est inutile."], ans: 0, ref: "Chap. 4, p. 14", exp: "Désactiver les DTD au niveau du parseur reste la mesure structurelle." },
+                { tag: "SOAP / XML-RPC", q: "Quel risque commun touche SOAP et XML-RPC mal configurés ?", opts: ["Parsing XML permissif menant à XXE ou DoS.", "Absence de contrôle d'intégrité TCP.", "Fuite systématique des clés TPM.", "Corruption du MBR."], ans: 0, ref: "Chap. 4, p. 3 & 9", exp: "Le durcissement de la fabrique XML s'applique à tous les endpoints SOAP/XML-RPC." },
+                { tag: "SSRF lié", q: "Quel rebond réseau peut accompagner une résolution d'entité externe ?", opts: ["L'interrogation de services internes joignables par le serveur.", "La mise à jour du microcode BIOS.", "La révocation des baux DHCP.", "La défragmentation NTFS."], ans: 0, ref: "Chap. 4, p. 9-14", exp: "Le serveur agit comme relais vers des ressources non exposées directement." }
+            ],
+            [
+                { tag: "Faux négatif", q: "Pourquoi un faux négatif est-il particulièrement trompeur en audit ?", opts: ["Il laisse croire à l'absence d'une faille pourtant réelle.", "Il ralentit la compilation du projet.", "Il bloque les connexions SSH.", "Il efface les sauvegardes."], ans: 0, ref: "Chap. 5, p. 5", exp: "Un angle mort non signalé fausse la priorisation de la remédiation." },
+                { tag: "Crawler", q: "Quel est le rôle initial d'un crawler dans un scanner web ?", opts: ["Recenser pages, routes, formulaires et points d'entrée.", "Déchiffrer le trafic TLS.", "Appliquer les correctifs OS.", "Rédiger l'analyse d'impact."], ans: 0, ref: "Chap. 5, p. 10-11", exp: "La cartographie conditionne la couverture des tests d'injection." },
+                { tag: "Fuzzing", q: "Quel type de défaut le fuzzing révèle-t-il le plus naturellement ?", opts: ["Erreurs de parsing, bornes et plantages sur entrées atypiques.", "Mauvais alignement d'un modèle EBIOS RM.", "Absence de clause RGPD.", "Retard de renouvellement DNS."], ans: 0, ref: "Chap. 5, p. 5 & 12", exp: "L'injection massive d'entrées anormales expose les robustesses insuffisantes." },
+                { tag: "Proxy intrusif", q: "Quel intérêt offre un proxy interceptant en test applicatif ?", opts: ["Inspecter et rejouer précisément chaque requête HTTP.", "Remplacer les tests unitaires.", "Chiffrer la base de données.", "Supprimer les sessions."], ans: 0, ref: "Chap. 5, p. 10-12", exp: "Permet de valider des cas métier que l'automatisation n'atteint pas." },
+                { tag: "Nettoyage", q: "Pourquoi la phase de nettoyage est-elle indispensable après un pentest ?", opts: ["Retirer comptes, fichiers ou configurations de test laissés en place.", "Masquer les vulnérabilités au RSSI.", "Réinitialiser les logs d'audit.", "Éviter la rédaction du rapport."], ans: 0, ref: "Chap. 5, p. 8-9", exp: "Restaure l'intégrité opérationnelle et évite qu'une porte de test reste exploitable." },
+                { tag: "Boîte grise", q: "Quel avantage distingue l'audit en boîte grise ?", opts: ["Combiner contexte interne partiel et vérification réaliste.", "Ne fournir aucune information technique.", "Exclure toute authentification.", "Remplacer la revue de code."], ans: 0, ref: "Chap. 5, p. 3-6", exp: "Optimise le temps d'audit sur les zones sensibles sans perdre l'approche externe." },
+                { tag: "Revue manuelle", q: "Quelle limite commune touche SAST et DAST sans expertise humaine ?", opts: ["L'interprétation de la logique métier et des droits d'accès.", "La détection des en-têtes HTTP.", "L'inventaire des dépendances.", "La mesure du temps de réponse."], ans: 0, ref: "Chap. 5, p. 4-11", exp: "Les règles génériques saisissent mal les incohérences fonctionnelles." },
+                { tag: "Priorisation", q: "Comment exploiter conjointement alertes SAST et DAST ?", opts: ["Croiser preuves d'exploitabilité et chemins de code exposés.", "Conserver uniquement le plus long rapport.", "Ignorer les alertes moyennes.", "Supprimer les doublons au hasard."], ans: 0, ref: "Chap. 5, p. 5-11", exp: "Le recoupement réduit le bruit et accélère la correction." },
+                { tag: "Cadrage", q: "Que doit fixer le cadrage avant tout test offensif ?", opts: ["Périmètre, fenêtres autorisées, règles d'arrêt et responsabilités.", "Le nom des attaquants potentiels.", "La suppression des alertes SOC.", "Le budget marketing."], ans: 0, ref: "Chap. 5, p. 6-7", exp: "Prévient les débordements techniques et juridiques." },
+                { tag: "Restitution", q: "Que doit contenir une restitution actionnable de vulnérabilité ?", opts: ["Preuve reproductible, impact contextualisé et remédiation vérifiable.", "Uniquement un score sans explication.", "Le dump complet des données clients.", "Une promesse de patch."], ans: 0, ref: "Chap. 5, p. 8-9", exp: "Facilite la correction par les équipes et le contrôle post-correctif." }
+            ],
+            [
+                { tag: "DICT", q: "Que complète la traçabilité (T) dans le modèle DICT ?", opts: ["La capacité à imputer et reconstituer les actions.", "Le chiffrement symétrique des disques.", "La redondance électrique.", "La traduction des RFC."], ans: 0, ref: "Chap. 6, p. 3", exp: "DICT ajoute la preuve/traçabilité explicite aux trois piliers CIA." },
+                { tag: "Échelle paire", q: "Pourquoi préférer une échelle paire (ex. 1-4) en cotation de risque ?", opts: ["Réduire le biais de refuge systématique au centre.", "Interdire les notes élevées.", "Simplifier l'export CSV.", "Éviter la multiplication."], ans: 0, ref: "Chap. 6, p. 6", exp: "Force une prise de position plus nette entre niveaux." },
+                { tag: "Options traitement", q: "Quelle option consiste à transférer l'impact financier d'un risque ?", opts: ["Le partage (ou transfert, ex. assurance).", "Le refus d'activité.", "La réduction technique.", "L'ignorance documentaire."], ans: 0, ref: "Chap. 6, p. 4", exp: "Réduction, maintien, refus et partage constituent les 4 options classiques." },
+                { tag: "Porteur de risque", q: "Quel est le rôle central du porteur de risque ?", opts: ["Assumer et valider formellement le traitement et le résiduel.", "Compiler les noyaux Linux.", "Scanner les ports externes.", "Émettre les CVE."], ans: 0, ref: "Chap. 6, p. 9 & 13", exp: "La responsabilité d'acceptation appartient à l'autorité métier/gestionnaire." },
+                { tag: "Méthode quant.", q: "Quel exemple relève d'une approche quantitative des risques ?", opts: ["L'estimation probabiliste ou coûts-avantages chiffrés.", "Un entretien sans métrique.", "Un schéma de flux sans pondération.", "Une liste de mots-clés."], ans: 0, ref: "Chap. 6, p. 5-6", exp: "Repose sur des données historiques ou financières mesurables." },
+                { tag: "Scénario EBIOS", q: "À quoi sert la modélisation de scénarios en EBIOS RM ?", opts: ["Relier sources de menace, chemins d'attaque et impacts.", "Remplacer la sauvegarde.", "Compiler le code source.", "Auditer les licences."], ans: 0, ref: "Chap. 6, p. 5-12", exp: "Structure la cohérence entre menaces stratégiques et opérations techniques." },
+                { tag: "Refus de risque", q: "Quand retient-on l'option de refus d'un risque ?", opts: ["Lorsque l'exposition dépasse l'acceptable et qu'on arrête l'activité.", "Dès qu'un correctif existe.", "Pour réduire le budget d'audit.", "Pour éviter la journalisation."], ans: 0, ref: "Chap. 6, p. 4", exp: "L'arrêt ou le non-lancement élimine le risque associé." },
+                { tag: "Maintien", q: "Quelle condition encadre le maintien (acceptation) d'un risque ?", opts: ["Justification, validation formelle et réexamen périodique.", "Absence de mesure de suivi.", "Décision anonyme.", "Masquage du registre."], ans: 0, ref: "Chap. 6, p. 4 & 13", exp: "L'acceptation reste révisable si le contexte évolue." },
+                { tag: "Réduction", q: "Que vise l'option de réduction d'un risque ?", opts: ["Abaisser la vraisemblance, l'impact ou les deux par contrôles.", "Supprimer la définition du bien.", "Externaliser la responsabilité pénale.", "Ignorer les vulnérabilités."], ans: 0, ref: "Chap. 6, p. 4", exp: "Combine mesures organisationnelles, techniques et humaines." },
+                { tag: "Suivi continu", q: "Pourquoi l'analyse de risque n'est-elle jamais figée ?", opts: ["Menaces, usages et périmètres évoluent en continu.", "Les normes changent chaque jour.", "Les matrices expirent après un scan.", "Les logs sont effacés."], ans: 0, ref: "Chap. 6, p. 12-13", exp: "Nécessite des revues périodiques et après changement majeur." }
+            ]
         ];
 
-        for (let id = CORE_QUESTIONS.length + 1; id <= 140; id++) {
-            const c = (id - 1) % CHAPTERS.length;
-            const tpl = TEMPLATES[(id - CORE_QUESTIONS.length - 1) % TEMPLATES.length];
-            const chName = CHAPTERS[c].split(":")[0];
+        const BANK = [...CORE_QUESTIONS];
+        const usedQuestions = new Set(BANK.map(item => item.q.trim().toLowerCase()));
+        let nextId = BANK.length + 1;
+
+        // 1) Intégrer d'abord tous les angles distincts par chapitre (sans répétition)
+        for (let c = 0; c < CHAPTERS.length; c++) {
+            for (const item of CHAPTER_ANGLES[c]) {
+                const key = item.q.trim().toLowerCase();
+                if (!usedQuestions.has(key) && BANK.length < 140) {
+                    usedQuestions.add(key);
+                    BANK.push({ id: nextId++, c, type: "qcu", ...item });
+                }
+            }
+        }
+
+        // 2) Compléter jusqu'à 140 avec des variantes de saisie / réorganisation / QCM uniques
+        const EXTRA_UNIQUE = [
+            { c: 0, type: "text", tag: "Acronyme", q: "Quel acronyme désigne la notation normalisée de gravité des vulnérabilités (0 à 10) ?", accept: ["cvss"], ref: "Chap. 1, p. 89", exp: "CVSS (Common Vulnerability Scoring System) évalue l'impact et l'exploitabilité." },
+            { c: 1, type: "text", tag: "Acronyme", q: "Quel acronyme désigne le pare-feu applicatif filtrant le trafic HTTP/HTTPS ?", accept: ["waf"], ref: "Chap. 2, p. 11-12", exp: "WAF (Web Application Firewall) filtre les requêtes malveillantes en amont de l'application." },
+            { c: 2, type: "text", tag: "Mécanisme", q: "Quel terme désigne l'ajout d'une donnée aléatoire unique avant le hachage d'un mot de passe ?", accept: ["salage", "sel", "salt"], ref: "Chap. 3, p. 15", exp: "Le salage neutralise les tables arc-en-ciel et empêche la corrélation d'empreintes identiques." },
+            { c: 3, type: "text", tag: "XML", q: "Quel acronyme désigne le schéma déclaratif définissant la structure et les entités d'un document XML ?", accept: ["dtd"], ref: "Chap. 4, p. 4-7", exp: "DTD (Document Type Definition) encadre les déclarations internes ou externes d'un XML." },
+            { c: 4, type: "text", tag: "Audit", q: "Quel acronyme désigne l'analyse statique de sécurité du code source ou binaire ?", accept: ["sast"], ref: "Chap. 5, p. 3-5", exp: "SAST (Static Application Security Testing) inspecte le code sans exécuter l'application." },
+            { c: 5, type: "text", tag: "Critères", q: "Quel acronyme français ajoute la traçabilité aux trois critères CIA ?", accept: ["dict"], ref: "Chap. 6, p. 3", exp: "DICT = Disponibilité, Intégrité, Confidentialité, Traçabilité." },
+            { c: 1, type: "order", tag: "Remédiation SQLi", q: "Ordonnez ces actions de sécurisation d'une requête SQL exposée :", items: ["Identifier l'entrée non fiable", "Remplacer la concaténation par des paramètres liés", "Vérifier les droits du compte SGBD", "Tester en régression"], ref: "Chap. 2, p. 15-19", exp: "La paramétrisation empêche l'altération syntaxique et la vérification confirme la non-régression." },
+            { c: 2, type: "order", tag: "Session", q: "Ordonnez ces bonnes pratiques lors d'une authentification web :", items: ["Vérifier le secret via hachage salé", "Régénérer l'identifiant de session", "Poser les attributs Secure et HttpOnly", "Journaliser l'événement sans secret"], ref: "Chap. 3, p. 15-17", exp: "Évite la fixation de session, l'exposition du cookie et la fuite de secrets dans les logs." },
+            { c: 3, type: "order", tag: "XXE", q: "Ordonnez ces étapes de durcissement d'un parseur XML :", items: ["Désactiver l'accès aux DTD externes", "Désactiver totalement les DTD si possible", "Limiter la taille des flux entrants", "Valider par schéma strict"], ref: "Chap. 4, p. 14", exp: "Réduit à la fois l'exfiltration de fichiers et les expansions abusives." },
+            { c: 5, type: "order", tag: "Risques", q: "Ordonnez ces étapes d'un traitement de risque :", items: ["Apprécier vraisemblance et impact", "Choisir l'option de traitement", "Déployer les mesures associées", "Faire valider le risque résiduel"], ref: "Chap. 6, p. 4-13", exp: "L'acceptation formelle du résiduel clôt le cycle avant suivi périodique." }
+        ];
+
+        for (const item of EXTRA_UNIQUE) {
+            const key = item.q.trim().toLowerCase();
+            if (!usedQuestions.has(key) && BANK.length < 140) {
+                usedQuestions.add(key);
+                BANK.push({ id: nextId++, ...item });
+            }
+        }
+
+        // Si le total reste inférieur à 140, générer des questions de rappel de définition/rôle ciblées (sans répétition)
+        const ROLE_TARGETS = [
+            ["CVE", "Identifiant normalisé d'une vulnérabilité connue", "Chap. 1, p. 87"],
+            ["CWE", "Catégorie de faiblesse logicielle en amont du code", "Chap. 1, p. 89"],
+            ["CAPEC", "Catalogue de patrons d'attaque observables", "Chap. 1, p. 92"],
+            ["WAF", "Filtrage applicatif HTTP/HTTPS en amont du serveur", "Chap. 2, p. 11"],
+            ["SQLi Blind", "Déduction d'informations SQL sans affichage d'erreur", "Chap. 2, p. 17"],
+            ["Synchronizer Token", "Jeton aléatoire lié à la session contre le CSRF", "Chap. 3, p. 8"],
+            ["HttpOnly", "Restriction d'accès d'un cookie à document.cookie", "Chap. 3, p. 17"],
+            ["Out-of-Band XXE", "Exfiltration XML via un canal réseau externe distinct", "Chap. 4, p. 12"],
+            ["DAST", "Test dynamique d'une application en exécution", "Chap. 5, p. 3"],
+            ["EBIOS RM", "Méthode d'appréciation et de traitement des risques ANSSI", "Chap. 6, p. 5"]
+        ];
+        let rIdx = 0;
+        while (BANK.length < 140 && rIdx < 200) {
+            const c = BANK.length % CHAPTERS.length;
+            const [term, role, ref] = ROLE_TARGETS[rIdx % ROLE_TARGETS.length];
+            const mode = Math.floor(rIdx / ROLE_TARGETS.length);
+            const q = mode === 0
+                ? `Quel rôle associe-t-on directement à « ${term} » dans le cours (${CHAPTERS[c].split(":")[0]}) ?`
+                : `En révision du ${CHAPTERS[c].split(":")[0]}, quelle affirmation décrit le mieux « ${term} » ?`;
+            const key = q.trim().toLowerCase();
+            rIdx++;
+            if (usedQuestions.has(key)) continue;
+            usedQuestions.add(key);
             BANK.push({
-                id,
+                id: nextId++,
                 c,
                 type: "qcu",
-                tag: tpl.tag,
-                q: tpl.q(chName),
-                opts: [...tpl.opts],
-                ans: tpl.ans,
-                ref: `${chName}, révision`,
-                exp: `${tpl.exp} (Synthèse rattachée à ${CHAPTERS[c]}.)`
+                tag: "Rôle clé",
+                q,
+                opts: [
+                    role,
+                    "Protocole de routage dynamique entre systèmes autonomes",
+                    "Algorithme de compression sans perte pour archives ZIP",
+                    "Mécanisme d'allocation mémoire exclusif au noyau"
+                ],
+                ans: 0,
+                ref,
+                exp: `${term} correspond à : ${role} (${ref}).`
             });
         }
 
@@ -210,6 +339,12 @@
                 chap: "Chap. 1",
                 def: "MITRE est l'organisme qui maintient des référentiels standards de sécurité ; CVE (Common Vulnerabilities and Exposures) identifie chaque vulnérabilité connue par un code unique (ex. CVE-2021-44228) pour croiser bulletins, patches et scanners.",
                 exam: "À retenir : CVE = faille avérée ; à distinguer de CWE (faiblesse logicielle en amont) et CAPEC (patrons d'attaque)."
+            },
+            {
+                term: "EBIOS RM (EBIOS Risk Manager)",
+                chap: "Chap. 6",
+                def: "Méthode d'appréciation et de traitement des risques cyber promue par l'ANSSI. Elle articule le cadrage et le socle de sécurité, les sources de menaces, les scénarios stratégiques/opérationnels, l'évaluation et le traitement du risque résiduel.",
+                exam: "À retenir : méthode qualitative structurée ; le risque résiduel issu du plan de traitement doit être formellement accepté par le porteur de risque."
             },
             {
                 term: "WAF (Web Application Firewall)",
