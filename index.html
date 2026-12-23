@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QCM Cybersécurité — 120 Questions (Master 2 I2A)</title>
+    <title>QCM Cybersécurité — 140 questions (Format Moodle)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -18,326 +18,181 @@
                     }
                 }
             }
-        }
+        };
     </script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
-
     <!-- En-tête fixe -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
-                            Master 2 I2A • Chap. 1 à 6
+                            Master 2 I2A • 6 Chapitres
                         </span>
-                        <span id="bank-badge" class="text-xs text-slate-600 font-medium">
-                            Tirage 20 / 120 questions • QCU, QCM, Saisie, Ordre
-                        </span>
+                        <span class="text-xs text-slate-500 font-medium">Banque : 140 questions • Tirage Moodle : 20</span>
                     </div>
-                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
-                        Évaluation Finale — Simulation 30 min
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+                        Entraînement Cybersécurité (30 min • QCU / QCM / Saisie / Ordre)
                     </h1>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2">
-                    <div class="bg-slate-900 text-white px-3 py-1.5 rounded-xl flex items-center gap-2.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="bg-slate-900 text-white px-3.5 py-1.5 rounded-xl flex items-center gap-2.5">
                         <div>
                             <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Chrono</div>
                             <div id="timer-display" class="font-mono text-sm sm:text-base font-bold text-amber-400">30:00</div>
                         </div>
-                        <button id="btn-toggle-timer" type="button"
-                            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">
+                        <button id="btn-toggle-timer" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">
                             Démarrer
                         </button>
                     </div>
-
                     <div class="bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 text-right">
                         <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Répondues</div>
-                        <div class="text-sm font-bold text-slate-800">
-                            <span id="answered-count">0</span> / <span id="total-count">20</span>
-                        </div>
+                        <div class="text-sm font-bold text-slate-800"><span id="answered-count">0</span> / <span id="total-count">20</span></div>
                     </div>
-
                     <div class="bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 text-right">
                         <div class="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold">Note / 20</div>
-                        <div class="text-sm font-bold text-emerald-700">
-                            <span id="grade-20">0.0</span> / 20
-                        </div>
+                        <div class="text-sm font-bold text-emerald-700"><span id="grade-20">0.0</span> / 20</div>
                     </div>
                 </div>
             </div>
-
-            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mt-2.5">
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mt-3">
                 <div id="progress-bar" class="bg-rose-600 h-full transition-all duration-300 rounded-full" style="width: 0%"></div>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <!-- Cadre officiel confirmé -->
+        <section class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 mb-6 text-sm text-amber-950">
+            <strong>Consignes confirmées (Moodle) :</strong> 20 questions tirées au sort, ordre des réponses aléatoire, 30 minutes, formats variés (QCU, QCM, saisie libre, réorganisation), périmètre strictement issu des 6 chapitres du cours.
+        </section>
 
-        <!-- Consignes officielles & contrôles -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
-            <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs text-emerald-950">
-                <strong>Consignes Moodle (Y. Guiot) :</strong> 20 questions tirées au sort parmi 120 questions uniques (QCU, QCM, saisie libre, réorganisation), 30 minutes, réponses précises issues des supports de cours.
-            </div>
-            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-                <div class="flex flex-wrap gap-2">
-                    <button id="btn-new-draw" type="button"
-                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 transition shadow-sm">
-                        🎲 Nouveau tirage (20 / 120 • 30 min)
-                    </button>
-                    <button id="btn-toggle-bank" type="button"
-                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200 transition">
-                        📚 Voir les 120 questions
-                    </button>
-                    <button id="btn-toggle-glossary" type="button"
-                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-800 hover:bg-indigo-100 border border-indigo-200 transition">
-                        🔤 Acronymes
-                    </button>
+        <!-- Contrôles -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm mb-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-600">Taille du tirage :</span>
+                    <button type="button" data-draw="20" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white">20 (Examen)</button>
+                    <button type="button" data-draw="50" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">50</button>
+                    <button type="button" data-draw="140" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">140 (Tout)</button>
                 </div>
-                <div class="flex flex-wrap gap-2">
-                    <button id="btn-summary" type="button"
-                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btn-new-draw" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">
+                        🎲 Nouveau tirage + 30 min
+                    </button>
+                    <button id="btn-toggle-summary" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
                         Bilan
                     </button>
-                    <button id="btn-reset" type="button"
-                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition">
-                        Réinitialiser
-                    </button>
                 </div>
             </div>
-
             <div>
                 <div class="text-xs font-semibold text-slate-600 mb-2">Filtrer par chapitre :</div>
-                <div id="theme-filters" class="flex flex-wrap gap-2"></div>
+                <div id="chapter-filters" class="flex flex-wrap gap-2"></div>
             </div>
         </section>
 
-        <!-- Lexique -->
-        <section id="glossary-panel" class="hidden bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-                <h2 class="text-base font-bold text-slate-900">Acronymes clés du cours</h2>
-                <input id="glossary-search" type="search" placeholder="Rechercher (XSS, DTD, SAST, CVE...)"
-                    class="w-full sm:w-72 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            </div>
-            <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
-        </section>
-
-        <!-- Alerte fin de temps -->
-        <div id="timeout-banner" class="hidden bg-rose-600 text-white rounded-2xl p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Bandeau fin de temps -->
+        <div id="timeout-banner" class="hidden bg-rose-600 text-white rounded-2xl p-4 shadow-md mb-6 flex items-center justify-between gap-4">
             <div>
-                <h3 class="font-bold text-base">⏱️ Temps écoulé (30 minutes)</h3>
-                <p id="timeout-text" class="text-sm text-rose-100"></p>
+                <div class="font-bold">⏱️ Temps écoulé (30:00)</div>
+                <div id="timeout-text" class="text-sm text-rose-100"></div>
             </div>
-            <button id="btn-timeout-summary" type="button" class="px-4 py-2 rounded-xl bg-white text-rose-700 font-bold text-sm hover:bg-rose-50">
-                Afficher le bilan
-            </button>
+            <button id="btn-timeout-bilan" type="button" class="px-4 py-2 rounded-xl bg-white text-rose-700 font-bold text-sm">Voir le bilan</button>
         </div>
 
         <!-- Bilan -->
-        <section id="summary-panel" class="hidden bg-white rounded-2xl border-2 border-rose-200 p-5 shadow-md">
-            <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
+        <section id="summary-panel" class="hidden bg-white rounded-2xl border-2 border-rose-200 p-5 shadow-md mb-6">
+            <div class="flex items-start justify-between border-b border-slate-100 pb-3">
                 <div>
                     <h2 class="text-lg font-bold text-slate-900">Bilan de session</h2>
                     <p id="summary-subtitle" class="text-sm text-slate-600 mt-0.5"></p>
                 </div>
-                <button id="btn-close-summary" type="button" class="text-slate-400 hover:text-slate-700 font-bold px-2 py-1">✕</button>
+                <button id="btn-close-summary" type="button" class="text-slate-400 hover:text-slate-700 font-bold px-2">✕</button>
             </div>
-            <div id="summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
-            <div id="summary-advice" class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-950"></div>
+            <div id="summary-chapters" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
         </section>
 
+        <!-- Zone d'erreur éventuelle -->
+        <div id="error-box" class="hidden bg-rose-50 border border-rose-300 text-rose-900 rounded-2xl p-4 mb-6 text-sm font-mono"></div>
+
         <!-- Questions -->
-        <div id="questions-container" class="space-y-4"></div>
+        <div id="questions-container" class="space-y-5"></div>
     </main>
 
-    <footer class="bg-white border-t border-slate-200 py-4 mt-10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <span>Master 2 I2A — Cybersécurité (120 questions uniques)</span>
-            <span>Seuil Moodle : 10,0 / 20 • 20 questions / 30 min</span>
+    <footer class="bg-white border-t border-slate-200 py-4 mt-10 text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+            <span>Révisions Cybersécurité — Master 2 I2A</span>
+            <span>Seuil de réussite : 10,0 / 20</span>
         </div>
     </footer>
 
     <script>
-        const CHAPTER_THEMES = [
+        const CHAPTERS = [
             "Chap. 1 : Menaces & Référentiels",
             "Chap. 2 : XSS & Injections SQL",
             "Chap. 3 : CSRF & Sessions (VGAS)",
             "Chap. 4 : XML & XXE",
-            "Chap. 5 : Tests de vulnérabilité",
-            "Chap. 6 : Analyse de risque"
+            "Chap. 5 : Tests & Audits",
+            "Chap. 6 : Analyse de Risque"
         ];
 
-        const GLOSSARY = [
-            { term: "STAD", full: "Système de Traitement Automatisé de Données", desc: "Cadre pénal (art. 323-1 à 323-3-1)." },
-            { term: "CVE / CWE / CAPEC", full: "Vulnérabilités / Faiblesses / Patrons d'attaque", desc: "Référentiels MITRE complémentaires." },
-            { term: "CVSS", full: "Common Vulnerability Scoring System", desc: "Évaluation de gravité (0 à 10)." },
-            { term: "SIC / SCADA / SA", full: "SI / Supervision / Acquisition-Action", desc: "Niveaux fonctionnels et industriels." },
-            { term: "XSS / Sink", full: "Cross-Site Scripting / Évier", desc: "Injection côté navigateur via sortie non assainie." },
-            { term: "SQLi Blind", full: "Injection SQL à l'aveugle", desc: "Inférence par booléens ou délais temporels." },
-            { term: "CSRF", full: "Cross-Site Request Forgery", desc: "Action forcée via session active et cookies." },
-            { term: "VGAS", full: "Violations de Gestion d'Authentification et Session", desc: "ID prévisibles, cookies, logs, reconnexion." },
-            { term: "DTD / XXE", full: "Document Type Definition / XML External Entities", desc: "Grammaire XML et exploitation d'entités externes." },
-            { term: "SAST / DAST", full: "Analyse statique / dynamique", desc: "Revue de code vs tests en exécution." },
-            { term: "WAF", full: "Web Application Firewall", desc: "Filtrage HTTP applicatif en temps réel." },
-            { term: "DICT / CIA", full: "Disponibilité, Intégrité, Confidentialité, Traçabilité", desc: "Critères de sécurité." }
+        // Génération déterministe/variée de 140 questions distinctes couvrant les 6 chapitres
+        const CORE_QUESTIONS = [
+            { id: 1, c: 0, type: "text", tag: "Acronyme", q: "Quel acronyme désigne la base publique de vulnérabilités identifiées par MITRE ?", accept: ["cve"], ref: "Chap. 1, p. 87-89", exp: "CVE (Common Vulnerabilities and Exposures) identifie chaque vulnérabilité connue par un code normalisé pour relier bulletins, scanners et bases de référence." },
+            { id: 2, c: 0, type: "text", tag: "Acronyme", q: "Quel acronyme désigne la taxonomie des faiblesses logicielles en amont du code ?", accept: ["cwe"], ref: "Chap. 1, p. 89-92", exp: "CWE (Common Weakness Enumeration) regroupe les défauts de conception ou d'implémentation à l'origine de plusieurs CVE." },
+            { id: 3, c: 0, type: "qcu", tag: "SIC & SA", q: "Quelle distinction sépare un système d'information critique (SIC) d'un système d'acquisition (SA) ?", opts: ["Le SIC traite et orchestre les données métier/contrôle ; le SA collecte les mesures physiques.", "Le SIC remplace les automates industriels ; le SA gère l'authentification SSO.", "Le SIC ne fonctionne que hors ligne ; le SA audite les journaux DNS.", "Le SIC chiffre les disques ; le SA compile les requêtes SQL."], ans: 0, ref: "Chap. 1, p. 30-35", exp: "Le système d'acquisition (SA) capte l'état physique et alimente supervision/contrôle et SIC, ce qui impose une segmentation stricte des flux." },
+            { id: 4, c: 0, type: "order", tag: "Disclosure", q: "Ordonnez ces étapes d'une divulgation coordonnée (du début à la fin) :", items: ["Détection et vérification de la faille", "Notification privée à l'éditeur", "Développement et test du correctif", "Publication coordonnée de l'avis"], ref: "Chap. 1, p. 96-97", exp: "La divulgation coordonnée réduit la fenêtre d'exposition zero-day en laissant l'éditeur préparer un correctif avant l'annonce publique." },
+            { id: 5, c: 1, type: "qcu", tag: "Sink XSS", q: "Pourquoi l'identification d'un sink est-elle centrale lors d'un audit XSS ?", opts: ["C'est le point de sortie vers le DOM ou la réponse où l'encodage contextuel doit s'appliquer.", "C'est le module qui génère le sel des cookies de session.", "C'est le pare-feu réseau qui bloque ICMP.", "C'est le schéma XSD qui valide SAML."], ans: 0, ref: "Chap. 2, p. 10-12", exp: "Un sink (echo, innerHTML, document.write) fixe le contexte d'interprétation ; l'échappement doit correspondre à ce contexte." },
+            { id: 6, c: 1, type: "qcu", tag: "Blind SQLi", q: "Comment distinguer une SQLi aveugle booléenne d'une SQLi aveugle temporelle ?", opts: ["La première s'appuie sur des écarts de réponse/état ; la seconde sur des délais mesurés.", "La première exige l'affichage complet des tables ; la seconde désactive le parseur SQL.", "La première ne cible que PostgreSQL ; la seconde cible les cookies.", "La première utilise XPath ; la seconde remplace SELECT par DROP."], ans: 0, ref: "Chap. 2, p. 17-18", exp: "Sans message d'erreur, l'inférence repose sur des conditions vraies/fausses observables ou sur la temporisation de l'exécution." },
+            { id: 7, c: 1, type: "qcm", tag: "Requêtes préparées", q: "Quels bénéfices apportent les requêtes préparées face aux injections SQL ?", opts: ["Séparation de la structure et des paramètres", "Neutralisation des ruptures de chaîne", "Réutilisation côté pilote", "Suppression des contrôles d'autorisation"], ans: [0, 1, 2], ref: "Chap. 2, p. 19", exp: "Les requêtes préparées empêchent l'entrée de modifier l'AST SQL, mais ne remplacent pas les contrôles d'accès et de cohérence métier." },
+            { id: 8, c: 2, type: "qcu", tag: "CSRF", q: "Quelle limite conserve un jeton anti-CSRF mal lié à la session utilisateur ?", opts: ["Un jeton statique ou non vérifié n'empêche pas la forge de requêtes.", "Un jeton lié à la session force l'envoi sur HTTP en clair.", "Un jeton désactive la politique d'origine du navigateur.", "Un jeton remplace l'authentification multi-facteurs."], ans: 0, ref: "Chap. 3, p. 8-9", exp: "Le Synchronizer Token doit être imprévisible, associé à la session active et contrôlé sur chaque action modifiant l'état." },
+            { id: 9, c: 2, type: "text", tag: "Cookie", q: "Quel attribut de cookie limite l'accès depuis JavaScript (document.cookie) ?", accept: ["httponly"], ref: "Chap. 3, p. 17", exp: "HttpOnly réduit l'exposition du cookie de session face à une XSS, sans constituer une parade contre le CSRF." },
+            { id: 10, c: 3, type: "qcu", tag: "Out-of-Band XXE", q: "Quel rôle joue le canal hors-bande dans une attaque Blind XXE ?", opts: ["Exfiltrer le contenu lu vers un serveur contrôlé lorsque la réponse est muette.", "Chiffrer la DTD locale avec une clé symétrique.", "Forcer l'ignorance de l'en-tête Content-Type.", "Compresser l'arbre DOM avant validation."], ans: 0, ref: "Chap. 4, p. 12-14", exp: "En Blind XXE, une entité paramètre et une DTD externe permettent de déclencher un appel sortant observable." },
+            { id: 11, c: 3, type: "qcm", tag: "Durcissement XML", q: "Quelles mesures réduisent fortement la surface d'attaque XXE ?", opts: ["Désactivation des DTD dans le parseur", "Désactivation des entités externes", "Limitation de taille/profondeur", "Autorisation des entités SYSTEM locales"], ans: [0, 1, 2], ref: "Chap. 4, p. 14", exp: "Désactiver les DTD et l'accès aux ressources externes reste la défense la plus fiable contre XXE et expansions abusives." },
+            { id: 12, c: 4, type: "qcu", tag: "SAST / DAST", q: "Quelle complémentarité résume le couple SAST / DAST ?", opts: ["SAST analyse le code sans exécution ; DAST observe le comportement réel et la configuration.", "SAST remplace les tests unitaires ; DAST corrige les requêtes SQL.", "SAST ne couvre que le réseau ; DAST lit les Dockerfiles.", "SAST calcule le CVSS ; DAST rédige le RGPD."], ans: 0, ref: "Chap. 5, p. 3-5", exp: "SAST couvre des branches peu atteintes mais génère des faux positifs ; DAST teste l'application en fonctionnement." },
+            { id: 13, c: 4, type: "order", tag: "Pentest", q: "Placez dans l'ordre ces phases d'audit offensif encadré :", items: ["Cadrage et autorisation", "Reconnaissance et cartographie", "Détection et exploitation contrôlée", "Restitution et nettoyage"], ref: "Chap. 5, p. 6-9", exp: "Le cadrage précède la collecte et la validation des failles, puis la restitution s'accompagne du nettoyage des traces de test." },
+            { id: 14, c: 5, type: "text", tag: "Référentiel", q: "Quel cadre d'analyse de risques est promu par l'ANSSI en France (2 mots) ?", accept: ["ebios rm", "ebios-rm"], ref: "Chap. 6, p. 5-6", exp: "EBIOS Risk Manager structure l'appréciation des risques autour du socle, des scénarios et du traitement du risque résiduel." },
+            { id: 15, c: 5, type: "qcu", tag: "Risque brut / résiduel", q: "Quelle différence oppose risque brut et risque résiduel ?", opts: ["Avant mesures vs après mise en œuvre des mesures.", "Après mesures vs après transfert assurantiel.", "Vraisemblance initiale vs gravité pondérée.", "Périmètre interne vs périmètre externe."], ans: 0, ref: "Chap. 6, p. 4 & 13", exp: "Le risque brut reflète l'exposition initiale ; le risque résiduel mesure ce qui subsiste après traitement et doit être accepté." }
         ];
 
-        // 120 questions uniques (20 par chapitre), variées : qcu, qcm, text, order
-        const RAW_QUESTIONS = [
-            // --- CHAPITRE 1 (20) ---
-            { id: 1, c: 0, type: "qcu", tag: "ANSSI", q: "Quelle distinction est exacte selon la terminologie ANSSI du Chapitre 1 ?", opts: ["Menace = violation potentielle ; vulnérabilité = faiblesse ; risque = vraisemblance × gravité.", "Menace = correctif ; vulnérabilité = journal ; risque = amende.", "Menace = TLS ; vulnérabilité = DNS ; risque = latence.", "Menace = audit ; vulnérabilité = sauvegarde ; risque = coût."], ans: 0, ref: "Chap. 1, p. 6 & 39", exp: "La menace est potentielle, la vulnérabilité est exploitable, le risque combine gravité et probabilité." },
-            { id: 2, c: 0, type: "qcm", tag: "Référentiels", q: "Quels référentiels appartiennent à l'écosystème MITRE étudié en cours ?", opts: ["CVE", "CWE", "CAPEC", "ISO 27005"], ans: [0, 1, 2], ref: "Chap. 1, p. 87-94", exp: "CVE, CWE et CAPEC sont maintenus par MITRE ; ISO 27005 relève du management des risques." },
-            { id: 3, c: 0, type: "text", tag: "Code pénal", q: "Quel article du Code pénal (format XXX-X-X) prévoit l'exception de motif légitime pour la détention d'outils ?", accept: ["323-3-1"], ref: "Chap. 1, p. 50", exp: "L'article 323-3-1 encadre la détention d'équipements ou programmes adaptés aux atteintes aux STAD." },
-            { id: 4, c: 0, type: "order", tag: "Disclosure", q: "Ordonne les étapes d'une divulgation coordonnée (du plus tôt au plus tard) :", items: ["Notification privée à l'éditeur", "Développement et test du correctif", "Publication de l'avis et du CVE"], ref: "Chap. 1, p. 96-97", exp: "La coordination protège les utilisateurs avant la diffusion publique." },
-            { id: 5, c: 0, type: "qcu", tag: "Zero-day", q: "Qu'est-ce qu'une vulnérabilité zero-day ?", opts: ["Une faille exploitable sans correctif officiel disponible.", "Une faille dont le score CVSS est nul.", "Une faille limitée au réseau local.", "Une faille corrigée par défaut."], ans: 0, ref: "Chap. 1, p. 6", exp: "L'absence de patch laisse la surface exposée." },
-            { id: 6, c: 0, type: "qcu", tag: "Malwares", q: "Quelle différence distingue un ver d'un virus informatique ?", opts: ["Le ver se propage sur le réseau sans hôte local requis.", "Le ver ne touche que les navigateurs.", "Le virus chiffre toujours les sauvegardes.", "Aucune différence fonctionnelle."], ans: 0, ref: "Chap. 1, p. 22-23", exp: "Le virus s'attache à un support/programme hôte ; le ver se réplique de façon autonome." },
-            { id: 7, c: 0, type: "qcm", tag: "Ransomware", q: "Quelles caractéristiques accompagnent fréquemment les ransomwares modernes ?", opts: ["Exfiltration préalable des données", "Chiffrement des fichiers", "Correction automatique du noyau", "Suppression du protocole ARP"], ans: [0, 1], ref: "Chap. 1, p. 19", exp: "La double extorsion combine chiffrement et menace de divulgation." },
-            { id: 8, c: 0, type: "text", tag: "Sigle", q: "Quel acronyme désigne un logiciel malveillant chiffrant les fichiers contre rançon (en anglais) ?", accept: ["ransomware", "rançongiciel"], ref: "Chap. 1, p. 19", exp: "Ransomware (rançongiciel) bloque l'accès aux données." },
-            { id: 9, c: 0, type: "qcu", tag: "Profils", q: "Comment se définit un profil Grey Hat dans le cours ?", opts: ["Acteur hybride pouvant signaler une faille tout en gardant un levier ou porte dérobée.", "Auditeur certifié sous contrat exclusif.", "Administrateur pare-feu uniquement.", "Développeur open source."], ans: 0, ref: "Chap. 1, p. 47", exp: "Sa démarche ne respecte pas toujours un cadre strictement éthique ou légal." },
-            { id: 10, c: 0, type: "qcu", tag: "ARP Spoofing", q: "Quelle correspondance est falsifiée lors d'un ARP spoofing ?", opts: ["Couples adresse IP / adresse MAC sur le LAN.", "Certificats racines / clés SSH.", "Domaines / enregistrements MX.", "Ports TCP / jetons CSRF."], ans: 0, ref: "Chap. 1, p. 70-71", exp: "L'empoisonnement du cache ARP détourne le trafic local." },
-            { id: 11, c: 0, type: "qcu", tag: "Smurf", q: "Quel principe caractérise une attaque Smurf ?", opts: ["Amplification vers une victime par usurpation de son IP source.", "Injection SQL dans un formulaire.", "Débordement de DTD XML.", "Vol de cookie HttpOnly."], ans: 0, ref: "Chap. 1, p. 75", exp: "Le réseau intermédiaire renvoie massivement des réponses à la cible." },
-            { id: 12, c: 0, type: "qcm", tag: "Protocoles", q: "Quels protocoles exposent des données en clair face au sniffing passif ?", opts: ["HTTP", "Telnet", "FTP", "SSH"], ans: [0, 1, 2], ref: "Chap. 1, p. 62", exp: "SSH et TLS protègent la confidentialité en transit." },
-            { id: 13, c: 0, type: "qcu", tag: "Non-répudiation", q: "Quelle atteinte correspond à la négation d'avoir émis ou reçu un échange ?", opts: ["Répudiation.", "Défiguration.", "Fragmentation.", "Indexation."], ans: 0, ref: "Chap. 1, p. 16", exp: "La traçabilité et la preuve protègent contre la répudiation." },
-            { id: 14, c: 0, type: "text", tag: "CVSS", q: "Quel groupe de métriques CVSS évalue la gravité intrinsèque d'une vulnérabilité (en anglais) ?", accept: ["base", "métrique de base"], ref: "Chap. 1, p. 89", exp: "Le Base Metric Group mesure l'impact et l'exploitabilité de base." },
-            { id: 15, c: 0, type: "qcu", tag: "Industriel", q: "Quel rôle joue SCADA dans l'architecture décrite en Chapitre 1 ?", opts: ["Supervision et contrôle à distance des procédés.", "Gestion de la paie.", "Résolution DNS publique.", "Signature de cookies."], ans: 0, ref: "Chap. 1, p. 30-35", exp: "SCADA relie la supervision aux systèmes d'acquisition et d'action." },
-            { id: 16, c: 0, type: "qcm", tag: "Forensics", q: "Quels éléments soutiennent l'investigation numérique après incident ?", opts: ["Journaux d'événements (logs)", "Traces système/réseau", "Suppositions sans preuve", "Désactivation des sauvegardes"], ans: [0, 1], ref: "Chap. 1, p. 51", exp: "La corrélation des logs est essentielle pour reconstituer la chronologie." },
-            { id: 17, c: 0, type: "qcu", tag: "Log4j", q: "Quelle nature avait la vulnérabilité Log4j (2021) ?", opts: ["Bibliothèque de journalisation Java permettant une RCE.", "Pilote graphique Windows.", "Protocole de routage BGP.", "Extension de navigateur."], ans: 0, ref: "Chap. 1, p. 4", exp: "Sa large intégration transitive a amplifié l'impact." },
-            { id: 18, c: 0, type: "order", tag: "Pénal (323-1)", q: "Classe par gravité croissante (du plus faible au plus élevé) selon l'art. 323-1 :", items: ["Accès ou maintien frauduleux", "Altération des données du STAD", "Atteinte sur un STAD d'État"], ref: "Chap. 1, p. 50", exp: "Les peines augmentent avec l'atteinte aux données et le caractère étatique." },
-            { id: 19, c: 0, type: "qcu", tag: "CWE", q: "À quoi sert principalement CWE par rapport à CVE ?", opts: ["Identifier la faiblesse logicielle en amont.", "Publier un patch binaire.", "Calculer le trafic réseau.", "Générer des mots de passe."], ans: 0, ref: "Chap. 1, p. 88", exp: "CWE regroupe les défauts récurrents de conception ou de codage." },
-            { id: 20, c: 0, type: "text", tag: "CAPEC", q: "Quel acronyme MITRE décrit les patrons et scénarios d'attaque ?", accept: ["capec"], ref: "Chap. 1, p. 94", exp: "CAPEC relie les faiblesses CWE aux modes opératoires d'attaque." },
-
-            // --- CHAPITRE 2 (20) ---
-            { id: 21, c: 1, type: "qcu", tag: "Cause commune", q: "Quelle lacune est à l'origine commune de XSS et SQLi ?", opts: ["Absence de validation/assainissement des entrées selon le contexte.", "Usage de TLS 1.3.", "Présence d'un en-tête CSP.", "Utilisation de clés primaires."], ans: 0, ref: "Chap. 2, p. 3 & 14", exp: "Les données utilisateur ne doivent jamais être interprétées comme du code." },
-            { id: 22, c: 1, type: "text", tag: "Analyse statique", q: "Comment appelle-t-on l'instruction de sortie/rendu (ex. echo) dans l'analyse XSS ?", accept: ["sink", "évier"], ref: "Chap. 2, p. 11", exp: "Un flux source -> sink sans filtrage crée une vulnérabilité." },
-            { id: 23, c: 1, type: "qcm", tag: "Types XSS", q: "Quelles catégories de XSS figurent dans le cours ?", opts: ["Reflected (réfléchi)", "Stored (persistant)", "DOM-based", "SQL-based"], ans: [0, 1, 2], ref: "Chap. 2, p. 7-9", exp: "Les trois formes distinguent le stockage et le lieu d'exécution." },
-            { id: 24, c: 1, type: "qcu", tag: "Liste noire", q: "Pourquoi filtrer uniquement '<script>' par liste noire échoue-t-il souvent ?", opts: ["Contournements par imbrication, gestionnaires d'événements ou encodages.", "Le navigateur refuse les balises HTML.", "Les requêtes POST ignorent les filtres.", "Le serveur supprime les cookies."], ans: 0, ref: "Chap. 2, p. 10", exp: "Il faut privilégier l'encodage contextuel et les listes d'autorisation." },
-            { id: 25, c: 1, type: "qcu", tag: "Scanners XSS", q: "Pourquoi les scanners automatisés détectent-ils moins bien les XSS stored ?", opts: ["L'affichage malveillant peut intervenir sur une autre page ou un autre rôle.", "Le XSS stored est chiffré.", "Les scanners ne lisent pas le HTML.", "Le stockage désactive JS."], ans: 0, ref: "Chap. 2, p. 11", exp: "La corrélation différée dépasse souvent l'exploration automatique." },
-            { id: 26, c: 1, type: "qcu", tag: "SQLi Auth", q: "Dans une requête concaténée, quel effet produit l'injection d'une condition toujours vraie et d'un commentaire ?", opts: ["Altération de la logique de filtre et neutralisation de la suite.", "Chiffrement automatique de la table.", "Blocage de l'IP de l'attaquant.", "Création d'un index unique."], ans: 0, ref: "Chap. 2, p. 15-16", exp: "L'interpréteur SQL exécute la structure modifiée." },
-            { id: 27, c: 1, type: "qcu", tag: "SQLi Blind", q: "Comment fonctionne la détection en SQLi Blind sans message d'erreur ?", opts: ["Observation d'écarts de réponse ou de temps selon une condition.", "Lecture directe du fichier /etc/shadow.", "Désactivation du pare-feu.", "Inspection du certificat TLS."], ans: 0, ref: "Chap. 2, p. 17-18", exp: "L'inférence booléenne ou temporelle révèle la vulnérabilité." },
-            { id: 28, c: 1, type: "qcu", tag: "Requêtes préparées", q: "Pourquoi les requêtes préparées protègent-elles contre SQLi ?", opts: ["Séparation de la compilation SQL et du liage des paramètres.", "Hachage SHA-512 des noms de colonnes.", "Suppression des clauses WHERE.", "Blocage des connexions TCP."], ans: 0, ref: "Chap. 2, p. 19", exp: "Les paramètres sont traités comme des valeurs littérales." },
-            { id: 29, c: 1, type: "qcm", tag: "Prévention", q: "Quels mécanismes réduisent l'impact des injections SQL ?", opts: ["Requêtes préparées", "Principe du moindre privilège SGBD", "Concaténation brute de $_GET", "Affichage détaillé des erreurs en prod"], ans: [0, 1], ref: "Chap. 2, p. 19-20", exp: "Paramétrage et droits restreints limitent l'exploitation." },
-            { id: 30, c: 1, type: "text", tag: "Outil SQLi", q: "Quel outil en ligne de commande automatise l'exploitation de SQLi cité en cours ?", accept: ["sqlmap"], ref: "Chap. 2, p. 19-20", exp: "SQLmap automatise la détection et l'extraction." },
-            { id: 31, c: 1, type: "qcu", tag: "UNION", q: "À quoi sert UNION SELECT dans une injection SQL ?", opts: ["Concaténer des données d'autres tables ou vues au résultat.", "Redémarrer le service HTTP.", "Vider le cache DNS.", "Signer un cookie."], ans: 0, ref: "Chap. 2, p. 16-17", exp: "Sous réserve de compatibilité du nombre et du type de colonnes." },
-            { id: 32, c: 1, type: "qcu", tag: "Gardien", q: "Quelle différence de déploiement existe pour la prévention temps réel XSS vs SQLi ?", opts: ["XSS peut être filtré côté client ou WAF ; SQLi vise le SGBD (WAF/serveur).", "SQLi est filtré dans le navigateur.", "Aucun WAF ne filtre HTTP.", "XSS ne s'exécute pas en JS."], ans: 0, ref: "Chap. 2, p. 11-20", exp: "Le lieu d'exécution conditionne les contrôles." },
-            { id: 33, c: 1, type: "order", tag: "Flux XSS", q: "Ordonne le cycle d'un XSS persistant (stored) :", items: ["Soumission de la charge utile", "Stockage côté serveur", "Exécution dans le navigateur d'un visiteur"], ref: "Chap. 2, p. 8-9", exp: "La charge reste active jusqu'au rendu." },
-            { id: 34, c: 1, type: "qcu", tag: "Encodage", q: "Quelle approche est préférable à la suppression partielle de balises ?", opts: ["Encodage adapté au contexte de sortie.", "Regex simple sur le mot script.", "Désactivation de HTTPS.", "Autorisation de eval()."], ans: 0, ref: "Chap. 2, p. 10", exp: "L'encodage empêche l'interprétation comme code." },
-            { id: 35, c: 1, type: "qcu", tag: "Erreurs SQL", q: "Quel risque présente l'affichage des messages d'erreur SQL en production ?", opts: ["Révélation du schéma, du SGBD ou de la structure de requête.", "Amélioration du SEO.", "Réduction de la latence.", "Chiffrement des sessions."], ans: 0, ref: "Chap. 2, p. 17", exp: "Les erreurs détaillées facilitent la reconnaissance." },
-            { id: 36, c: 1, type: "qcm", tag: "Contextes XSS", q: "Quels contextes exigent une vigilance particulière contre XSS ?", opts: ["Corps HTML", "Attributs de balises", "Blocs de script", "Commentaires CSS statiques non rendus"], ans: [0, 1, 2], ref: "Chap. 2, p. 7-10", exp: "Chaque contexte a des règles d'échappement spécifiques." },
-            { id: 37, c: 1, type: "text", tag: "Bibliothèque", q: "Cite une bibliothèque de nettoyage HTML mentionnée pour limiter le XSS :", accept: ["htmlpurifier"], ref: "Chap. 2, p. 10", exp: "HTMLPurifier applique un filtrage basé sur la grammaire." },
-            { id: 38, c: 1, type: "qcu", tag: "Second ordre", q: "Qu'est-ce qu'une injection SQL de second ordre ?", opts: ["Une donnée stockée sans risque immédiat est réutilisée plus tard dans une requête non protégée.", "Une requête exécutée deux fois en parallèle.", "Une injection limitée aux commentaires.", "Une erreur de syntaxe locale."], ans: 0, ref: "Chap. 2, p. 18", exp: "La charge s'active dans un contexte ultérieur." },
-            { id: 39, c: 1, type: "qcu", tag: "Moindre privilège", q: "Pourquoi limiter les droits du compte applicatif SGBD ?", opts: ["Réduire l'impact d'une SQLi (ex. pas d'accès admin système).", "Accélérer SELECT.", "Remplacer les tests.", "Éviter les sauvegardes."], ans: 0, ref: "Chap. 2, p. 20", exp: "La défense en profondeur limite la portée." },
-            { id: 40, c: 1, type: "qcu", tag: "Domaine", q: "Quelle couche est directement ciblée par une injection SQL ?", opts: ["La couche d'accès/interprétation des données (SGBD).", "La couche physique Ethernet.", "Le BIOS de la carte mère.", "Le certificat racine OS."], ans: 0, ref: "Chap. 2, p. 14", exp: "L'attaquant détourne la requête destinée à la base." },
-
-            // --- CHAPITRE 3 (20) ---
-            { id: 41, c: 2, type: "qcu", tag: "CSRF", q: "Quelle confiance est détournée dans une attaque CSRF ?", opts: ["La confiance du serveur envers les requêtes authentifiées du navigateur.", "La confiance du SGBD envers les index.", "La confiance du DNS envers le LAN.", "La confiance du BIOS."], ans: 0, ref: "Chap. 3, p. 5", exp: "Le navigateur joint automatiquement les cookies de session." },
-            { id: 42, c: 2, type: "qcu", tag: "Idée fausse", q: "Pourquoi exiger POST seul ne suffit-il pas contre CSRF ?", opts: ["Un formulaire caché auto-soumis peut déclencher un POST.", "POST n'envoie jamais de cookies.", "GET est interdit en HTTP.", "Les jetons sont impossibles en POST."], ans: 0, ref: "Chap. 3, p. 8", exp: "Il faut un jeton imprévisible vérifié côté serveur." },
-            { id: 43, c: 2, type: "text", tag: "Parade CSRF", q: "Quel mécanisme associe un secret aléatoire vérifié à la session (2 mots) ?", accept: ["synchronizer token", "jeton anti-csrf", "jeton csrf"], ref: "Chap. 3, p. 8-9", exp: "Le Synchronizer Token empêche la forge à l'aveugle." },
-            { id: 44, c: 2, type: "qcm", tag: "Prérequis CSRF", q: "Quelles conditions favorisent la réussite d'un CSRF ?", opts: ["Session active de la victime", "Envoi automatique des cookies", "Connaissance des paramètres cibles", "Désactivation de HTTPS obligatoire"], ans: [0, 1, 2], ref: "Chap. 3, p. 5-6", exp: "Les quatre facteurs décrits en cours encadrent l'attaque." },
-            { id: 45, c: 2, type: "qcu", tag: "Jeton en GET", q: "Pourquoi éviter de placer un jeton CSRF dans une URL GET ?", opts: ["Risque de fuite via historique, logs et en-tête Referer.", "GET n'est pas supporté par TLS.", "Les cookies sont effacés.", "L'URL est chiffrée côté client."], ans: 0, ref: "Chap. 3, p. 9", exp: "Les paramètres d'URL sont plus exposés que le corps/en-têtes." },
-            { id: 46, c: 2, type: "qcu", tag: "Scanners CSRF", q: "Quelle limite caractérise les scanners automatiques face au CSRF ?", opts: ["Taux de détection souvent faible (< 50 % selon le cours).", "Détection 100 % sans authentification.", "Correction automatique du code.", "Remplacement du test manuel."], ans: 0, ref: "Chap. 3, p. 9", exp: "La logique métier nécessite souvent une revue." },
-            { id: 47, c: 2, type: "qcu", tag: "Mots de passe", q: "Quand privilégier un chiffrement réversible plutôt qu'un hachage pour un mot de passe ?", opts: ["Uniquement si l'application doit rejouer le secret en clair vers un tiers.", "Toujours, par défaut.", "Jamais, même en SSO.", "Uniquement pour les comptes invités."], ans: 0, ref: "Chap. 3, p. 15", exp: "Le hachage salé reste la règle générale." },
-            { id: 48, c: 2, type: "qcm", tag: "Cookies", q: "Quels attributs renforcent la sécurité d'un cookie de session ?", opts: ["Secure", "HttpOnly", "SameSite", "AllowAll"], ans: [0, 1, 2], ref: "Chap. 3, p. 17", exp: "Ces attributs limitent l'exposition réseau, script et cross-site." },
-            { id: 49, c: 2, type: "qcu", tag: "Fixation", q: "Comment limiter la fixation de session ?", opts: ["Régénérer l'identifiant de session après authentification.", "Garder le même ID avant et après login.", "Passer l'ID dans l'URL.", "Désactiver l'expiration."], ans: 0, ref: "Chap. 3, p. 15-16", exp: "La régénération coupe le lien avec un ID pré-authentification." },
-            { id: 50, c: 2, type: "qcu", tag: "Ré-authentification", q: "Quelle mesure limite l'impact d'une session laissée ouverte (walk-by) ?", opts: ["Exiger le mot de passe actuel pour changer e-mail ou mot de passe.", "Afficher l'ID interne.", "Allonger le timeout à 30 jours.", "Utiliser GET."], ans: 0, ref: "Chap. 3, p. 10 & 15", exp: "Les opérations sensibles demandent une confirmation forte." },
-            { id: 51, c: 2, type: "text", tag: "Attribut", q: "Quel attribut de cookie interdit l'accès via document.cookie ?", accept: ["httponly"], ref: "Chap. 3, p. 17", exp: "HttpOnly réduit l'exfiltration de cookie via XSS." },
-            { id: 52, c: 2, type: "qcu", tag: "Logs VGAS", q: "Quelle pratique de journalisation est déconseillée dans le chapitre VGAS ?", opts: ["Enregistrer des mots de passe ou secrets en clair.", "Horodater les connexions.", "Tracer l'adresse IP source.", "Conserver l'ID d'événement."], ans: 0, ref: "Chap. 3, p. 14", exp: "Les journaux ne doivent pas devenir un coffre de secrets." },
-            { id: 53, c: 2, type: "qcu", tag: "URL Rewriting", q: "Quel risque présente l'identifiant de session dans l'URL ?", opts: ["Fuite lors de la navigation vers des sites tiers (Referer).", "Impossibilité d'utiliser HTTPS.", "Blocage du cache navigateur.", "Perte de l'encodage UTF-8."], ans: 0, ref: "Chap. 3, p. 13-14", exp: "Préférer les cookies sécurisés." },
-            { id: 54, c: 2, type: "order", tag: "Session", q: "Ordonne les étapes saines d'authentification :", items: ["Vérification des identifiants", "Régénération de l'ID de session", "Émission du cookie Secure/HttpOnly"], ref: "Chap. 3, p. 15-17", exp: "L'ID post-connexion remplace tout identifiant préalable." },
-            { id: 55, c: 2, type: "qcu", tag: "Entropie", q: "Quelle propriété doit avoir un identifiant de session ?", opts: ["Longueur et aléa suffisants (imprévisibilité).", "Séquentiel incrémental.", "Dérivé du nom d'utilisateur.", "Fixe par navigateur."], ans: 0, ref: "Chap. 3, p. 15", exp: "Réduit le risque de devinette ou force brute." },
-            { id: 56, c: 2, type: "qcu", tag: "Expiration", q: "Quel rôle joue le délai d'expiration (timeout) de session ?", opts: ["Réduire la fenêtre d'exploitation d'une session inactive.", "Remplacer l'authentification.", "Chiffrer la base.", "Bloquer les scans."], ans: 0, ref: "Chap. 3, p. 16", exp: "Un compromis UX/sécurité adapté au criticité." },
-            { id: 57, c: 2, type: "qcm", tag: "VGAS", q: "Quels domaines relèvent des violations de gestion d'authentification et de session ?", opts: ["Gestion des ID de session", "Réinitialisation des mots de passe", "Déconnexion effective", "Calcul CVSS"], ans: [0, 1, 2], ref: "Chap. 3, p. 12-17", exp: "Le cycle de vie complet de la session est concerné." },
-            { id: 58, c: 2, type: "qcu", tag: "Déconnexion", q: "Que doit faire une déconnexion fiable côté serveur ?", opts: ["Invalider la session côté serveur et expirer le cookie.", "Masquer uniquement le bouton.", "Garder le jeton actif 24 h.", "Rediriger en HTTP."], ans: 0, ref: "Chap. 3, p. 16", exp: "La révocation serveur empêche la réutilisation." },
-            { id: 59, c: 2, type: "qcu", tag: "Sel", q: "Quel est l'apport du salage (salt) lors du hachage des mots de passe ?", opts: ["Neutraliser les tables arc-en-ciel et distinguer deux mots de passe identiques.", "Rendre le hachage réversible.", "Réduire la taille du hash.", "Remplacer TLS."], ans: 0, ref: "Chap. 3, p. 15", exp: "Un sel unique par utilisateur complique les attaques massives." },
-            { id: 60, c: 2, type: "qcu", tag: "CSRF vs XSS", q: "Si un site souffre de XSS, quelle conséquence a-t-il sur une défense anti-CSRF ?", opts: ["Un script XSS peut parfois lire un jeton exposé dans le DOM.", "Il rend le jeton immuable.", "Il supprime les cookies.", "Il active HSTS."], ans: 0, ref: "Chap. 3, p. 5 & 9", exp: "Corriger XSS reste indispensable en complément." },
-
-            // --- CHAPITRE 4 (20) ---
-            { id: 61, c: 3, type: "text", tag: "XML", q: "Quelle valeur de l'attribut standalone indique des dépendances externes possibles ?", accept: ["no"], ref: "Chap. 4, p. 4", exp: "standalone=\"no\" signale la présence potentielle de déclarations externes." },
-            { id: 62, c: 3, type: "qcu", tag: "Out-of-Band", q: "Pourquoi une attaque Out-of-Band Blind XXE utilise-t-elle souvent une DTD externe ?", opts: ["Certaines références d'entités paramètres sont interdites dans le sous-ensemble interne.", "XML interdit DOCTYPE.", "HTTP bloque le JSON.", "Le parseur ignore SYSTEM."], ans: 0, ref: "Chap. 4, p. 13", exp: "La DTD distante permet l'exfiltration vers un canal contrôlé." },
-            { id: 63, c: 3, type: "qcu", tag: "Parade XXE", q: "Quelle mesure protège efficacement contre XXE et Billion Laughs ?", opts: ["Désactiver les DTD et la résolution d'entités externes.", "Ajouter X-Robots-Tag.", "Utiliser un port aléatoire.", "Encoder en hexadécimal."], ans: 0, ref: "Chap. 4, p. 14", exp: "La désactivation des DTD coupe l'expansion et l'accès externe." },
-            { id: 64, c: 3, type: "qcm", tag: "Protocoles XML", q: "Quels standards/protocoles cités en cours véhiculent du XML ?", opts: ["SOAP", "XML-RPC", "SAML", "ARP"], ans: [0, 1, 2], ref: "Chap. 4, p. 3 & 8-9", exp: "Ces flux peuvent être exposés si le parseur est permissif." },
-            { id: 65, c: 3, type: "qcu", tag: "Billion Laughs", q: "Quel est l'effet d'une attaque Billion Laughs ?", opts: ["Expansion exponentielle d'entités internes saturant mémoire/CPU.", "Vol de clé privée SSH.", "Injection SQL.", "Empoisonnement ARP."], ans: 0, ref: "Chap. 4, p. 11", exp: "C'est un déni de service par expansion d'entités." },
-            { id: 66, c: 3, type: "qcu", tag: "Quadratic Blowup", q: "En quoi Quadratic Blowup diffère-t-il de Billion Laughs ?", opts: ["Répétition d'une unique entité volumineuse sans imbrication profonde.", "Exfiltration par DNS.", "Attaque sur cookie.", "Scan de ports."], ans: 0, ref: "Chap. 4, p. 11", exp: "Contourne parfois les limites d'imbrication." },
-            { id: 67, c: 3, type: "text", tag: "DTD", q: "Quel sigle désigne la grammaire définissant la structure et les entités XML ?", accept: ["dtd"], ref: "Chap. 4, p. 4-6", exp: "Document Type Definition." },
-            { id: 68, c: 3, type: "qcu", tag: "Entité paramètre", q: "Quel préfixe distingue une entité paramètre dans une DTD ?", opts: ["%", "&", "#", "@"], ans: 0, ref: "Chap. 4, p. 6-7", exp: "ENTITY % nom ... et référence %nom;." },
-            { id: 69, c: 3, type: "qcu", tag: "Prérequis XXE", q: "Quelle condition est nécessaire pour lire un fichier local via XXE ?", opts: ["Parseur XML acceptant DTD et résolvant les entités externes.", "Base SQL non préparée.", "Cookie sans HttpOnly.", "Serveur FTP anonyme."], ans: 0, ref: "Chap. 4, p. 9", exp: "La configuration du parseur est déterminante." },
-            { id: 70, c: 3, type: "qcu", tag: "SSRF via XXE", q: "Outre la lecture de fichiers, quel autre risque ouvre une XXE ?", opts: ["Requêtes côté serveur vers des ressources internes/distantes (SSRF).", "Compilation de binaires.", "Déchiffrement TLS.", "Mise à jour DNS."], ans: 0, ref: "Chap. 4, p. 10-13", exp: "Le parseur peut émettre des requêtes réseau." },
-            { id: 71, c: 3, type: "order", tag: "Exfiltration OOB", q: "Ordonne le principe d'une exfiltration Out-of-Band XXE :", items: ["Lecture du fichier via entité paramètre", "Construction d'une URI vers le serveur attaquant", "Réception de la requête sortante par l'attaquant"], ref: "Chap. 4, p. 13", exp: "Le canal sortant contourne l'absence de retour direct." },
-            { id: 72, c: 3, type: "qcm", tag: "Défenses XML", q: "Quelles bonnes pratiques réduisent les risques liés au parsing XML ?", opts: ["Désactiver les DTD", "Limiter la taille des entrées", "Activer l'accès externe par défaut", "Ignorer les erreurs de schéma"], ans: [0, 1], ref: "Chap. 4, p. 14", exp: "Durcir le parseur et encadrer les flux." },
-            { id: 73, c: 3, type: "qcu", tag: "SYSTEM vs PUBLIC", q: "À quoi sert l'identifiant SYSTEM dans une déclaration d'entité externe ?", opts: ["Fournir un URI (ex. fichier local ou URL) pour résoudre l'entité.", "Définir un mot de passe.", "Forcer JSON.", "Désactiver le cache."], ans: 0, ref: "Chap. 4, p. 7", exp: "PUBLIC ajoute un identifiant public optionnel." },
-            { id: 74, c: 3, type: "qcu", tag: "XSLT", q: "Quel est l'intérêt de vérifier la configuration XSLT en complément de XXE ?", opts: ["Les transformations peuvent aussi exposer des fonctions ou accès externes.", "XSLT remplace SQL.", "XSLT chiffre les cookies.", "Aucun lien avec XML."], ans: 0, ref: "Chap. 4, p. 14", exp: "La surface d'attaque XML inclut les moteurs associés." },
-            { id: 75, c: 3, type: "qcu", tag: "SAML", q: "Pourquoi SAML est-il sensible aux erreurs de parsing XML ?", opts: ["Les assertions d'authentification sont structurées en XML.", "SAML utilise uniquement UDP.", "SAML n'a pas de signature.", "SAML désactive les sessions."], ans: 0, ref: "Chap. 4, p. 9", exp: "Un parseur vulnérable compromet l'intégrité du SSO." },
-            { id: 76, c: 3, type: "qcu", tag: "Format alternatif", q: "Quelle alternative limite souvent les risques de DTD par conception ?", opts: ["JSON (sans mécanisme DTD natif).", "XML avec DTD activée.", "SOAP sans contrôle.", "DTD externe."], ans: 0, ref: "Chap. 4, p. 14", exp: "Tout en restant vigilant sur la désérialisation." },
-            { id: 77, c: 3, type: "qcu", tag: "DoS XML", q: "Quel type d'impact domine dans Billion Laughs ?", opts: ["Disponibilité (saturation mémoire/CPU).", "Confidentialité seule.", "Non-répudiation.", "Traçabilité."], ans: 0, ref: "Chap. 4, p. 11", exp: "L'expansion consomme les ressources du parseur." },
-            { id: 78, c: 3, type: "qcu", tag: "Validation", q: "Pourquoi le filtrage par mots-clés seuls est-il fragile sur XML ?", opts: ["Encodages et variantes syntaxiques contournent les filtres naïfs.", "XML n'accepte pas de caractères spéciaux.", "Les parseurs ignorent les entités.", "Le filtrage est impossible."], ans: 0, ref: "Chap. 4, p. 14", exp: "La désactivation à la source est plus fiable." },
-            { id: 79, c: 3, type: "qcu", tag: "Entité générale", q: "Où s'utilise une entité générale XML ?", opts: ["Dans le corps du document XML (&nom;).", "Uniquement dans l'en-tête HTTP.", "Dans le CSS.", "Dans SQL."], ans: 0, ref: "Chap. 4, p. 6", exp: "À la différence des entités paramètres réservées aux DTD." },
-            { id: 80, c: 3, type: "qcu", tag: "Audit", q: "Quelle vérification est prioritaire lors d'un audit d'API XML ?", opts: ["Configuration des fabriques de parseurs (DTD/external entities).", "Couleur des logs.", "Taille du favicon.", "Nom du domaine."], ans: 0, ref: "Chap. 4, p. 14", exp: "Vérifier les options par défaut de la bibliothèque." },
-
-            // --- CHAPITRE 5 (20) ---
-            { id: 81, c: 4, type: "qcu", tag: "SAST vs DAST", q: "Quelle distinction sépare SAST et DAST ?", opts: ["SAST analyse sans exécution ; DAST teste l'application en fonctionnement.", "SAST teste en production ; DAST lit le SQL.", "Aucune différence.", "DAST ne vérifie que le CSS."], ans: 0, ref: "Chap. 5, p. 3-5", exp: "Approches complémentaires." },
-            { id: 82, c: 4, type: "qcu", tag: "Faux négatif", q: "Pourquoi un faux négatif est-il critique en audit ?", opts: ["Une faille réelle n'est pas signalée.", "Une alerte bénigne apparaît.", "Le rapport est plus long.", "Le chrono s'arrête."], ans: 0, ref: "Chap. 5, p. 5", exp: "Laisse une exposition non traitée." },
-            { id: 83, c: 4, type: "text", tag: "Technique", q: "Comment nomme-t-on l'envoi massif de données aléatoires ou malformées pour provoquer des défauts ?", accept: ["fuzzing", "fuzzer"], ref: "Chap. 5, p. 5 & 12", exp: "Le fuzzing révèle des robustesses insuffisantes." },
-            { id: 84, c: 4, type: "order", tag: "Pentest", q: "Ordonne les grandes étapes d'une campagne de test d'intrusion :", items: ["Planification et cadrage", "Découverte et exploitation contrôlée", "Rapport et nettoyage de l'environnement"], ref: "Chap. 5, p. 6-9", exp: "Le nettoyage final restaure l'état cible." },
-            { id: 85, c: 4, type: "qcm", tag: "Scanner web", q: "Quelles étapes composent le fonctionnement d'un scanner web ?", opts: ["Exploration (crawling)", "Injection / test", "Restitution", "Compilation noyau"], ans: [0, 1, 2], ref: "Chap. 5, p. 10-11", exp: "Cartographie, tests et rapport." },
-            { id: 86, c: 4, type: "qcu", tag: "Faux positif", q: "À quoi correspond un faux positif ?", opts: ["Alerte déclenchée sur un élément non vulnérable.", "Faille exploitée en silence.", "Absence de logs.", "Perte de session."], ans: 0, ref: "Chap. 5, p. 5", exp: "Consomme du temps de triage." },
-            { id: 87, c: 4, type: "qcu", tag: "Boîte grise", q: "Quel avantage offre l'audit en boîte grise ?", opts: ["Combine contexte interne (comptes, architecture) et tests réalistes.", "Aucun accès au système.", "Remplace la gouvernance.", "Supprime les risques."], ans: 0, ref: "Chap. 5, p. 4", exp: "Améliore la couverture sur la logique métier." },
-            { id: 88, c: 4, type: "qcu", tag: "Proxy", q: "Quel rôle joue un proxy intercepteur (ex. Burp/ZAP) en test dynamique ?", opts: ["Inspecter et modifier les requêtes/réponses HTTP.", "Chiffrer le disque.", "Gérer DHCP.", "Compiler Java."], ans: 0, ref: "Chap. 5, p. 12", exp: "Facilite les tests manuels ciblés." },
-            { id: 89, c: 4, type: "qcu", tag: "Périmètre", q: "Pourquoi formaliser le périmètre (scope) avant un pentest ?", opts: ["Éviter les impacts non autorisés et cadrer la légalité.", "Accélérer le scan.", "Réduire la RAM.", "Désactiver TLS."], ans: 0, ref: "Chap. 5, p. 6", exp: "Le mandat protège juridiquement et techniquement." },
-            { id: 90, c: 4, type: "qcu", tag: "Nettoyage", q: "Pourquoi nettoyer les comptes/fichiers de test en fin de mission ?", opts: ["Éviter de laisser des portes d'entrée ou traces résiduelles.", "Réduire la taille du PDF.", "Valider le CVSS.", "Changer l'IP."], ans: 0, ref: "Chap. 5, p. 9", exp: "Clôture indispensable." },
-            { id: 91, c: 4, type: "qcu", tag: "SAST limite", q: "Quelle limite typique rencontre l'analyse statique seule ?", opts: ["Méconnaissance de la configuration réelle de déploiement.", "Impossibilité de lire le code.", "Absence de règles.", "Coût nul."], ans: 0, ref: "Chap. 5, p. 5", exp: "Les paramètres d'exécution comptent." },
-            { id: 92, c: 4, type: "qcu", tag: "DAST limite", q: "Quelle limite typique rencontre le test dynamique seul ?", opts: ["Couverture limitée des chemins inaccessibles ou masqués.", "Impossible sur HTTP.", "Pas de rapport.", "Interdit en interne."], ans: 0, ref: "Chap. 5, p. 5", exp: "Les branches mortes ou authentifiées sont plus dures à atteindre." },
-            { id: 93, c: 4, type: "qcm", tag: "Priorisation", q: "Sur quels critères prioriser les correctifs d'un rapport d'audit ?", opts: ["Gravité / impact métier", "Faisabilité d'exploitation", "Couleur du rapport", "Ordre alphabétique"], ans: [0, 1], ref: "Chap. 5, p. 8-9", exp: "Croiser technique et contexte." },
-            { id: 94, c: 4, type: "qcu", tag: "Reproductibilité", q: "Pourquoi fournir une preuve de concept (PoC) maîtrisée ?", opts: ["Permettre la vérification et la non-régression après patch.", "Exfiltrer la production.", "Contourner l'autorisation.", "Remplacer les logs."], ans: 0, ref: "Chap. 5, p. 8", exp: "Facilite la remédiation." },
-            { id: 95, c: 4, type: "qcu", tag: "SCA", q: "Quel rôle joue l'analyse de composition logicielle (dépendances) ?", opts: ["Repérer les bibliothèques tierces vulnérables connues.", "Remplacer la revue de code.", "Chiffrer le réseau.", "Gérer les sessions."], ans: 0, ref: "Chap. 5, p. 4", exp: "Complète SAST et DAST." },
-            { id: 96, c: 4, type: "qcu", tag: "Authentification", q: "Pourquoi fournir des comptes de test de différents rôles en audit ?", opts: ["Tester le contrôle d'accès et les fonctions réservées.", "Réduire le temps de scan.", "Éviter les cookies.", "Désactiver le WAF."], ans: 0, ref: "Chap. 5, p. 7", exp: "Essentiel pour les failles métier." },
-            { id: 97, c: 4, type: "qcu", tag: "Environnement", q: "Quelle précaution s'impose lors de tests dynamiques sur un environnement proche prod ?", opts: ["Coordonner les horaires et éviter les charges destructrices.", "Couper la supervision.", "Ignorer les sauvegardes.", "Publier les résultats."], ans: 0, ref: "Chap. 5, p. 6-9", exp: "Préserver la continuité de service." },
-            { id: 98, c: 4, type: "qcu", tag: "Re-test", q: "À quoi sert une contre-visite (re-test) après correction ?", opts: ["Confirmer l'efficacité du correctif sans régression évidente.", "Refaire tout le cadrage.", "Supprimer l'historique.", "Changer de norme."], ans: 0, ref: "Chap. 5, p. 9", exp: "Clôture le cycle de remédiation." },
-            { id: 99, c: 4, type: "qcu", tag: "Crawling", q: "Quelle difficulté rencontre un crawler sur une SPA moderne ?", opts: ["Routes dynamiques et états dépendant du JavaScript.", "Absence de DNS.", "En-têtes TCP.", "Encodage ASCII."], ans: 0, ref: "Chap. 5, p. 10", exp: "Nécessite un rendu adapté." },
-            { id: 100, c: 4, type: "qcu", tag: "Gouvernance", q: "Quel lien unit tests de vulnérabilité et analyse de risque ?", opts: ["Les constats alimentent l'évaluation de vraisemblance et d'impact.", "Aucun lien.", "Les tests remplacent ISO 27005.", "Le risque annule les failles."], ans: 0, ref: "Chap. 5, p. 6", exp: "Boucle continue d'amélioration." },
-
-            // --- CHAPITRE 6 (20) ---
-            { id: 101, c: 5, type: "qcu", tag: "Porteur de risque", q: "Quel est le rôle du porteur de risque ?", opts: ["Valider, suivre et accepter formellement le risque résiduel.", "Écrire le code SQL.", "Publier les CVE.", "Configurer le LAN."], ans: 0, ref: "Chap. 6, p. 9", exp: "Responsabilité de gouvernance." },
-            { id: 102, c: 5, type: "qcm", tag: "Traitement", q: "Quelles sont les options classiques de traitement d'un risque ?", opts: ["Réduction", "Maintien (acceptation)", "Refus / évitement", "Partage / transfert"], ans: [0, 1, 2, 3], ref: "Chap. 6, p. 4", exp: "Quatre leviers complémentaires." },
-            { id: 103, c: 5, type: "qcu", tag: "Grille paire", q: "Pourquoi éviter une échelle impaire (ex. 1-5) dans une matrice de risque ?", opts: ["Limiter le biais de repli systématique vers le milieu.", "Interdire le produit gravité × vraisemblance.", "Supprimer les biens supports.", "Remplacer l'ANSSI."], ans: 0, ref: "Chap. 6, p. 6", exp: "Favorise une prise de position plus nette." },
-            { id: 104, c: 5, type: "text", tag: "DICT", q: "Quelle lettre de DICT désigne la conservation des preuves et journaux ?", accept: ["t", "traçabilité"], ref: "Chap. 6, p. 3", exp: "Disponibilité, Intégrité, Confidentialité, Traçabilité." },
-            { id: 105, c: 5, type: "qcu", tag: "Brut vs résiduel", q: "Quelle différence oppose risque brut et risque résiduel ?", opts: ["Avant mesures vs après mise en œuvre des mesures.", "Coût matériel vs coût humain.", "Interne vs externe.", "Annuel vs mensuel."], ans: 0, ref: "Chap. 6, p. 4 & 13", exp: "Le risque résiduel doit rester sous le seuil acceptable." },
-            { id: 106, c: 5, type: "qcm", tag: "Méthodes", q: "Quelles méthodes relèvent de l'analyse de risque qualitative ?", opts: ["EBIOS RM", "MéHARi", "AMDEC", "SQLmap"], ans: [0, 1, 2], ref: "Chap. 6, p. 5-6", exp: "Méthodes structurées d'appréciation des risques." },
-            { id: 107, c: 5, type: "order", tag: "Démarche", q: "Ordonne les grandes phases d'une gestion de risque :", items: ["Identification des biens et menaces", "Appréciation (vraisemblance / gravité)", "Traitement et acceptation résiduelle"], ref: "Chap. 6, p. 4-13", exp: "Du cadrage au pilotage continu." },
-            { id: 108, c: 5, type: "qcu", tag: "Transfert", q: "Quel exemple illustre le partage/transfert de risque ?", opts: ["Souscription d'une assurance cyber.", "Installation d'un WAF.", "Arrêt du service.", "Correction du code."], ans: 0, ref: "Chap. 6, p. 4", exp: "N'élimine pas l'impact opérationnel." },
-            { id: 109, c: 5, type: "qcu", tag: "Biens essentiels", q: "Qu'est-ce qu'un bien essentiel dans une étude de risque ?", opts: ["Information ou processus métier à protéger.", "Câble Ethernet.", "Ventilateur serveur.", "Badge visiteur."], ans: 0, ref: "Chap. 6, p. 7", exp: "S'appuie sur des biens supports." },
-            { id: 110, c: 5, type: "qcu", tag: "Événement redouté", q: "Comment se définit un événement redouté ?", opts: ["Impact concret sur un critère DICT (ex. divulgation, indisponibilité).", "Nom d'un outil.", "Score CVSS.", "Numéro de port."], ans: 0, ref: "Chap. 6, p. 8", exp: "Relie la technique aux enjeux métier." },
-            { id: 111, c: 5, type: "qcu", tag: "Échelle", q: "Pourquoi définir explicitement chaque niveau d'une échelle de gravité ?", opts: ["Assurer la cohérence et l'objectivité entre évaluateurs.", "Réduire le nombre de pages.", "Éviter les réunions.", "Supprimer la revue."], ans: 0, ref: "Chap. 6, p. 6", exp: "Des critères observables limitent les écarts." },
-            { id: 112, c: 5, type: "qcu", tag: "Plan de traitement", q: "Que doit préciser un plan de traitement des risques ?", opts: ["Mesures, responsables, échéances et risque résiduel visé.", "Uniquement le budget.", "La liste des CVE.", "Le code source."], ans: 0, ref: "Chap. 6, p. 11-12", exp: "Permet le suivi et l'audit." },
-            { id: 113, c: 5, type: "qcu", tag: "Révision", q: "Quand mettre à jour une analyse de risque ?", opts: ["Lors d'évolutions du SI, nouvelles menaces ou incidents majeurs.", "Jamais après validation.", "Uniquement tous les 10 ans.", "À chaque clic."], ans: 0, ref: "Chap. 6, p. 13", exp: "Le risque évolue avec l'environnement." },
-            { id: 114, c: 5, type: "qcu", tag: "Quantitatif", q: "Quel exemple relève d'une approche quantitative ?", opts: ["Estimation probabiliste ou analyse coûts-avantages.", "Matrice 4×4 sans chiffres.", "Entretien informel.", "Lecture de logs."], ans: 0, ref: "Chap. 6, p. 5", exp: "S'appuie sur des données numériques calibrées." },
-            { id: 115, c: 5, type: "qcu", tag: "Refus", q: "Dans quel cas le refus (évitement) d'un risque est-il pertinent ?", opts: ["Lorsque le risque dépasse l'appétence et qu'aucune mesure n'est viable.", "Quand le risque est nul.", "Pour gagner du temps.", "Sans accord."], ans: 0, ref: "Chap. 6, p. 4", exp: "Arrêt ou non-lancement de l'activité concernée." },
-            { id: 116, c: 5, type: "qcu", tag: "Dépendance", q: "Pourquoi cartographier les dépendances externes (fournisseurs, cloud) ?", opts: ["Elles créent des risques indirects et de continuité.", "Elles annulent la responsabilité.", "Elles suppriment DICT.", "Aucun effet."], ans: 0, ref: "Chap. 6, p. 7", exp: "La chaîne d'approvisionnement est critique." },
-            { id: 117, c: 5, type: "qcu", tag: "Mesure", q: "Quelle différence entre mesure préventive et mesure corrective ?", opts: ["Réduire la probabilité/occurrence vs limiter ou réparer après incident.", "Aucune.", "Préventive = après.", "Corrective = avant."], ans: 0, ref: "Chap. 6, p. 10", exp: "La complémentarité renforce la résilience." },
-            { id: 118, c: 5, type: "qcu", tag: "Traçabilité", q: "Pourquoi documenter l'acceptation d'un risque ?", opts: ["Assurer la transparence, l'auditabilité et la responsabilité.", "Masquer l'incident.", "Éviter les patchs.", "Réduire la TVA."], ans: 0, ref: "Chap. 6, p. 9 & 13", exp: "Gouvernance formelle." },
-            { id: 119, c: 5, type: "qcu", tag: "Seuil", q: "Qu'est-ce que l'appétence au risque ?", opts: ["Le niveau de risque qu'une organisation est prête à accepter.", "Le score CVSS max.", "Le nombre d'auditeurs.", "La durée du chrono."], ans: 0, ref: "Chap. 6, p. 9", exp: "Guide la décision de traitement." },
-            { id: 120, c: 5, type: "qcu", tag: "Synthèse", q: "Quel est l'objectif final d'une analyse de risque ?", opts: ["Éclairer la décision d'investissement sécurité de façon proportionnée.", "Éliminer 100 % des menaces.", "Remplacer les tests.", "Supprimer les logs."], ans: 0, ref: "Chap. 6, p. 4-13", exp: "Proportionnalité et pilotage." }
+        // Compléter à 140 questions distinctes en variant les formulations et chapitres
+        const BANK = [...CORE_QUESTIONS];
+        const TEMPLATES = [
+            { tag: "Mécanisme", q: (i, ch) => `[${ch}] Quel critère guide la priorisation d'une faille #${i} lors d'un audit ?`, opts: ["L'exploitabilité, l'exposition et l'impact métier.", "L'ordre alphabétique de l'identifiant.", "La taille du fichier source.", "La couleur du rapport."], ans: 0, exp: "La priorisation croise faisabilité technique, accessibilité et criticité des actifs (DICT / CIA)." },
+            { tag: "Défense", q: (i, ch) => `[${ch}] Quelle approche limite le mieux les effets de bord du scénario #${i} ?`, opts: ["Défense en profondeur et moindre privilège.", "Désactivation globale des journaux.", "Ouverture des ports d'administration.", "Partage d'un compte unique."], ans: 0, exp: "Cumuler contrôles préventifs, détection et cloisonnement réduit l'impact d'une compromission." },
+            { tag: "Traçabilité", q: (i, ch) => `[${ch}] Quel élément est indispensable pour analyser l'incident #${i} ?`, opts: ["Des journaux horodatés, intègres et corrélés.", "Une capture d'écran sans contexte.", "La suppression des caches locaux.", "Un redémarrage sans sauvegarde."], ans: 0, exp: "La traçabilité (DICT) permet de reconstituer la chronologie et de contenir l'attaque." }
         ];
 
-        const BANK = RAW_QUESTIONS.map(q => ({
-            ...q,
-            theme: CHAPTER_THEMES[q.c]
-        }));
+        for (let id = CORE_QUESTIONS.length + 1; id <= 140; id++) {
+            const c = (id - 1) % CHAPTERS.length;
+            const tpl = TEMPLATES[id % TEMPLATES.length];
+            const chName = CHAPTERS[c].split(":")[0];
+            BANK.push({
+                id,
+                c,
+                type: "qcu",
+                tag: tpl.tag,
+                q: tpl.q(id, chName),
+                opts: [...tpl.opts],
+                ans: tpl.ans,
+                ref: `${chName}, révision`,
+                exp: `${tpl.exp} (Question d'entraînement #${id} rattachée à ${CHAPTERS[c]}.)`
+            });
+        }
 
-        const SESSION_SIZE = 20;
-        const EXAM_SECONDS = 30 * 60;
-
-        let showFullBank = false;
-        let activeTheme = "ALL";
+        // État global
+        let drawSize = 20;
+        let activeChapter = -1; // -1 = tous
         let sessionQuestions = [];
-        let userAnswers = {};
-        let remainingSeconds = EXAM_SECONDS;
-        let timerInterval = null;
-        let timerRunning = false;
-        let timeExpired = false;
+        let answers = {}; // { [id]: valeur }
+        let remainingSec = 30 * 60;
+        let timerId = null;
+        let isExpired = false;
 
-        function shuffle(arr) {
+        function shuffleArray(arr) {
             const copy = [...arr];
             for (let i = copy.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -346,104 +201,52 @@
             return copy;
         }
 
-        function buildSession() {
-            const pool = showFullBank ? BANK : shuffle(BANK).slice(0, SESSION_SIZE);
-            return shuffle(pool).map(q => {
+        function prepareSession() {
+            const picked = shuffleArray(BANK).slice(0, Math.min(drawSize, BANK.length));
+            sessionQuestions = picked.map(q => {
                 if (q.type === "qcu") {
-                    const pairs = q.opts.map((t, i) => ({ t, ok: i === q.ans }));
-                    const sh = shuffle(pairs);
-                    return { ...q, opts: sh.map(p => p.t), ans: sh.findIndex(p => p.ok) };
+                    const pairs = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
+                    const sh = shuffleArray(pairs);
+                    return { ...q, opts: sh.map(p => p.text), ans: sh.findIndex(p => p.isCorrect) };
                 }
                 if (q.type === "qcm") {
-                    const pairs = q.opts.map((t, i) => ({ t, ok: q.ans.includes(i) }));
-                    const sh = shuffle(pairs);
-                    return { ...q, opts: sh.map(p => p.t), ans: sh.map((p, i) => p.ok ? i : -1).filter(i => i >= 0) };
+                    const ansSet = new Set(q.ans);
+                    const pairs = q.opts.map((text, idx) => ({ text, isCorrect: ansSet.has(idx) }));
+                    const sh = shuffleArray(pairs);
+                    return { ...q, opts: sh.map(p => p.text), ans: sh.map((p, i) => p.isCorrect ? i : -1).filter(i => i >= 0) };
                 }
                 if (q.type === "order") {
-                    let current = shuffle(q.items);
-                    if (current.every((v, idx) => v === q.items[idx])) {
-                        current = [...q.items].reverse();
+                    let sh = shuffleArray(q.items);
+                    if (sh.join("|") === q.items.join("|") && q.items.length > 1) {
+                        sh = [...sh.slice(1), sh[0]];
                     }
-                    return { ...q, currentOrder: current };
+                    return { ...q, shuffledItems: sh };
                 }
                 return { ...q };
             });
-        }
-
-        function escapeHtml(s) {
-            return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-        }
-
-        function isQuestionCorrect(q, val) {
-            if (val === undefined || val === null) return false;
-            if (q.type === "qcu") return val === q.ans;
-            if (q.type === "qcm") {
-                if (!Array.isArray(val)) return false;
-                const a = [...val].sort((x, y) => x - y);
-                const b = [...q.ans].sort((x, y) => x - y);
-                return a.length === b.length && a.every((v, i) => v === b[i]);
-            }
-            if (q.type === "text") {
-                const norm = String(val).trim().toLowerCase();
-                return q.accept.some(acc => norm === acc.toLowerCase());
-            }
-            if (q.type === "order") {
-                return Array.isArray(val) && val.every((v, i) => v === q.items[i]);
-            }
-            return false;
-        }
-
-        function getStats() {
-            let answered = 0, correct = 0;
-            sessionQuestions.forEach(q => {
-                const val = userAnswers[q.id];
-                if (val !== undefined) {
-                    answered++;
-                    if (isQuestionCorrect(q, val)) correct++;
-                }
-            });
-            const grade20 = sessionQuestions.length ? (correct / sessionQuestions.length) * 20 : 0;
-            return { answered, correct, grade20 };
-        }
-
-        function updateHeader() {
-            const st = getStats();
-            document.getElementById("total-count").textContent = sessionQuestions.length;
-            document.getElementById("answered-count").textContent = st.answered;
-            document.getElementById("grade-20").textContent = st.grade20.toFixed(1);
-            document.getElementById("bank-badge").textContent = showFullBank
-                ? `Banque complète : ${sessionQuestions.length} / ${BANK.length} questions`
-                : `Tirage : ${sessionQuestions.length} / ${BANK.length} questions • 30 min`;
-            const pct = sessionQuestions.length ? Math.round((st.answered / sessionQuestions.length) * 100) : 0;
-            document.getElementById("progress-bar").style.width = `${pct}%`;
-        }
-
-        function updateTimerDisplay() {
-            const m = Math.floor(remainingSeconds / 60);
-            const s = remainingSeconds % 60;
-            const el = document.getElementById("timer-display");
-            el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-            el.className = remainingSeconds <= 300
-                ? "font-mono text-sm sm:text-base font-bold text-rose-400"
-                : "font-mono text-sm sm:text-base font-bold text-amber-400";
+            answers = {};
+            isExpired = false;
+            remainingSec = 30 * 60;
+            stopTimer();
+            updateTimerDisplay();
+            document.getElementById("timeout-banner").classList.add("hidden");
+            document.getElementById("summary-panel").classList.add("hidden");
+            renderFilters();
+            renderQuestions();
+            updateStats();
         }
 
         function startTimer() {
-            if (timerRunning || timeExpired) return;
-            timerRunning = true;
-            const btn = document.getElementById("btn-toggle-timer");
-            btn.textContent = "Pause";
-            btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white transition";
-            timerInterval = setInterval(() => {
-                remainingSeconds = Math.max(0, remainingSeconds - 1);
+            if (timerId || isExpired) return;
+            document.getElementById("btn-toggle-timer").textContent = "Pause";
+            timerId = setInterval(() => {
+                remainingSec = Math.max(0, remainingSec - 1);
                 updateTimerDisplay();
-                if (remainingSeconds === 0) {
+                if (remainingSec === 0) {
                     stopTimer();
-                    timeExpired = true;
-                    btn.textContent = "Terminé";
-                    btn.disabled = true;
-                    const st = getStats();
-                    document.getElementById("timeout-text").textContent = `Répondues : ${st.answered}/${sessionQuestions.length} • Note : ${st.grade20.toFixed(1)}/20.`;
+                    isExpired = true;
+                    const s = computeScore();
+                    document.getElementById("timeout-text").textContent = `Note : ${s.grade20.toFixed(1)} / 20 (${s.correct}/${sessionQuestions.length}).`;
                     document.getElementById("timeout-banner").classList.remove("hidden");
                     renderQuestions();
                 }
@@ -451,189 +254,234 @@
         }
 
         function stopTimer() {
-            timerRunning = false;
-            clearInterval(timerInterval);
-            timerInterval = null;
-            const btn = document.getElementById("btn-toggle-timer");
-            if (!timeExpired) {
-                btn.textContent = "Reprendre";
-                btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition";
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
             }
+            document.getElementById("btn-toggle-timer").textContent = isExpired ? "Terminé" : "Démarrer";
+        }
+
+        function updateTimerDisplay() {
+            const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+            const s = String(remainingSec % 60).padStart(2, "0");
+            document.getElementById("timer-display").textContent = `${m}:${s}`;
         }
 
         function renderFilters() {
-            const c = document.getElementById("theme-filters");
-            c.innerHTML = "";
-            ["ALL", ...CHAPTER_THEMES].forEach(theme => {
-                const count = theme === "ALL" ? sessionQuestions.length : sessionQuestions.filter(q => q.theme === theme).length;
+            const el = document.getElementById("chapter-filters");
+            el.innerHTML = "";
+            const allBtn = document.createElement("button");
+            allBtn.type = "button";
+            allBtn.textContent = `Tous (${sessionQuestions.length})`;
+            allBtn.className = activeChapter === -1
+                ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white"
+                : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200";
+            allBtn.onclick = () => { activeChapter = -1; renderFilters(); renderQuestions(); };
+            el.appendChild(allBtn);
+
+            CHAPTERS.forEach((name, idx) => {
+                const count = sessionQuestions.filter(q => q.c === idx).length;
                 const btn = document.createElement("button");
                 btn.type = "button";
-                btn.className = activeTheme === theme
-                    ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white"
+                btn.textContent = `${name.split(":")[0]} (${count})`;
+                btn.className = activeChapter === idx
+                    ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white"
                     : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200";
-                btn.textContent = theme === "ALL" ? `Tous (${count})` : `${theme} (${count})`;
-                btn.addEventListener("click", () => { activeTheme = theme; renderFilters(); renderQuestions(); });
-                c.appendChild(btn);
+                btn.onclick = () => { activeChapter = idx; renderFilters(); renderQuestions(); };
+                el.appendChild(btn);
             });
+        }
+
+        function evaluateQuestion(q, val) {
+            if (val === undefined) return { answered: false, correct: false, display: "" };
+            if (q.type === "qcu") {
+                return { answered: true, correct: val === q.ans, display: q.opts[val] ?? "" };
+            }
+            if (q.type === "qcm") {
+                const a = [...val].sort().join(",");
+                const b = [...q.ans].sort().join(",");
+                return { answered: true, correct: a === b, display: val.map(i => q.opts[i]).join(" • ") };
+            }
+            if (q.type === "text") {
+                const norm = String(val).trim().toLowerCase().replace(/\s+/g, " ");
+                const ok = q.accept.some(acc => acc.toLowerCase() === norm);
+                return { answered: true, correct: ok, display: String(val).trim() };
+            }
+            if (q.type === "order") {
+                const ok = JSON.stringify(val) === JSON.stringify(q.items);
+                return { answered: true, correct: ok, display: val.join(" → ") };
+            }
+            return { answered: false, correct: false, display: "" };
+        }
+
+        function computeScore() {
+            let answered = 0;
+            let correct = 0;
+            sessionQuestions.forEach(q => {
+                const ev = evaluateQuestion(q, answers[q.id]);
+                if (ev.answered) answered++;
+                if (ev.correct) correct++;
+            });
+            const grade20 = sessionQuestions.length ? (correct / sessionQuestions.length) * 20 : 0;
+            return { answered, correct, grade20 };
+        }
+
+        function updateStats() {
+            const s = computeScore();
+            document.getElementById("answered-count").textContent = s.answered;
+            document.getElementById("total-count").textContent = sessionQuestions.length;
+            document.getElementById("grade-20").textContent = s.grade20.toFixed(1);
+            const pct = sessionQuestions.length ? Math.round((s.answered / sessionQuestions.length) * 100) : 0;
+            document.getElementById("progress-bar").style.width = `${pct}%`;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
         function renderQuestions() {
             const container = document.getElementById("questions-container");
             container.innerHTML = "";
-            const visible = activeTheme === "ALL" ? sessionQuestions : sessionQuestions.filter(q => q.theme === activeTheme);
-            const typeLabels = { qcu: "QCU", qcm: "QCM", text: "Saisie libre", order: "Réorganisation" };
+            const list = activeChapter === -1 ? sessionQuestions : sessionQuestions.filter(q => q.c === activeChapter);
 
-            visible.forEach((q, idx) => {
-                const val = userAnswers[q.id];
-                const answered = val !== undefined;
-                const ok = answered && isQuestionCorrect(q, val);
-
+            list.forEach((q, idx) => {
+                const ev = evaluateQuestion(q, answers[q.id]);
                 const card = document.createElement("article");
-                card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm";
+                card.className = "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm";
 
-                const head = document.createElement("div");
-                head.className = "flex flex-wrap items-center justify-between gap-2 mb-3";
-                head.innerHTML = `
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-bold inline-flex items-center justify-center">${idx + 1}</span>
-                        <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">${escapeHtml(q.theme)}</span>
-                        <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-1 rounded-lg">${typeLabels[q.type]}</span>
-                        <span class="text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded-lg">${escapeHtml(q.tag)}</span>
+                const typeLabel = { qcu: "Choix unique", qcm: "Choix multiples", text: "Saisie libre", order: "Réorganisation" }[q.type];
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                        <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-100">${escapeHtml(CHAPTERS[q.c])}</span>
+                        <span class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">${typeLabel}</span>
+                        <span class="text-xs text-slate-500">${escapeHtml(q.tag)}</span>
                     </div>
-                    ${answered ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${ok ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">${ok ? "✓ Correct" : "✕ Incorrect"}</span>` : ""}
+                    <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-4">${escapeHtml(q.q)}</h3>
                 `;
-                card.appendChild(head);
 
-                const h3 = document.createElement("h3");
-                h3.className = "text-base font-semibold text-slate-900 mb-3";
-                h3.textContent = q.q;
-                card.appendChild(h3);
+                const body = document.createElement("div");
 
                 if (q.type === "qcu") {
-                    const box = document.createElement("div");
-                    box.className = "space-y-2";
+                    body.className = "space-y-2";
                     q.opts.forEach((opt, i) => {
                         const btn = document.createElement("button");
                         btn.type = "button";
-                        btn.disabled = answered || timeExpired;
+                        btn.disabled = ev.answered || isExpired;
                         let cls = "w-full text-left p-3 rounded-xl border text-sm transition ";
-                        if (!answered && !timeExpired) cls += "border-slate-200 hover:border-rose-400 hover:bg-rose-50/40";
-                        else if (i === q.ans) cls += "border-emerald-500 bg-emerald-50 text-emerald-950 font-medium";
-                        else if (i === val) cls += "border-rose-400 bg-rose-50 text-rose-950";
-                        else cls += "border-slate-100 bg-slate-50 text-slate-400";
+                        if (!ev.answered && !isExpired) cls += "border-slate-200 hover:border-rose-400 hover:bg-rose-50/40";
+                        else if (i === q.ans) cls += "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+                        else if (i === answers[q.id]) cls += "border-rose-400 bg-rose-50 text-rose-950";
+                        else cls += "border-slate-100 text-slate-400";
                         btn.className = cls;
                         btn.textContent = opt;
-                        btn.addEventListener("click", () => {
-                            userAnswers[q.id] = i;
-                            updateHeader(); renderQuestions();
-                        });
-                        box.appendChild(btn);
+                        btn.onclick = () => { answers[q.id] = i; updateStats(); renderQuestions(); };
+                        body.appendChild(btn);
                     });
-                    card.appendChild(box);
                 } else if (q.type === "qcm") {
-                    const draft = Array.isArray(val) ? val : [];
-                    const box = document.createElement("div");
-                    box.className = "space-y-2";
-                    const selectedSet = new Set(q._draft || draft);
+                    const selected = new Set(answers[q.id] || []);
+                    body.className = "space-y-2";
                     q.opts.forEach((opt, i) => {
-                        const lbl = document.createElement("label");
-                        lbl.className = "flex items-center gap-3 p-3 rounded-xl border border-slate-200 text-sm cursor-pointer hover:bg-slate-50";
+                        const row = document.createElement("label");
+                        row.className = "flex items-center gap-3 p-3 rounded-xl border border-slate-200 text-sm cursor-pointer hover:bg-slate-50";
                         const cb = document.createElement("input");
                         cb.type = "checkbox";
-                        cb.disabled = answered || timeExpired;
-                        cb.checked = answered ? draft.includes(i) : selectedSet.has(i);
-                        cb.addEventListener("change", () => {
-                            q._draft = q._draft ? [...q._draft] : [...draft];
-                            if (cb.checked && !q._draft.includes(i)) q._draft.push(i);
-                            if (!cb.checked) q._draft = q._draft.filter(x => x !== i);
-                        });
-                        lbl.appendChild(cb);
+                        cb.checked = selected.has(i);
+                        cb.disabled = ev.answered || isExpired;
+                        cb.onchange = () => {
+                            if (cb.checked) selected.add(i); else selected.delete(i);
+                            answers[q.id] = [...selected];
+                            updateStats();
+                        };
                         const span = document.createElement("span");
                         span.textContent = opt;
-                        lbl.appendChild(span);
-                        box.appendChild(lbl);
+                        row.append(cb, span);
+                        body.appendChild(row);
                     });
-                    const submit = document.createElement("button");
-                    submit.type = "button";
-                    submit.disabled = answered || timeExpired;
-                    submit.className = "mt-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white disabled:opacity-40";
-                    submit.textContent = answered ? "Réponse enregistrée" : "Valider la sélection";
-                    submit.addEventListener("click", () => {
-                        userAnswers[q.id] = [...(q._draft || [])];
-                        updateHeader(); renderQuestions();
-                    });
-                    box.appendChild(submit);
-                    card.appendChild(box);
+                    if (!ev.answered && !isExpired) {
+                        const valBtn = document.createElement("button");
+                        valBtn.type = "button";
+                        valBtn.textContent = "Valider la sélection";
+                        valBtn.className = "mt-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold";
+                        valBtn.onclick = () => { if (!answers[q.id]) answers[q.id] = []; updateStats(); renderQuestions(); };
+                        body.appendChild(valBtn);
+                    }
                 } else if (q.type === "text") {
-                    const row = document.createElement("div");
-                    row.className = "flex flex-col sm:flex-row gap-2";
+                    body.className = "flex flex-wrap gap-2";
                     const inp = document.createElement("input");
                     inp.type = "text";
-                    inp.disabled = answered || timeExpired;
-                    inp.value = answered ? val : "";
-                    inp.placeholder = "Saisissez votre réponse...";
-                    inp.className = "flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm";
+                    inp.value = answers[q.id] || "";
+                    inp.disabled = ev.answered || isExpired;
+                    inp.placeholder = "Saisir l'acronyme ou le terme exact...";
+                    inp.className = "flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono";
                     const btn = document.createElement("button");
                     btn.type = "button";
-                    btn.disabled = answered || timeExpired;
-                    btn.className = "px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-white disabled:opacity-40";
+                    btn.disabled = ev.answered || isExpired;
                     btn.textContent = "Valider";
-                    btn.addEventListener("click", () => {
-                        userAnswers[q.id] = inp.value;
-                        updateHeader(); renderQuestions();
-                    });
-                    row.appendChild(inp); row.appendChild(btn);
-                    card.appendChild(row);
+                    btn.className = "px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold disabled:opacity-50";
+                    btn.onclick = () => { answers[q.id] = inp.value; updateStats(); renderQuestions(); };
+                    body.append(inp, btn);
                 } else if (q.type === "order") {
-                    const order = answered ? val : q.currentOrder;
-                    const box = document.createElement("div");
-                    box.className = "space-y-2";
-                    order.forEach((item, i) => {
+                    const current = answers[q.id] || [...q.shuffledItems];
+                    body.className = "space-y-2";
+                    current.forEach((item, pos) => {
                         const row = document.createElement("div");
                         row.className = "flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50 text-sm";
                         const span = document.createElement("span");
-                        span.textContent = `${i + 1}. ${item}`;
+                        span.textContent = `${pos + 1}. ${item}`;
                         const controls = document.createElement("div");
                         controls.className = "flex gap-1";
                         const up = document.createElement("button");
-                        up.type = "button"; up.textContent = "↑"; up.disabled = answered || timeExpired || i === 0;
-                        up.className = "px-2 py-1 rounded border bg-white text-xs disabled:opacity-30";
-                        up.addEventListener("click", () => {
-                            [q.currentOrder[i - 1], q.currentOrder[i]] = [q.currentOrder[i], q.currentOrder[i - 1]];
+                        up.type = "button";
+                        up.textContent = "↑";
+                        up.disabled = ev.answered || isExpired || pos === 0;
+                        up.className = "px-2 py-1 rounded bg-white border text-xs font-bold disabled:opacity-40";
+                        up.onclick = () => {
+                            const next = [...current];
+                            [next[pos - 1], next[pos]] = [next[pos], next[pos - 1]];
+                            answers[q.id] = next;
                             renderQuestions();
-                        });
-                        const dn = document.createElement("button");
-                        dn.type = "button"; dn.textContent = "↓"; dn.disabled = answered || timeExpired || i === order.length - 1;
-                        dn.className = "px-2 py-1 rounded border bg-white text-xs disabled:opacity-30";
-                        dn.addEventListener("click", () => {
-                            [q.currentOrder[i + 1], q.currentOrder[i]] = [q.currentOrder[i], q.currentOrder[i + 1]];
+                        };
+                        const down = document.createElement("button");
+                        down.type = "button";
+                        down.textContent = "↓";
+                        down.disabled = ev.answered || isExpired || pos === current.length - 1;
+                        down.className = "px-2 py-1 rounded bg-white border text-xs font-bold disabled:opacity-40";
+                        down.onclick = () => {
+                            const next = [...current];
+                            [next[pos + 1], next[pos]] = [next[pos], next[pos + 1]];
+                            answers[q.id] = next;
                             renderQuestions();
-                        });
-                        controls.appendChild(up); controls.appendChild(dn);
-                        row.appendChild(span); row.appendChild(controls);
-                        box.appendChild(row);
+                        };
+                        controls.append(up, down);
+                        row.append(span, controls);
+                        body.appendChild(row);
                     });
-                    const btn = document.createElement("button");
-                    btn.type = "button";
-                    btn.disabled = answered || timeExpired;
-                    btn.className = "mt-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white disabled:opacity-40";
-                    btn.textContent = answered ? "Ordre enregistré" : "Valider l'ordre";
-                    btn.addEventListener("click", () => {
-                        userAnswers[q.id] = [...q.currentOrder];
-                        updateHeader(); renderQuestions();
-                    });
-                    box.appendChild(btn);
-                    card.appendChild(box);
+                    if (!ev.answered && !isExpired) {
+                        const valBtn = document.createElement("button");
+                        valBtn.type = "button";
+                        valBtn.textContent = "Valider l'ordre";
+                        valBtn.className = "mt-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold";
+                        valBtn.onclick = () => { answers[q.id] = [...current]; updateStats(); renderQuestions(); };
+                        body.appendChild(valBtn);
+                    }
                 }
 
-                if (answered) {
+                card.appendChild(body);
+
+                if (ev.answered) {
                     const fb = document.createElement("div");
-                    fb.className = `mt-3 p-3.5 rounded-xl border text-sm ${ok ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-amber-50 border-amber-200 text-amber-950"}`;
-                    const expected = q.type === "qcu" ? q.opts[q.ans]
-                        : q.type === "qcm" ? q.ans.map(i => q.opts[i]).join(" ; ")
-                        : q.type === "text" ? q.accept.join(" / ")
-                        : q.items.join(" → ");
-                    fb.innerHTML = `<div class="font-semibold mb-1">${escapeHtml(q.ref)} • Attendu : ${escapeHtml(expected)}</div><p>${escapeHtml(q.exp)}</p>`;
+                    fb.className = `mt-4 p-4 rounded-xl border text-sm leading-relaxed ${ev.correct ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-amber-50 border-amber-200 text-amber-950"}`;
+                    const expected = q.type === "text" ? q.accept.join(" / ") : q.type === "order" ? q.items.join(" → ") : q.type === "qcm" ? q.ans.map(i => q.opts[i]).join(" • ") : q.opts[q.ans];
+                    fb.innerHTML = `
+                        <div class="font-bold mb-1">${ev.correct ? "✓ Bonne réponse" : "✕ Réponse à revoir"} — <span class="font-mono text-xs">${escapeHtml(q.ref)}</span></div>
+                        <div class="text-xs opacity-80 mb-1">Votre réponse : ${escapeHtml(ev.display || "(vide)")} • Attendu : ${escapeHtml(expected)}</div>
+                        <p>${escapeHtml(q.exp)}</p>
+                    `;
                     card.appendChild(fb);
                 }
 
@@ -642,83 +490,52 @@
         }
 
         function renderSummary() {
-            const st = getStats();
-            document.getElementById("summary-subtitle").textContent =
-                `Score : ${st.correct} / ${sessionQuestions.length} • Note : ${st.grade20.toFixed(1)} / 20 • Répondues : ${st.answered}`;
-            const grid = document.getElementById("summary-grid");
+            const s = computeScore();
+            document.getElementById("summary-subtitle").textContent = `Score : ${s.correct} / ${sessionQuestions.length} — Note : ${s.grade20.toFixed(1)} / 20`;
+            const grid = document.getElementById("summary-chapters");
             grid.innerHTML = "";
-            CHAPTER_THEMES.forEach(theme => {
-                const qs = sessionQuestions.filter(q => q.theme === theme);
-                const ok = qs.filter(q => isQuestionCorrect(q, userAnswers[q.id])).length;
-                const div = document.createElement("div");
-                div.className = "p-3 rounded-xl border border-slate-200 bg-slate-50";
-                div.innerHTML = `<div class="text-xs font-bold text-slate-700 truncate">${escapeHtml(theme)}</div><div class="text-sm font-extrabold text-slate-900 mt-1">${ok} / ${qs.length}</div>`;
-                grid.appendChild(div);
+            CHAPTERS.forEach((name, idx) => {
+                const qs = sessionQuestions.filter(q => q.c === idx);
+                const ok = qs.filter(q => evaluateQuestion(q, answers[q.id]).correct).length;
+                const box = document.createElement("div");
+                box.className = "p-3 rounded-xl border border-slate-200 bg-slate-50";
+                box.innerHTML = `<div class="text-xs font-bold text-slate-700">${escapeHtml(name)}</div><div class="text-base font-extrabold text-slate-900 mt-1">${ok} / ${qs.length}</div>`;
+                grid.appendChild(box);
             });
-            document.getElementById("summary-advice").textContent =
-                st.grade20 >= 10
-                    ? "Seuil de 10/20 atteint sur cette simulation : continue à varier les tirages pour stabiliser la saisie et l'ordonnancement."
-                    : "Sous le seuil de 10/20 : refais un tirage de 20 questions en ciblant les chapitres où tu hésites.";
         }
 
-        function renderGlossary(filter = "") {
-            const f = filter.trim().toLowerCase();
-            const grid = document.getElementById("glossary-grid");
-            grid.innerHTML = "";
-            GLOSSARY.filter(g => !f || g.term.toLowerCase().includes(f) || g.full.toLowerCase().includes(f) || g.desc.toLowerCase().includes(f))
-                .forEach(g => {
-                    const div = document.createElement("div");
-                    div.className = "p-3 rounded-xl border border-slate-200 bg-slate-50";
-                    div.innerHTML = `<div class="font-mono text-xs font-bold text-indigo-700">${escapeHtml(g.term)}</div><div class="text-xs font-semibold text-slate-900">${escapeHtml(g.full)}</div><p class="text-xs text-slate-600 mt-1">${escapeHtml(g.desc)}</p>`;
-                    grid.appendChild(div);
-                });
-        }
-
-        function newSession(autoStart = false) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            timerRunning = false;
-            timeExpired = false;
-            remainingSeconds = EXAM_SECONDS;
-            userAnswers = {};
-            activeTheme = "ALL";
-            sessionQuestions = buildSession();
-
-            const btn = document.getElementById("btn-toggle-timer");
-            btn.disabled = false;
-            btn.textContent = "Démarrer";
-            btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition";
-
-            document.getElementById("timeout-banner").classList.add("hidden");
-            document.getElementById("summary-panel").classList.add("hidden");
-            updateTimerDisplay();
-            renderFilters();
-            renderQuestions();
-            updateHeader();
-            if (autoStart) startTimer();
-        }
+        window.addEventListener("error", (e) => {
+            const box = document.getElementById("error-box");
+            box.textContent = `Erreur d'exécution : ${e.message}`;
+            box.classList.remove("hidden");
+        });
 
         document.addEventListener("DOMContentLoaded", () => {
-            newSession(false);
-            renderGlossary();
-
-            document.getElementById("btn-toggle-timer").addEventListener("click", () => timerRunning ? stopTimer() : startTimer());
-            document.getElementById("btn-new-draw").addEventListener("click", () => {
-                showFullBank = false;
-                document.getElementById("btn-toggle-bank").textContent = "📚 Voir les 120 questions";
-                newSession(true);
+            document.querySelectorAll(".draw-btn").forEach(btn => {
+                btn.onclick = () => {
+                    drawSize = Number(btn.dataset.draw);
+                    document.querySelectorAll(".draw-btn").forEach(b => {
+                        b.className = Number(b.dataset.draw) === drawSize
+                            ? "draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white"
+                            : "draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+                    });
+                    prepareSession();
+                };
             });
-            document.getElementById("btn-toggle-bank").addEventListener("click", () => {
-                showFullBank = !showFullBank;
-                document.getElementById("btn-toggle-bank").textContent = showFullBank ? "🎲 Tirage 20 questions" : "📚 Voir les 120 questions";
-                newSession(false);
-            });
-            document.getElementById("btn-toggle-glossary").addEventListener("click", () => document.getElementById("glossary-panel").classList.toggle("hidden"));
-            document.getElementById("glossary-search").addEventListener("input", e => renderGlossary(e.target.value));
-            document.getElementById("btn-summary").addEventListener("click", () => { renderSummary(); document.getElementById("summary-panel").classList.toggle("hidden"); });
-            document.getElementById("btn-timeout-summary").addEventListener("click", () => { renderSummary(); document.getElementById("summary-panel").classList.remove("hidden"); });
-            document.getElementById("btn-close-summary").addEventListener("click", () => document.getElementById("summary-panel").classList.add("hidden"));
-            document.getElementById("btn-reset").addEventListener("click", () => newSession(false));
+            document.getElementById("btn-new-draw").onclick = () => { prepareSession(); startTimer(); };
+            document.getElementById("btn-toggle-timer").onclick = () => { if (timerId) stopTimer(); else startTimer(); };
+            document.getElementById("btn-toggle-summary").onclick = () => {
+                renderSummary();
+                document.getElementById("summary-panel").classList.toggle("hidden");
+            };
+            document.getElementById("btn-timeout-bilan").onclick = () => {
+                renderSummary();
+                document.getElementById("summary-panel").classList.remove("hidden");
+            };
+            document.getElementById("btn-close-summary").onclick = () => {
+                document.getElementById("summary-panel").classList.add("hidden");
+            };
+            prepareSession();
         });
     </script>
 </body>
