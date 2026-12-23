@@ -86,12 +86,31 @@
                     <button id="btn-toggle-summary" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
                         Bilan
                     </button>
+                    <button id="btn-toggle-vocab" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
+                        Vocabulaire &amp; Notions
+                    </button>
                 </div>
             </div>
             <div>
                 <div class="text-xs font-semibold text-slate-600 mb-2">Filtrer par chapitre :</div>
                 <div id="chapter-filters" class="flex flex-wrap gap-2"></div>
             </div>
+        </section>
+
+        <!-- Onglet Vocabulaire & Notions importantes -->
+        <section id="vocab-panel" class="hidden bg-white rounded-2xl border border-indigo-200 p-5 sm:p-6 shadow-sm mb-6">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3 mb-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Vocabulaire &amp; Notions clés du cours</h2>
+                    <p class="text-sm text-slate-600 mt-0.5">Définitions développées et réflexes d'examen (incluant tes notes manuscrites) pour retenir l'essentiel.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input id="vocab-search" type="search" placeholder="Filtrer (ex. XXE, sink, CSRF...)"
+                        class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm w-56">
+                    <button id="btn-close-vocab" type="button" class="text-slate-400 hover:text-slate-700 font-bold px-2">✕</button>
+                </div>
+            </div>
+            <div id="vocab-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </section>
 
         <!-- Bandeau fin de temps -->
@@ -161,26 +180,151 @@
         // Compléter à 140 questions distinctes en variant les formulations et chapitres
         const BANK = [...CORE_QUESTIONS];
         const TEMPLATES = [
-            { tag: "Mécanisme", q: (i, ch) => `[${ch}] Quel critère guide la priorisation d'une faille #${i} lors d'un audit ?`, opts: ["L'exploitabilité, l'exposition et l'impact métier.", "L'ordre alphabétique de l'identifiant.", "La taille du fichier source.", "La couleur du rapport."], ans: 0, exp: "La priorisation croise faisabilité technique, accessibilité et criticité des actifs (DICT / CIA)." },
-            { tag: "Défense", q: (i, ch) => `[${ch}] Quelle approche limite le mieux les effets de bord du scénario #${i} ?`, opts: ["Défense en profondeur et moindre privilège.", "Désactivation globale des journaux.", "Ouverture des ports d'administration.", "Partage d'un compte unique."], ans: 0, exp: "Cumuler contrôles préventifs, détection et cloisonnement réduit l'impact d'une compromission." },
-            { tag: "Traçabilité", q: (i, ch) => `[${ch}] Quel élément est indispensable pour analyser l'incident #${i} ?`, opts: ["Des journaux horodatés, intègres et corrélés.", "Une capture d'écran sans contexte.", "La suppression des caches locaux.", "Un redémarrage sans sauvegarde."], ans: 0, exp: "La traçabilité (DICT) permet de reconstituer la chronologie et de contenir l'attaque." }
+            { tag: "Mécanisme", q: (ch) => `${ch} : quel critère doit guider en priorité la remédiation d'une vulnérabilité confirmée ?`, opts: ["La conjugaison de l'exploitabilité, de l'exposition et de l'impact métier.", "L'ordre alphabétique de l'identifiant technique.", "La taille du fichier source ou de la page HTML.", "La couleur dominante du rapport d'audit."], ans: 0, exp: "La priorisation croise faisabilité technique, accessibilité et criticité des actifs (DICT / CIA)." },
+            { tag: "Défense", q: (ch) => `${ch} : quelle approche limite le mieux l'ampleur d'une compromission applicative ?`, opts: ["La défense en profondeur associée au moindre privilège.", "La désactivation globale des journaux applicatifs.", "L'ouverture des ports d'administration sur Internet.", "Le partage d'un compte d'administration unique."], ans: 0, exp: "Cumuler contrôles préventifs, détection et cloisonnement réduit l'impact d'une compromission." },
+            { tag: "Traçabilité", q: (ch) => `${ch} : quel élément est indispensable pour reconstituer une intrusion après coup ?`, opts: ["Des journaux horodatés, intègres et corrélés.", "Une capture d'écran isolée sans contexte.", "La purge systématique des caches locaux.", "Un redémarrage immédiat sans sauvegarde."], ans: 0, exp: "La traçabilité (DICT) permet de reconstituer la chronologie et de contenir l'attaque." },
+            { tag: "Audit", q: (ch) => `${ch} : quelle limite faut-il garder à l'esprit lors de l'interprétation d'un rapport d'audit ?`, opts: ["La distinction entre faux positifs, faux négatifs et contexte métier.", "La présomption d'exhaustivité absolue de l'outil.", "L'absence de vérification manuelle des cas critiques.", "L'ignorance des configurations serveur et réseau."], ans: 0, exp: "Un audit combine automatisation et vérification manuelle pour éviter les angles morts." },
+            { tag: "Gouvernance", q: (ch) => `${ch} : quelle condition rend acceptable le traitement d'un risque résiduel ?`, opts: ["Une validation explicite par le porteur de risque et un suivi périodique.", "Une mention informelle dans un compte rendu oral.", "La suppression de la menace dans le registre.", "Le report indéfini de la revue de sécurité."], ans: 0, exp: "Le risque résiduel doit être assumé formellement par l'autorité compétente." }
         ];
 
         for (let id = CORE_QUESTIONS.length + 1; id <= 140; id++) {
             const c = (id - 1) % CHAPTERS.length;
-            const tpl = TEMPLATES[id % TEMPLATES.length];
+            const tpl = TEMPLATES[(id - CORE_QUESTIONS.length - 1) % TEMPLATES.length];
             const chName = CHAPTERS[c].split(":")[0];
             BANK.push({
                 id,
                 c,
                 type: "qcu",
                 tag: tpl.tag,
-                q: tpl.q(id, chName),
+                q: tpl.q(chName),
                 opts: [...tpl.opts],
                 ans: tpl.ans,
                 ref: `${chName}, révision`,
-                exp: `${tpl.exp} (Question d'entraînement #${id} rattachée à ${CHAPTERS[c]}.)`
+                exp: `${tpl.exp} (Synthèse rattachée à ${CHAPTERS[c]}.)`
             });
+        }
+
+        const VOCAB = [
+            {
+                term: "MITRE & CVE",
+                chap: "Chap. 1",
+                def: "MITRE est l'organisme qui maintient des référentiels standards de sécurité ; CVE (Common Vulnerabilities and Exposures) identifie chaque vulnérabilité connue par un code unique (ex. CVE-2021-44228) pour croiser bulletins, patches et scanners.",
+                exam: "À retenir : CVE = faille avérée ; à distinguer de CWE (faiblesse logicielle en amont) et CAPEC (patrons d'attaque)."
+            },
+            {
+                term: "WAF (Web Application Firewall)",
+                chap: "Chap. 2 & 5",
+                def: "Pare-feu applicatif placé devant le serveur web pour inspecter et filtrer les requêtes HTTP/HTTPS (signatures, anomalies, règles OWASP) avant qu'elles n'atteignent l'application.",
+                exam: "À retenir : utile en défense en profondeur (notamment pour SQLi/XSS), mais ne remplace pas la correction du code ni les requêtes préparées."
+            },
+            {
+                term: "XSS (Cross-Site Scripting)",
+                chap: "Chap. 2",
+                def: "Injection de code (souvent JavaScript) non assaini dans une page rendue par le navigateur de la victime. Types : reflected (réfléchi), stored (persistant en base) et DOM-based.",
+                exam: "À retenir : s'exécute côté client avec le contexte de session ; parade = encodage contextuel en sortie + HttpOnly sur les cookies."
+            },
+            {
+                term: "SIC / SCADA / SA",
+                chap: "Chap. 1",
+                def: "SIC : système d'information critique (données/pilotage métier) ; SCADA : supervision/contrôle de procédés industriels ; SA : système d'acquisition (capteurs, mesures physiques envoyées vers supervision/SIC).",
+                exam: "À retenir : bien distinguer l'acquisition physique (SA) de la supervision (SCADA) et du pilotage/SI (SIC), avec cloisonnement strict."
+            },
+            {
+                term: "VGAS",
+                chap: "Chap. 3",
+                def: "Violations de Gestion d'Authentification et de Session : défauts sur la création, le transport, la régénération ou l'expiration des identifiants de session et des secrets d'authentification.",
+                exam: "À retenir : régénérer l'ID après connexion, éviter l'ID dans l'URL, appliquer Secure/HttpOnly et journaliser sans mots de passe."
+            },
+            {
+                term: "Fuzzing",
+                chap: "Chap. 5",
+                def: "Technique de test dynamique automatisé consistant à soumettre massivement des entrées aléatoires, tronquées, malformées ou limites pour provoquer plantages, erreurs ou failles.",
+                exam: "À retenir : très efficace pour révéler des bugs de parsing/mémoire, mais couvre mal la logique métier complexe."
+            },
+            {
+                term: "DOM (Document Object Model)",
+                chap: "Chap. 2",
+                def: "Représentation en mémoire (arbre d'objets) d'un document HTML/XML manipulée par le navigateur et JavaScript. Une XSS DOM naît quand une source (location, hash) alimente un sink sans assainissement.",
+                exam: "À retenir : peut se produire même sans que la charge utile transite telle quelle dans la réponse HTTP initiale."
+            },
+            {
+                term: "DTD (Document Type Definition)",
+                chap: "Chap. 4",
+                def: "Schéma déclaratif qui définit la structure, les éléments et les entités autorisées d'un document XML (interne dans DOCTYPE ou externe via SYSTEM/PUBLIC).",
+                exam: "À retenir : source principale des attaques XXE et DoS XML si le parseur résout les entités externes."
+            },
+            {
+                term: "SAST / DAST",
+                chap: "Chap. 5",
+                def: "SAST (Static Application Security Testing) analyse le code source/binaire sans exécution ; DAST (Dynamic Application Security Testing) teste l'application en cours d'exécution via requêtes/injections.",
+                exam: "À retenir : complémentaires — SAST trouve des chemins peu atteints (plus de faux positifs), DAST vérifie config et runtime."
+            },
+            {
+                term: "Jeton CSRF (Synchronizer Token)",
+                chap: "Chap. 3",
+                def: "Valeur aléatoire, imprévisible et liée à la session utilisateur, insérée dans les formulaires/requêtes sensibles et vérifiée côté serveur pour prouver l'intention légitime.",
+                exam: "À retenir : à placer de préférence en POST/en-tête (éviter l'URL GET pour limiter les fuites via historique/logs/Referer)."
+            },
+            {
+                term: "Calcul CVSS",
+                chap: "Chap. 1",
+                def: "Score de gravité (0 à 10) combinant 3 groupes : Base (vecteur, complexité, privilèges, interaction, impacts CIA), Temporal (maturité d'exploit, correctif) et Environmental (contexte propre à l'organisation).",
+                exam: "À retenir : le score de base mesure la criticité intrinsèque ; l'environnemental adapte la priorité au SI réel."
+            },
+            {
+                term: "Out-of-Band Blind XXE",
+                chap: "Chap. 4",
+                def: "Variante d'XXE sans retour direct dans la réponse HTTP : l'attaquant utilise une entité paramètre et une DTD externe pour forcer le serveur à exfiltrer un fichier vers un canal externe (HTTP/DNS).",
+                exam: "À retenir : nécessite souvent une DTD externe car certaines références d'entités paramètres sont interdites dans le sous-ensemble interne."
+            },
+            {
+                term: "Salage (Salting)",
+                chap: "Chap. 3",
+                def: "Ajout d'une donnée aléatoire unique (le sel) avant le hachage d'un mot de passe, stockée avec l'empreinte pour neutraliser les tables arc-en-ciel et empêcher de repérer deux mots de passe identiques.",
+                exam: "À retenir : le sel protège l'unicité des empreintes (pas un secret caché) ; à coupler avec un hachage lent adapté (bcrypt, Argon2, PBKDF2)."
+            },
+            {
+                term: "Sink (évier)",
+                chap: "Chap. 2",
+                def: "Fonction ou instruction de sortie (echo, innerHTML, document.write) où une donnée peut être interprétée en XSS.",
+                exam: "À retenir : toujours vérifier le chemin Source → (Assainissement) → Sink."
+            },
+            {
+                term: "SQLi Blind (booléenne / temporelle)",
+                chap: "Chap. 2",
+                def: "Injection SQL sans affichage d'erreur, déduite par différences de réponse ou délais d'exécution.",
+                exam: "À retenir : comparer vrai/faux ou latence (SLEEP/WAITFOR) pour extraire l'information bit par bit."
+            },
+            {
+                term: "DICT / CIA & EBIOS RM",
+                chap: "Chap. 6",
+                def: "Disponibilité, Intégrité, Confidentialité, Traçabilité ; EBIOS RM : méthode d'analyse de risques ANSSI.",
+                exam: "À retenir : le risque résiduel après traitement doit être formellement accepté par le porteur de risque."
+            }
+        ];
+
+        function renderVocab(query = "") {
+            const q = query.trim().toLowerCase();
+            const list = document.getElementById("vocab-list");
+            const filtered = VOCAB.filter(v =>
+                !q ||
+                v.term.toLowerCase().includes(q) ||
+                v.def.toLowerCase().includes(q) ||
+                (v.exam && v.exam.toLowerCase().includes(q)) ||
+                v.chap.toLowerCase().includes(q)
+            );
+            list.innerHTML = filtered.map(v => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-2">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-sm text-slate-900">${escapeHtml(v.term)}</span>
+                            <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100 shrink-0">${escapeHtml(v.chap)}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">${escapeHtml(v.def)}</p>
+                    </div>
+                    ${v.exam ? `<p class="text-xs text-amber-950 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 leading-snug">${escapeHtml(v.exam)}</p>` : ""}
+                </div>
+            `).join("") || `<p class="text-sm text-slate-500 col-span-2">Aucune notion correspondante.</p>`;
         }
 
         // État global
@@ -528,6 +672,15 @@
                 renderSummary();
                 document.getElementById("summary-panel").classList.toggle("hidden");
             };
+            document.getElementById("btn-toggle-vocab").onclick = () => {
+                const panel = document.getElementById("vocab-panel");
+                panel.classList.toggle("hidden");
+                if (!panel.classList.contains("hidden")) renderVocab(document.getElementById("vocab-search").value);
+            };
+            document.getElementById("btn-close-vocab").onclick = () => {
+                document.getElementById("vocab-panel").classList.add("hidden");
+            };
+            document.getElementById("vocab-search").addEventListener("input", (e) => renderVocab(e.target.value));
             document.getElementById("btn-timeout-bilan").onclick = () => {
                 renderSummary();
                 document.getElementById("summary-panel").classList.remove("hidden");
@@ -535,6 +688,7 @@
             document.getElementById("btn-close-summary").onclick = () => {
                 document.getElementById("summary-panel").classList.add("hidden");
             };
+            renderVocab();
             prepareSession();
         });
     </script>
