@@ -31,7 +31,7 @@
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
                             Master 2 I2A • 6 Chapitres
                         </span>
-                        <span class="text-xs text-slate-500 font-medium">Banque : 140 questions • Tirage Moodle : 20</span>
+                        <span class="text-xs text-slate-500 font-medium">Banque : 160 questions • Tirage Moodle : 20</span>
                     </div>
                     <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
                         Entraînement Cybersécurité (30 min • QCU / QCM / Saisie / Ordre)
@@ -77,7 +77,7 @@
                     <span class="text-xs font-semibold text-slate-600">Taille du tirage :</span>
                     <button type="button" data-draw="20" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white">20 (Examen)</button>
                     <button type="button" data-draw="50" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">50</button>
-                    <button type="button" data-draw="140" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">140 (Tout)</button>
+                    <button type="button" data-draw="160" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">160 (Tout)</button>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button id="btn-new-draw" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">
@@ -261,49 +261,58 @@
         for (let c = 0; c < CHAPTERS.length; c++) {
             for (const item of CHAPTER_ANGLES[c]) {
                 const key = item.q.trim().toLowerCase();
-                if (!usedQuestions.has(key) && BANK.length < 140) {
+                if (!usedQuestions.has(key) && BANK.length < 160) {
                     usedQuestions.add(key);
                     BANK.push({ id: nextId++, c, type: "qcu", ...item });
                 }
             }
         }
 
-        // 2) Compléter jusqu'à 140 avec des variantes de saisie / réorganisation / QCM uniques
-        const EXTRA_UNIQUE = [
-            { c: 0, type: "text", tag: "Acronyme", q: "Quel acronyme désigne la notation normalisée de gravité des vulnérabilités (0 à 10) ?", accept: ["cvss"], ref: "Chap. 1, p. 89", exp: "CVSS (Common Vulnerability Scoring System) évalue l'impact et l'exploitabilité." },
-            { c: 1, type: "text", tag: "Acronyme", q: "Quel acronyme désigne le pare-feu applicatif filtrant le trafic HTTP/HTTPS ?", accept: ["waf"], ref: "Chap. 2, p. 11-12", exp: "WAF (Web Application Firewall) filtre les requêtes malveillantes en amont de l'application." },
-            { c: 2, type: "text", tag: "Mécanisme", q: "Quel terme désigne l'ajout d'une donnée aléatoire unique avant le hachage d'un mot de passe ?", accept: ["salage", "sel", "salt"], ref: "Chap. 3, p. 15", exp: "Le salage neutralise les tables arc-en-ciel et empêche la corrélation d'empreintes identiques." },
-            { c: 3, type: "text", tag: "XML", q: "Quel acronyme désigne le schéma déclaratif définissant la structure et les entités d'un document XML ?", accept: ["dtd"], ref: "Chap. 4, p. 4-7", exp: "DTD (Document Type Definition) encadre les déclarations internes ou externes d'un XML." },
-            { c: 4, type: "text", tag: "Audit", q: "Quel acronyme désigne l'analyse statique de sécurité du code source ou binaire ?", accept: ["sast"], ref: "Chap. 5, p. 3-5", exp: "SAST (Static Application Security Testing) inspecte le code sans exécuter l'application." },
-            { c: 5, type: "text", tag: "Critères", q: "Quel acronyme français ajoute la traçabilité aux trois critères CIA ?", accept: ["dict"], ref: "Chap. 6, p. 3", exp: "DICT = Disponibilité, Intégrité, Confidentialité, Traçabilité." },
-            { c: 0, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme CVE ?", opts: ["Common Vulnerabilities and Exposures", "Control Validation Engine", "Core Vulnerability Estimator", "Certified Verification Entity"], ans: 0, ref: "Chap. 1, p. 87", exp: "CVE identifie les vulnérabilités connues avec un identifiant partagé." },
-            { c: 0, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme CWE ?", opts: ["Common Weakness Enumeration", "Cyber Warfare Environment", "Centralized Web Engine", "Coded Warning Event"], ans: 0, ref: "Chap. 1, p. 89", exp: "CWE recense les catégories de faiblesses logicielles." },
-            { c: 0, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme CAPEC ?", opts: ["Common Attack Pattern Enumeration and Classification", "Certified Application Policy Exchange", "Continuous Audit Protocol for Endpoints", "Cloud Access Protection Catalog"], ans: 0, ref: "Chap. 1, p. 92", exp: "CAPEC décrit les schémas d'attaque observables." },
-            { c: 0, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme CVSS ?", opts: ["Common Vulnerability Scoring System", "Centralized Vulnerability Security Standard", "Coded Verification Summary Score", "Core Vector Severity Scale"], ans: 0, ref: "Chap. 1, p. 89", exp: "CVSS note la sévérité d'une vulnérabilité." },
-            { c: 0, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme SCADA ?", opts: ["Supervisory Control and Data Acquisition", "System Configuration and Defense Architecture", "Secure Channel for Automated Dispatch", "Standardized Control and Diagnostic Agent"], ans: 0, ref: "Chap. 1, p. 30", exp: "SCADA supervise et commande des procédés industriels." },
-            { c: 1, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme XSS ?", opts: ["Cross-Site Scripting", "XML Session Synchronizer", "External Script Shield", "Cross-Service Serialization"], ans: 0, ref: "Chap. 2, p. 5", exp: "XSS désigne l'injection de scripts interprétés côté client." },
-            { c: 1, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme WAF ?", opts: ["Web Application Firewall", "Wide Area Filter", "Workflow Authentication Framework", "Web Asset Federation"], ans: 0, ref: "Chap. 2, p. 11", exp: "WAF filtre le trafic applicatif HTTP/HTTPS." },
-            { c: 2, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme CSRF ?", opts: ["Cross-Site Request Forgery", "Client Session Replay Filter", "Cryptographic Signature Refresh", "Centralized Session Routing Flow"], ans: 0, ref: "Chap. 3, p. 5", exp: "CSRF correspond à la falsification de requête inter-sites." },
-            { c: 3, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme XXE ?", opts: ["XML External Entity", "Extended XPath Execution", "XML Exchange Encryption", "Cross-Zone Entity"], ans: 0, ref: "Chap. 4, p. 9", exp: "XXE exploite la résolution d'entités XML externes." },
-            { c: 3, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme DTD ?", opts: ["Document Type Definition", "Data Transfer Directive", "Dynamic Template Descriptor", "Domain Trust Directory"], ans: 0, ref: "Chap. 4, p. 4", exp: "DTD définit la structure et les entités d'un document XML." },
-            { c: 4, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme SAST ?", opts: ["Static Application Security Testing", "System Audit and Scan Tool", "Secure Access Service Topology", "Source Analysis Security Tier"], ans: 0, ref: "Chap. 5, p. 3", exp: "SAST analyse le code sans exécution." },
-            { c: 4, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme DAST ?", opts: ["Dynamic Application Security Testing", "Distributed Attack Simulation Test", "Data Access Security Tracker", "Deployment Assurance Standard Test"], ans: 0, ref: "Chap. 5, p. 3", exp: "DAST évalue l'application en cours d'exécution." },
-            { c: 5, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme CIA dans la triade sécurité ?", opts: ["Confidentiality, Integrity, Availability", "Control, Isolation, Attribution", "Compliance, Identity, Assurance", "Cipher, Inspection, Auditing"], ans: 0, ref: "Chap. 6, p. 3", exp: "CIA couvre confidentialité, intégrité et disponibilité." },
-            { c: 1, type: "order", tag: "Remédiation SQLi", q: "Ordonnez ces actions de sécurisation d'une requête SQL exposée :", items: ["Identifier l'entrée non fiable", "Remplacer la concaténation par des paramètres liés", "Vérifier les droits du compte SGBD", "Tester en régression"], ref: "Chap. 2, p. 15-19", exp: "La paramétrisation empêche l'altération syntaxique et la vérification confirme la non-régression." },
-            { c: 2, type: "order", tag: "Session", q: "Ordonnez ces bonnes pratiques lors d'une authentification web :", items: ["Vérifier le secret via hachage salé", "Régénérer l'identifiant de session", "Poser les attributs Secure et HttpOnly", "Journaliser l'événement sans secret"], ref: "Chap. 3, p. 15-17", exp: "Évite la fixation de session, l'exposition du cookie et la fuite de secrets dans les logs." },
-            { c: 3, type: "order", tag: "XXE", q: "Ordonnez ces étapes de durcissement d'un parseur XML :", items: ["Désactiver l'accès aux DTD externes", "Désactiver totalement les DTD si possible", "Limiter la taille des flux entrants", "Valider par schéma strict"], ref: "Chap. 4, p. 14", exp: "Réduit à la fois l'exfiltration de fichiers et les expansions abusives." },
-            { c: 5, type: "order", tag: "Risques", q: "Ordonnez ces étapes d'un traitement de risque :", items: ["Apprécier vraisemblance et impact", "Choisir l'option de traitement", "Déployer les mesures associées", "Faire valider le risque résiduel"], ref: "Chap. 6, p. 4-13", exp: "L'acceptation formelle du résiduel clôt le cycle avant suivi périodique." }
+        // 2) Compléter avec des questions à saisie libre d'acronymes (développement mot par mot dans le feedback)
+        const ACRONYM_TEXT_QUESTIONS = [
+            { c: 0, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : Common Vulnerabilities and Exposures.", accept: ["cve"], ref: "Chap. 1, p. 87-89", exp: "CVE = Common Vulnerabilities and Exposures (Vulnérabilités et expositions communes) : identifiant unique d'une faille connue." },
+            { c: 0, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : Common Weakness Enumeration.", accept: ["cwe"], ref: "Chap. 1, p. 89-92", exp: "CWE = Common Weakness Enumeration (Énumération des faiblesses communes) : défauts logiciels en amont du code." },
+            { c: 0, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : Common Attack Pattern Enumeration and Classification.", accept: ["capec"], ref: "Chap. 1, p. 92-94", exp: "CAPEC = Common Attack Pattern Enumeration and Classification (Énumération et classification des patrons d'attaque)." },
+            { c: 0, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : Common Vulnerability Scoring System.", accept: ["cvss"], ref: "Chap. 1, p. 89", exp: "CVSS = Common Vulnerability Scoring System (Système commun d'évaluation de vulnérabilités) : score de 0 à 10." },
+            { c: 0, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : Supervisory Control and Data Acquisition.", accept: ["scada"], ref: "Chap. 1, p. 30-35", exp: "SCADA = Supervisory Control and Data Acquisition (Supervision, contrôle et acquisition de données)." },
+            { c: 0, tag: "Saisie acronyme", q: "Saisissez l'acronyme français désignant un système d'information critique.", accept: ["sic"], ref: "Chap. 1, p. 30-35", exp: "SIC = Système d'Information Critique : infrastructure numérique essentielle au pilotage et aux opérations." },
+            { c: 0, tag: "Saisie acronyme", q: "Saisissez l'acronyme français désignant un système d'acquisition.", accept: ["sa"], ref: "Chap. 1, p. 30-35", exp: "SA = Système d'Acquisition : capteurs et interfaces collectant les mesures physiques." },
+            { c: 0, tag: "Saisie acronyme", q: "Saisissez l'acronyme français désignant un Système de Traitement Automatisé de Données.", accept: ["stad"], ref: "Chap. 1, p. 50", exp: "STAD = Système de Traitement Automatisé de Données (notion pénale, art. 323-1 du Code pénal)." },
+            { c: 1, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : Cross-Site Scripting.", accept: ["xss"], ref: "Chap. 2, p. 5-9", exp: "XSS = Cross-Site Scripting (Script inter-sites) : injection de code interprété dans le navigateur." },
+            { c: 1, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : Web Application Firewall.", accept: ["waf"], ref: "Chap. 2, p. 11-12", exp: "WAF = Web Application Firewall (Pare-feu applicatif web) : filtrage HTTP/HTTPS en amont du serveur." },
+            { c: 1, tag: "Saisie acronyme", q: "Saisissez l'acronyme abrégé désignant une injection SQL.", accept: ["sqli", "sql injection"], ref: "Chap. 2, p. 14-19", exp: "SQLi = SQL Injection (Injection SQL) : altération d'une requête par des entrées non assainies." },
+            { c: 1, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : Document Object Model.", accept: ["dom"], ref: "Chap. 2, p. 7-11", exp: "DOM = Document Object Model (Modèle objet de document) : arbre en mémoire manipulé côté client." },
+            { c: 2, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : Cross-Site Request Forgery.", accept: ["csrf"], ref: "Chap. 3, p. 5-9", exp: "CSRF = Cross-Site Request Forgery (Falsification de requête inter-sites) : exécution involontaire avec session active." },
+            { c: 2, tag: "Saisie acronyme", q: "Saisissez l'acronyme français du cours : Violations de Gestion d'Authentification et de Session.", accept: ["vgas"], ref: "Chap. 3, p. 13-17", exp: "VGAS = Violations de Gestion d'Authentification et de Session : failles de jetons, cookies ou régénération." },
+            { c: 3, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : XML External Entity.", accept: ["xxe"], ref: "Chap. 4, p. 9-14", exp: "XXE = XML External Entity (Entité externe XML) : exploitation de la résolution d'entités externes." },
+            { c: 3, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : Document Type Definition.", accept: ["dtd"], ref: "Chap. 4, p. 4-7", exp: "DTD = Document Type Definition (Définition de type de document) : grammaire et entités XML." },
+            { c: 3, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : Security Assertion Markup Language.", accept: ["saml"], ref: "Chap. 4, p. 8-9", exp: "SAML = Security Assertion Markup Language (Langage de balisage d'assertions de sécurité) : échange XML pour SSO." },
+            { c: 4, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : Static Application Security Testing.", accept: ["sast"], ref: "Chap. 5, p. 3-5", exp: "SAST = Static Application Security Testing (Test statique de sécurité applicative) : audit sans exécution." },
+            { c: 4, tag: "Saisie acronyme", q: "Saisissez l'acronyme correspondant à : Dynamic Application Security Testing.", accept: ["dast"], ref: "Chap. 5, p. 3-5", exp: "DAST = Dynamic Application Security Testing (Test dynamique de sécurité applicative) : audit en exécution." },
+            { c: 5, tag: "Saisie acronyme", q: "Saisissez l'acronyme français : Disponibilité, Intégrité, Confidentialité, Traçabilité.", accept: ["dict"], ref: "Chap. 6, p. 3", exp: "DICT = Disponibilité, Intégrité, Confidentialité, Traçabilité : critères de sécurité du SI." },
+            { c: 5, tag: "Saisie acronyme", q: "Saisissez l'acronyme anglais de la triade : Confidentiality, Integrity, Availability.", accept: ["cia"], ref: "Chap. 6, p. 3", exp: "CIA = Confidentiality, Integrity, Availability (Confidentialité, Intégrité, Disponibilité)." }
         ];
 
+        for (const item of ACRONYM_TEXT_QUESTIONS) {
+            const key = `${item.type}::${item.q.trim().toLowerCase()}`;
+            if (!usedQuestions.has(key) && BANK.length < 160) {
+                usedQuestions.add(key);
+                BANK.push({ id: nextId++, type: "text", ...item });
+            }
+        }
+
+        // 3) Compléter avec des variantes de saisie / réorganisation / QCM uniques
+        const EXTRA_UNIQUE = [
+            { c: 0, type: "text", tag: "Acronyme", q: "Quel acronyme désigne la notation normalisée de gravité des vulnérabilités (0 à 10) ?", accept: ["cvss"], ref: "Chap. 1, p. 89", exp: "CVSS = Common Vulnerability Scoring System : évalue l'impact et l'exploitabilité." },
         for (const item of EXTRA_UNIQUE) {
-            const key = item.q.trim().toLowerCase();
-            if (!usedQuestions.has(key) && BANK.length < 140) {
+            const key = `${item.type}::${item.q.trim().toLowerCase()}`;
+            if (!usedQuestions.has(key) && BANK.length < 160) {
                 usedQuestions.add(key);
                 BANK.push({ id: nextId++, ...item });
             }
         }
 
-        // Si le total reste inférieur à 140, générer des questions de rappel de définition/rôle ciblées (sans répétition)
+        // Si le total reste inférieur à 160, générer des questions de rappel de définition/rôle ciblées (sans répétition)
         const ROLE_TARGETS = [
             ["CVE", "Identifiant normalisé d'une vulnérabilité connue", "Chap. 1, p. 87"],
             ["CWE", "Catégorie de faiblesse logicielle en amont du code", "Chap. 1, p. 89"],
@@ -318,7 +327,7 @@
         ];
         const usedConcepts = new Set();
         let rIdx = 0;
-        while (BANK.length < 140 && rIdx < 300) {
+        while (BANK.length < 160 && rIdx < 350) {
             const c = BANK.length % CHAPTERS.length;
             const [term, role, ref] = ROLE_TARGETS[rIdx % ROLE_TARGETS.length];
             const mode = Math.floor(rIdx / ROLE_TARGETS.length);
@@ -331,7 +340,7 @@
                 : mode === 1
                     ? `Dans quel cas pratique mobilise-t-on « ${term} » lors d'un audit ou d'une analyse ?`
                     : `Quelle limite ou précaution d'usage concerne « ${term} » ?`;
-            const key = q.trim().toLowerCase();
+            const key = `qcu::${q.trim().toLowerCase()}`;
             if (usedQuestions.has(key)) continue;
 
             usedConcepts.add(conceptKey);
@@ -371,7 +380,7 @@
             });
         }
 
-        // Compléter jusqu'à 140 avec des questions distinctes d'analyse de risques (Chap. 6) et de cas transverses
+        // Compléter jusqu'à 160 avec des questions distinctes d'analyse de risques (Chap. 6) et de cas transverses
         const FALLBACK_UNIQUE = [
             { c: 5, type: "qcu", tag: "Matrice", q: "Pourquoi une matrice de risques sans échelle résiduelle est-elle incomplète ?", opts: ["Elle ne montre pas l'effet réel des mesures après traitement.", "Elle interdit l'usage de la norme ISO 27005.", "Elle supprime la notion de vraisemblance.", "Elle ne s'applique qu'aux réseaux sans fil."], ans: 0, ref: "Chap. 6, p. 9-13", exp: "La matrice résiduelle vérifie que l'exposition restante passe sous le seuil accepté." },
             { c: 5, type: "qcu", tag: "Bibliographie", q: "Quel rôle joue la bibliographie dans un rapport d'analyse de risques ?", opts: ["Justifier les hypothèses de menace, normes et seuils retenus.", "Remplacer la définition des biens supports.", "Éviter la validation du porteur de risque.", "Réduire la durée de rétention des logs."], ans: 0, ref: "Chap. 6, p. 5-13", exp: "Elle assure la traçabilité documentaire des référentiels et sources." },
@@ -383,12 +392,12 @@
             { c: 4, type: "qcu", tag: "Reproductibilité", q: "Pourquoi documenter la requête exacte lors d'un test dynamique ?", opts: ["Permettre la vérification du correctif et l'analyse d'incident.", "Éviter d'appliquer le patch en production.", "Masquer la vulnérabilité au RSSI.", "Réduire la taille du rapport."], ans: 0, ref: "Chap. 5, p. 8-9", exp: "Une preuve reproductible accélère la correction et le contrôle." }
         ];
         let fIdx = 0;
-        while (BANK.length < 140 && fIdx < 200) {
+        while (BANK.length < 160 && fIdx < 250) {
             const base = FALLBACK_UNIQUE[fIdx % FALLBACK_UNIQUE.length];
             const cycle = Math.floor(fIdx / FALLBACK_UNIQUE.length);
             fIdx++;
             const q = cycle === 0 ? base.q : `${base.q} (vérification ${cycle + 1})`;
-            const key = q.trim().toLowerCase();
+            const key = `${base.type}::${q.trim().toLowerCase()}`;
             if (usedQuestions.has(key)) continue;
             usedQuestions.add(key);
             BANK.push({ id: nextId++, ...base, q });
@@ -544,7 +553,14 @@
 
         function prepareSession() {
             const picked = shuffleArray(BANK).slice(0, Math.min(drawSize, BANK.length));
-            sessionQuestions = picked.map(q => {
+            const seenInSession = new Set();
+            const uniquePicked = picked.filter(q => {
+                const key = `${q.type}::${q.q.trim().toLowerCase()}`;
+                if (seenInSession.has(key)) return false;
+                seenInSession.add(key);
+                return true;
+            });
+            sessionQuestions = uniquePicked.map(q => {
                 if (q.type === "qcu") {
                     const pairs = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
                     const sh = shuffleArray(pairs);
