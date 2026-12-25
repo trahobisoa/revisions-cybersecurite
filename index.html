@@ -304,6 +304,9 @@
         // 3) Compléter avec des variantes de saisie / réorganisation / QCM uniques
         const EXTRA_UNIQUE = [
             { c: 0, type: "text", tag: "Acronyme", q: "Quel acronyme désigne la notation normalisée de gravité des vulnérabilités (0 à 10) ?", accept: ["cvss"], ref: "Chap. 1, p. 89", exp: "CVSS = Common Vulnerability Scoring System : évalue l'impact et l'exploitabilité." },
+            { c: 1, type: "text", tag: "Acronyme", q: "Quel acronyme désigne le pare-feu applicatif filtrant le trafic HTTP/HTTPS ?", accept: ["waf"], ref: "Chap. 2, p. 11-12", exp: "WAF = Web Application Firewall : filtre les requêtes malveillantes en amont de l'application." },
+            { c: 2, type: "text", tag: "Mécanisme", q: "Quel terme désigne l'ajout d'une donnée aléatoire unique avant le hachage d'un mot de passe ?", accept: ["salage", "sel", "salt"], ref: "Chap. 3, p. 15", exp: "Le salage neutralise les tables arc-en-ciel et empêche la corrélation d'empreintes identiques." }
+        ];
         for (const item of EXTRA_UNIQUE) {
             const key = `${item.type}::${item.q.trim().toLowerCase()}`;
             if (!usedQuestions.has(key) && BANK.length < 160) {
