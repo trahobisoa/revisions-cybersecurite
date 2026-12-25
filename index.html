@@ -276,6 +276,19 @@
             { c: 3, type: "text", tag: "XML", q: "Quel acronyme désigne le schéma déclaratif définissant la structure et les entités d'un document XML ?", accept: ["dtd"], ref: "Chap. 4, p. 4-7", exp: "DTD (Document Type Definition) encadre les déclarations internes ou externes d'un XML." },
             { c: 4, type: "text", tag: "Audit", q: "Quel acronyme désigne l'analyse statique de sécurité du code source ou binaire ?", accept: ["sast"], ref: "Chap. 5, p. 3-5", exp: "SAST (Static Application Security Testing) inspecte le code sans exécuter l'application." },
             { c: 5, type: "text", tag: "Critères", q: "Quel acronyme français ajoute la traçabilité aux trois critères CIA ?", accept: ["dict"], ref: "Chap. 6, p. 3", exp: "DICT = Disponibilité, Intégrité, Confidentialité, Traçabilité." },
+            { c: 0, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme CVE ?", opts: ["Common Vulnerabilities and Exposures", "Control Validation Engine", "Core Vulnerability Estimator", "Certified Verification Entity"], ans: 0, ref: "Chap. 1, p. 87", exp: "CVE identifie les vulnérabilités connues avec un identifiant partagé." },
+            { c: 0, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme CWE ?", opts: ["Common Weakness Enumeration", "Cyber Warfare Environment", "Centralized Web Engine", "Coded Warning Event"], ans: 0, ref: "Chap. 1, p. 89", exp: "CWE recense les catégories de faiblesses logicielles." },
+            { c: 0, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme CAPEC ?", opts: ["Common Attack Pattern Enumeration and Classification", "Certified Application Policy Exchange", "Continuous Audit Protocol for Endpoints", "Cloud Access Protection Catalog"], ans: 0, ref: "Chap. 1, p. 92", exp: "CAPEC décrit les schémas d'attaque observables." },
+            { c: 0, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme CVSS ?", opts: ["Common Vulnerability Scoring System", "Centralized Vulnerability Security Standard", "Coded Verification Summary Score", "Core Vector Severity Scale"], ans: 0, ref: "Chap. 1, p. 89", exp: "CVSS note la sévérité d'une vulnérabilité." },
+            { c: 0, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme SCADA ?", opts: ["Supervisory Control and Data Acquisition", "System Configuration and Defense Architecture", "Secure Channel for Automated Dispatch", "Standardized Control and Diagnostic Agent"], ans: 0, ref: "Chap. 1, p. 30", exp: "SCADA supervise et commande des procédés industriels." },
+            { c: 1, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme XSS ?", opts: ["Cross-Site Scripting", "XML Session Synchronizer", "External Script Shield", "Cross-Service Serialization"], ans: 0, ref: "Chap. 2, p. 5", exp: "XSS désigne l'injection de scripts interprétés côté client." },
+            { c: 1, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme WAF ?", opts: ["Web Application Firewall", "Wide Area Filter", "Workflow Authentication Framework", "Web Asset Federation"], ans: 0, ref: "Chap. 2, p. 11", exp: "WAF filtre le trafic applicatif HTTP/HTTPS." },
+            { c: 2, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme CSRF ?", opts: ["Cross-Site Request Forgery", "Client Session Replay Filter", "Cryptographic Signature Refresh", "Centralized Session Routing Flow"], ans: 0, ref: "Chap. 3, p. 5", exp: "CSRF correspond à la falsification de requête inter-sites." },
+            { c: 3, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme XXE ?", opts: ["XML External Entity", "Extended XPath Execution", "XML Exchange Encryption", "Cross-Zone Entity"], ans: 0, ref: "Chap. 4, p. 9", exp: "XXE exploite la résolution d'entités XML externes." },
+            { c: 3, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme DTD ?", opts: ["Document Type Definition", "Data Transfer Directive", "Dynamic Template Descriptor", "Domain Trust Directory"], ans: 0, ref: "Chap. 4, p. 4", exp: "DTD définit la structure et les entités d'un document XML." },
+            { c: 4, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme SAST ?", opts: ["Static Application Security Testing", "System Audit and Scan Tool", "Secure Access Service Topology", "Source Analysis Security Tier"], ans: 0, ref: "Chap. 5, p. 3", exp: "SAST analyse le code sans exécution." },
+            { c: 4, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme DAST ?", opts: ["Dynamic Application Security Testing", "Distributed Attack Simulation Test", "Data Access Security Tracker", "Deployment Assurance Standard Test"], ans: 0, ref: "Chap. 5, p. 3", exp: "DAST évalue l'application en cours d'exécution." },
+            { c: 5, type: "qcu", tag: "Signification", q: "Que signifie l'acronyme CIA dans la triade sécurité ?", opts: ["Confidentiality, Integrity, Availability", "Control, Isolation, Attribution", "Compliance, Identity, Assurance", "Cipher, Inspection, Auditing"], ans: 0, ref: "Chap. 6, p. 3", exp: "CIA couvre confidentialité, intégrité et disponibilité." },
             { c: 1, type: "order", tag: "Remédiation SQLi", q: "Ordonnez ces actions de sécurisation d'une requête SQL exposée :", items: ["Identifier l'entrée non fiable", "Remplacer la concaténation par des paramètres liés", "Vérifier les droits du compte SGBD", "Tester en régression"], ref: "Chap. 2, p. 15-19", exp: "La paramétrisation empêche l'altération syntaxique et la vérification confirme la non-régression." },
             { c: 2, type: "order", tag: "Session", q: "Ordonnez ces bonnes pratiques lors d'une authentification web :", items: ["Vérifier le secret via hachage salé", "Régénérer l'identifiant de session", "Poser les attributs Secure et HttpOnly", "Journaliser l'événement sans secret"], ref: "Chap. 3, p. 15-17", exp: "Évite la fixation de session, l'exposition du cookie et la fuite de secrets dans les logs." },
             { c: 3, type: "order", tag: "XXE", q: "Ordonnez ces étapes de durcissement d'un parseur XML :", items: ["Désactiver l'accès aux DTD externes", "Désactiver totalement les DTD si possible", "Limiter la taille des flux entrants", "Valider par schéma strict"], ref: "Chap. 4, p. 14", exp: "Réduit à la fois l'exfiltration de fichiers et les expansions abusives." },
@@ -467,6 +480,7 @@
         let activeChapter = -1; // -1 = tous
         let sessionQuestions = [];
         let answers = {}; // { [id]: valeur }
+        let orderDrafts = {}; // { [id]: string[] } brouillon avant validation
         let remainingSec = 30 * 60;
         let timerId = null;
         let isExpired = false;
@@ -504,6 +518,7 @@
                 return { ...q };
             });
             answers = {};
+            orderDrafts = {};
             isExpired = false;
             remainingSec = 30 * 60;
             stopTimer();
@@ -661,7 +676,8 @@
                         btn.onclick = () => { answers[q.id] = i; updateStats(); renderQuestions(); };
                         body.appendChild(btn);
                     });
-                } else if (q.type === "qcm") {
+                }
+                if (q.type === "qcm") {
                     const selected = new Set(answers[q.id] || []);
                     body.className = "space-y-2";
                     q.opts.forEach((opt, i) => {
@@ -689,7 +705,8 @@
                         valBtn.onclick = () => { if (!answers[q.id]) answers[q.id] = []; updateStats(); renderQuestions(); };
                         body.appendChild(valBtn);
                     }
-                } else if (q.type === "text") {
+                }
+                if (q.type === "text") {
                     body.className = "flex flex-wrap gap-2";
                     const inp = document.createElement("input");
                     inp.type = "text";
@@ -704,8 +721,14 @@
                     btn.className = "px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold disabled:opacity-50";
                     btn.onclick = () => { answers[q.id] = inp.value; updateStats(); renderQuestions(); };
                     body.append(inp, btn);
-                } else if (q.type === "order") {
-                    const current = answers[q.id] || [...q.shuffledItems];
+                }
+                if (q.type === "order") {
+                    const current = ev.answered
+                        ? answers[q.id]
+                        : (orderDrafts[q.id] || [...q.shuffledItems]);
+                    if (!ev.answered && !orderDrafts[q.id]) {
+                        orderDrafts[q.id] = [...current];
+                    }
                     body.className = "space-y-2";
                     current.forEach((item, pos) => {
                         const row = document.createElement("div");
@@ -720,9 +743,9 @@
                         up.disabled = ev.answered || isExpired || pos === 0;
                         up.className = "px-2 py-1 rounded bg-white border text-xs font-bold disabled:opacity-40";
                         up.onclick = () => {
-                            const next = [...current];
+                            const next = [...(orderDrafts[q.id] || current)];
                             [next[pos - 1], next[pos]] = [next[pos], next[pos - 1]];
-                            answers[q.id] = next;
+                            orderDrafts[q.id] = next;
                             renderQuestions();
                         };
                         const down = document.createElement("button");
@@ -731,9 +754,9 @@
                         down.disabled = ev.answered || isExpired || pos === current.length - 1;
                         down.className = "px-2 py-1 rounded bg-white border text-xs font-bold disabled:opacity-40";
                         down.onclick = () => {
-                            const next = [...current];
+                            const next = [...(orderDrafts[q.id] || current)];
                             [next[pos + 1], next[pos]] = [next[pos], next[pos + 1]];
-                            answers[q.id] = next;
+                            orderDrafts[q.id] = next;
                             renderQuestions();
                         };
                         controls.append(up, down);
@@ -745,7 +768,11 @@
                         valBtn.type = "button";
                         valBtn.textContent = "Valider l'ordre";
                         valBtn.className = "mt-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold";
-                        valBtn.onclick = () => { answers[q.id] = [...current]; updateStats(); renderQuestions(); };
+                        valBtn.onclick = () => {
+                            answers[q.id] = [...(orderDrafts[q.id] || current)];
+                            updateStats();
+                            renderQuestions();
+                        };
                         body.appendChild(valBtn);
                     }
                 }
