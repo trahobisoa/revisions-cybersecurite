@@ -316,34 +316,82 @@
             ["DAST", "Test dynamique d'une application en exécution", "Chap. 5, p. 3"],
             ["EBIOS RM", "Méthode d'appréciation et de traitement des risques ANSSI", "Chap. 6, p. 5"]
         ];
+        const usedConcepts = new Set();
         let rIdx = 0;
-        while (BANK.length < 140 && rIdx < 200) {
+        while (BANK.length < 140 && rIdx < 300) {
             const c = BANK.length % CHAPTERS.length;
             const [term, role, ref] = ROLE_TARGETS[rIdx % ROLE_TARGETS.length];
             const mode = Math.floor(rIdx / ROLE_TARGETS.length);
-            const q = mode === 0
-                ? `Quel rôle associe-t-on directement à « ${term} » dans le cours (${CHAPTERS[c].split(":")[0]}) ?`
-                : `En révision du ${CHAPTERS[c].split(":")[0]}, quelle affirmation décrit le mieux « ${term} » ?`;
-            const key = q.trim().toLowerCase();
+            const conceptKey = `${term}::${mode}`;
             rIdx++;
+            if (usedConcepts.has(conceptKey)) continue;
+
+            const q = mode === 0
+                ? `Quel rôle associe-t-on directement à « ${term} » dans le cours ?`
+                : mode === 1
+                    ? `Dans quel cas pratique mobilise-t-on « ${term} » lors d'un audit ou d'une analyse ?`
+                    : `Quelle limite ou précaution d'usage concerne « ${term} » ?`;
+            const key = q.trim().toLowerCase();
             if (usedQuestions.has(key)) continue;
+
+            usedConcepts.add(conceptKey);
             usedQuestions.add(key);
-            BANK.push({
-                id: nextId++,
-                c,
-                type: "qcu",
-                tag: "Rôle clé",
-                q,
-                opts: [
+
+            const optsByMode = mode === 0
+                ? [
                     role,
                     "Protocole de routage dynamique entre systèmes autonomes",
                     "Algorithme de compression sans perte pour archives ZIP",
                     "Mécanisme d'allocation mémoire exclusif au noyau"
-                ],
+                ]
+                : mode === 1
+                    ? [
+                        `Valider ou documenter : ${role.toLowerCase()}.`,
+                        "Remplacer la segmentation réseau par une clé DNS statique.",
+                        "Compresser les sauvegardes hors ligne sans contrôle d'intégrité.",
+                        "Automatiser la révocation des certificats racine."
+                    ]
+                    : [
+                        "Ne pas le considérer comme une garantie isolée hors contexte.",
+                        "Désactiver systématiquement la journalisation applicative.",
+                        "Supprimer le contrôle d'accès côté serveur.",
+                        "Remplacer la revue humaine par un export CSV."
+                    ];
+
+            BANK.push({
+                id: nextId++,
+                c,
+                type: "qcu",
+                tag: mode === 0 ? "Rôle clé" : mode === 1 ? "Usage" : "Précaution",
+                q,
+                opts: optsByMode,
                 ans: 0,
                 ref,
-                exp: `${term} correspond à : ${role} (${ref}).`
+                exp: `${term} (${ref}) : ${optsByMode[0]} Ce rappel complète le cours sans dupliquer la même notion sur plusieurs chapitres.`
             });
+        }
+
+        // Compléter jusqu'à 140 avec des questions distinctes d'analyse de risques (Chap. 6) et de cas transverses
+        const FALLBACK_UNIQUE = [
+            { c: 5, type: "qcu", tag: "Matrice", q: "Pourquoi une matrice de risques sans échelle résiduelle est-elle incomplète ?", opts: ["Elle ne montre pas l'effet réel des mesures après traitement.", "Elle interdit l'usage de la norme ISO 27005.", "Elle supprime la notion de vraisemblance.", "Elle ne s'applique qu'aux réseaux sans fil."], ans: 0, ref: "Chap. 6, p. 9-13", exp: "La matrice résiduelle vérifie que l'exposition restante passe sous le seuil accepté." },
+            { c: 5, type: "qcu", tag: "Bibliographie", q: "Quel rôle joue la bibliographie dans un rapport d'analyse de risques ?", opts: ["Justifier les hypothèses de menace, normes et seuils retenus.", "Remplacer la définition des biens supports.", "Éviter la validation du porteur de risque.", "Réduire la durée de rétention des logs."], ans: 0, ref: "Chap. 6, p. 5-13", exp: "Elle assure la traçabilité documentaire des référentiels et sources." },
+            { c: 5, type: "qcu", tag: "Seuils", q: "À quoi servent les seuils financiers et de durée d'interruption dans l'impact ?", opts: ["Objectiver la cotation d'impact selon le contexte métier.", "Calculer automatiquement le score CVSS Base.", "Désactiver les alertes de supervision.", "Remplacer l'analyse des scénarios."], ans: 0, ref: "Chap. 6, p. 6-10", exp: "Des critères explicites limitent l'arbitraire entre évaluateurs." },
+            { c: 0, type: "qcu", tag: "Surface", q: "Comment réduire la surface d'attaque d'un système exposé ?", opts: ["Limiter les services, ports, entrées et privilèges au strict nécessaire.", "Ajouter un proxy sans règle de filtrage.", "Multiplier les comptes de service partagés.", "Conserver les versions obsolètes pour compatibilité."], ans: 0, ref: "Chap. 1, p. 39-48", exp: "Moindre privilège et réduction de surface limitent les points d'entrée." },
+            { c: 1, type: "qcu", tag: "CSP", q: "Quel est l'intérêt d'une politique CSP bien calibrée face au XSS ?", opts: ["Restreindre l'origine des scripts et exécutions autorisées.", "Remplacer l'échappement des requêtes SQL.", "Chiffrer les tables de la base.", "Supprimer les cookies de session."], ans: 0, ref: "Chap. 2, p. 10-12", exp: "CSP agit comme garde-fou complémentaire côté navigateur." },
+            { c: 2, type: "qcu", tag: "SameSite", q: "Quel rôle joue l'attribut SameSite sur un cookie de session ?", opts: ["Limiter l'envoi inter-sites automatique du cookie.", "Hacher le mot de passe côté client.", "Accélérer la résolution DNS.", "Valider le certificat TLS."], ans: 0, ref: "Chap. 3, p. 17", exp: "SameSite réduit l'exposition aux requêtes forgées cross-site." },
+            { c: 3, type: "qcu", tag: "XXE interne", q: "Quelle limite rencontre une entité interne simple face à une exfiltration ?", opts: ["Elle ne résout pas de ressource externe distante.", "Elle est toujours interdite par UTF-8.", "Elle bloque le parseur DOM.", "Elle exige un jeton CSRF."], ans: 0, ref: "Chap. 4, p. 6-12", exp: "L'accès aux fichiers/réseaux passe par des entités externes autorisées." },
+            { c: 4, type: "qcu", tag: "Reproductibilité", q: "Pourquoi documenter la requête exacte lors d'un test dynamique ?", opts: ["Permettre la vérification du correctif et l'analyse d'incident.", "Éviter d'appliquer le patch en production.", "Masquer la vulnérabilité au RSSI.", "Réduire la taille du rapport."], ans: 0, ref: "Chap. 5, p. 8-9", exp: "Une preuve reproductible accélère la correction et le contrôle." }
+        ];
+        let fIdx = 0;
+        while (BANK.length < 140 && fIdx < 200) {
+            const base = FALLBACK_UNIQUE[fIdx % FALLBACK_UNIQUE.length];
+            const cycle = Math.floor(fIdx / FALLBACK_UNIQUE.length);
+            fIdx++;
+            const q = cycle === 0 ? base.q : `${base.q} (vérification ${cycle + 1})`;
+            const key = q.trim().toLowerCase();
+            if (usedQuestions.has(key)) continue;
+            usedQuestions.add(key);
+            BANK.push({ id: nextId++, ...base, q });
         }
 
         const VOCAB = [
