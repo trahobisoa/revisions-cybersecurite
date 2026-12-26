@@ -415,20 +415,20 @@
         }
 
         const VOCAB = [
-            { term: "MITRE & CVE", chap: "Chap. 1", def: "CVE identifie chaque vulnérabilité connue par un code unique pour croiser bulletins, patches et scanners.", exam: "À retenir : CVE = faille avérée ; CWE = faiblesse en amont ; CAPEC = patrons d'attaque." },
-            { term: "EBIOS RM", chap: "Chap. 6", def: "Méthode ANSSI d'appréciation et de traitement des risques cyber.", exam: "À retenir : le risque résiduel doit être formellement accepté par le porteur de risque." },
-            { term: "WAF", chap: "Chap. 2 & 5", def: "Pare-feu applicatif filtrant le trafic HTTP/HTTPS en amont du serveur.", exam: "À retenir : ne remplace pas la correction du code ni les requêtes préparées." },
-            { term: "XSS", chap: "Chap. 2", def: "Injection de code exécuté dans le navigateur (reflected, stored, DOM).", exam: "À retenir : encodage contextuel en sortie + HttpOnly." },
-            { term: "SIC / SCADA / SA", chap: "Chap. 1", def: "SIC : système d'information critique ; SCADA : supervision/contrôle ; SA : acquisition physique.", exam: "À retenir : cloisonnement strict entre acquisition, supervision et SI." },
-            { term: "VGAS", chap: "Chap. 3", def: "Violations de Gestion d'Authentification et de Session.", exam: "À retenir : régénérer l'ID après connexion, éviter l'ID dans l'URL." },
-            { term: "Fuzzing", chap: "Chap. 5", def: "Envoi massif d'entrées atypiques pour provoquer erreurs ou plantages.", exam: "À retenir : fort sur le parsing, faible sur la logique métier." },
-            { term: "DOM", chap: "Chap. 2", def: "Arbre en mémoire manipulé côté client par JavaScript.", exam: "À retenir : vérifier Source → Sink côté client." },
-            { term: "DTD", chap: "Chap. 4", def: "Schéma déclaratif définissant la structure et les entités XML.", exam: "À retenir : désactiver les DTD pour bloquer XXE et expansions." },
-            { term: "SAST / DAST", chap: "Chap. 5", def: "SAST : analyse statique sans exécution ; DAST : test dynamique en exécution.", exam: "À retenir : approches complémentaires." },
-            { term: "Jeton CSRF", chap: "Chap. 3", def: "Jeton aléatoire lié à la session pour valider l'intention d'une requête.", exam: "À retenir : éviter l'URL GET." },
-            { term: "CVSS", chap: "Chap. 1", def: "Score de gravité (0-10) : Base, Temporal, Environmental.", exam: "À retenir : l'environnemental adapte la priorité au contexte." },
-            { term: "Out-of-Band Blind XXE", chap: "Chap. 4", def: "Exfiltration XML via un canal externe (HTTP/DNS) quand la réponse est muette.", exam: "À retenir : utilise souvent une DTD externe." },
-            { term: "Salage", chap: "Chap. 3", def: "Sel aléatoire unique ajouté avant hachage pour neutraliser les précalculs.", exam: "À retenir : coupler avec un hachage lent." }
+            { term: "MITRE & CVE", chap: "Chap. 1", def: "CVE identifie chaque vulnérabilité connue par un code unique pour croiser bulletins, patches et scanners.", exam: "À retenir : CVE = faille avérée ; CWE = faiblesse en amont ; CAPEC = patrons d'attaque.", plain: "En clair : c'est la carte d'identité officielle d'une faille déjà découverte, pratique pour vérifier si son logiciel est touché et s'il existe un correctif." },
+            { term: "EBIOS RM", chap: "Chap. 6", def: "Méthode ANSSI d'appréciation et de traitement des risques cyber.", exam: "À retenir : le risque résiduel doit être formellement accepté par le porteur de risque.", plain: "En clair : une méthode pas à pas pour lister ce qui peut mal tourner, choisir des parades réalistes et décider ce qu'on accepte de garder comme risque." },
+            { term: "WAF", chap: "Chap. 2 & 5", def: "Pare-feu applicatif filtrant le trafic HTTP/HTTPS en amont du serveur.", exam: "À retenir : ne remplace pas la correction du code ni les requêtes préparées.", plain: "En clair : un vigile à l'entrée du site web qui inspecte les requêtes suspectes avant qu'elles n'atteignent le code, sans corriger les défauts du code lui-même." },
+            { term: "XSS", chap: "Chap. 2", def: "Injection de code exécuté dans le navigateur (reflected, stored, DOM).", exam: "À retenir : encodage contextuel en sortie + HttpOnly.", plain: "En clair : un intrus glisse du JavaScript dans une page ; le navigateur de la victime l'exécute comme s'il venait du site légitime." },
+            { term: "SIC / SCADA / SA", chap: "Chap. 1", def: "SIC : système d'information critique ; SCADA : supervision/contrôle ; SA : acquisition physique.", exam: "À retenir : cloisonnement strict entre acquisition, supervision et SI.", plain: "En clair : SA capte le terrain, SCADA surveille et commande l'usine à distance, et le SIC gère les données et décisions critiques de l'organisation." },
+            { term: "VGAS", chap: "Chap. 3", def: "Violations de Gestion d'Authentification et de Session.", exam: "À retenir : régénérer l'ID après connexion, éviter l'ID dans l'URL.", plain: "En clair : tout ce qui permet de usurper un compte ou de voler un « badge » de session mal protégé, mal expiré ou mal renouvelé." },
+            { term: "Fuzzing", chap: "Chap. 5", def: "Envoi massif d'entrées atypiques pour provoquer erreurs ou plantages.", exam: "À retenir : fort sur le parsing, faible sur la logique métier.", plain: "En clair : on bourre un programme de données bizarres, trop longues ou tordues pour voir s'il craque ou révèle un bug." },
+            { term: "DOM", chap: "Chap. 2", def: "Arbre en mémoire manipulé côté client par JavaScript.", exam: "À retenir : vérifier Source → Sink côté client.", plain: "En clair : la maquette vivante de la page web dans la mémoire du navigateur, que JavaScript peut lire ou modifier à la volée." },
+            { term: "DTD", chap: "Chap. 4", def: "Schéma déclaratif définissant la structure et les entités XML.", exam: "À retenir : désactiver les DTD pour bloquer XXE et expansions.", plain: "En clair : un mode d'emploi intégré à un fichier XML qui peut parfois appeler des ressources extérieures si on le laisse faire." },
+            { term: "SAST / DAST", chap: "Chap. 5", def: "SAST : analyse statique sans exécution ; DAST : test dynamique en exécution.", exam: "À retenir : approches complémentaires.", plain: "En clair : SAST relit le plan (le code) avant le lancement, tandis que DAST teste la voiture sur route (l'application allumée)." },
+            { term: "Jeton CSRF", chap: "Chap. 3", def: "Jeton aléatoire lié à la session pour valider l'intention d'une requête.", exam: "À retenir : éviter l'URL GET.", plain: "En clair : un code secret temporaire glissé dans le formulaire pour vérifier que l'utilisateur a bien voulu faire l'action, pas un site tiers." },
+            { term: "CVSS", chap: "Chap. 1", def: "Score de gravité (0-10) : Base, Temporal, Environmental.", exam: "À retenir : l'environnemental adapte la priorité au contexte.", plain: "En clair : une note sur 10 pour estimer la dangerosité d'une faille, puis l'ajuster à ce qui est vraiment exposé chez soi." },
+            { term: "Out-of-Band Blind XXE", chap: "Chap. 4", def: "Exfiltration XML via un canal externe (HTTP/DNS) quand la réponse est muette.", exam: "À retenir : utilise souvent une DTD externe.", plain: "En clair : le serveur ne montre rien à l'écran, alors l'attaquant le force à envoyer l'info en douce vers un autre serveur qu'il surveille." },
+            { term: "Salage", chap: "Chap. 3", def: "Sel aléatoire unique ajouté avant hachage pour neutraliser les précalculs.", exam: "À retenir : coupler avec un hachage lent.", plain: "En clair : on mélange un petit hasard unique à chaque mot de passe avant de le hacher, pour que deux mots de passe identiques ne donnent pas la même empreinte." }
         ];
 
         function renderVocab(query = "") {
@@ -439,6 +439,7 @@
                 normalizePhrase(v.term).includes(q) ||
                 normalizePhrase(v.def).includes(q) ||
                 normalizePhrase(v.exam).includes(q) ||
+                normalizePhrase(v.plain || "").includes(q) ||
                 normalizePhrase(v.chap).includes(q)
             );
             list.innerHTML = filtered.map(v => `
@@ -449,6 +450,7 @@
                             <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100 shrink-0">${escapeHtml(v.chap)}</span>
                         </div>
                         <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">${escapeHtml(v.def)}</p>
+                        ${v.plain ? `<p class="text-xs sm:text-sm text-indigo-950 bg-indigo-50/70 border border-indigo-100 rounded-lg px-2.5 py-1.5 mt-2 leading-relaxed">${escapeHtml(v.plain)}</p>` : ""}
                     </div>
                     <p class="text-xs text-amber-950 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 leading-snug">${escapeHtml(v.exam)}</p>
                 </div>
@@ -764,6 +766,37 @@
 
         // Injection des 20 questions QCU d'acronymes à distracteurs proches (sans doublon)
         for (const item of ACRONYM_CLOSE_DISTRACTOR_QUESTIONS) {
+            const key = `qcu::${normalizePhrase(item.q)}`;
+            if (!usedQuestions.has(key)) {
+                usedQuestions.add(key);
+                BANK.push({ id: nextId++, type: "qcu", ...item });
+            }
+        }
+
+        const ACRONYM_ROLE_QUESTIONS = [
+            { c: 0, tag: "Rôle acronyme", q: "Dans un suivi de vulnérabilités, quel rôle joue l'identifiant CVE ?", opts: ["Référencer une faille connue pour croiser avis et correctifs", "Définir la politique de rétention des journaux", "Chiffrer les flux entre sondes", "Valider la conformité contractuelle"], ans: 0, ref: "Chap. 1, p. 87-89", exp: "CVE relie les bulletins, scanners et correctifs autour d'une faille identifiée." },
+            { c: 0, tag: "Rôle acronyme", q: "Quel est l'apport principal de CWE par rapport à un bulletin de patch ?", opts: ["Catégoriser la faiblesse sous-jacente pour orienter les règles de codage", "Fournir la clé publique de signature", "Remplacer la supervision réseau", "Mesurer la bande passante disponible"], ans: 0, ref: "Chap. 1, p. 89-92", exp: "CWE aide à corriger la classe de défaut en amont." },
+            { c: 0, tag: "Rôle acronyme", q: "À quoi sert CAPEC lors de la modélisation d'une menace ?", opts: ["Décrire les schémas d'attaque observables associés aux faiblesses", "Attribuer les adresses IP internes", "Compiler les schémas XSD", "Calculer l'amortissement comptable"], ans: 0, ref: "Chap. 1, p. 92-94", exp: "CAPEC documente les modes opératoires d'exploitation." },
+            { c: 0, tag: "Rôle acronyme", q: "Quel rôle remplit CVSS dans la gestion des correctifs ?", opts: ["Fournir une échelle commune de gravité à contextualiser", "Bloquer les requêtes HTTP malformées", "Générer les sels cryptographiques", "Archiver les sauvegardes"], ans: 0, ref: "Chap. 1, p. 89", exp: "CVSS hiérarchise l'exposition avant ajustement au SI." },
+            { c: 0, tag: "Rôle acronyme", q: "Quelle fonction assure SCADA dans une infrastructure industrielle ?", opts: ["Superviser et télécommander les procédés à distance", "Gérer les contrats fournisseurs", "Analyser le code source statique", "Signer les jetons de session"], ans: 0, ref: "Chap. 1, p. 30-35", exp: "SCADA assure télésurveillance et contrôle opérationnel." },
+            { c: 0, tag: "Rôle acronyme", q: "Quel rôle distingue le SIC dans l'architecture du cours ?", opts: ["Piloter et traiter les informations critiques de l'organisation", "Capturer uniquement le signal électrique brut", "Remplacer le pare-feu périmétrique", "Encoder les DTD externes"], ans: 0, ref: "Chap. 1, p. 30-35", exp: "Le SIC concentre les traitements critiques d'information." },
+            { c: 0, tag: "Rôle acronyme", q: "Quel rôle remplit un SA (système d'acquisition) ?", opts: ["Collecter les mesures physiques terrain vers la supervision", "Émettre les certificats TLS", "Filtrer les cookies SameSite", "Rédiger la politique de risque"], ans: 0, ref: "Chap. 1, p. 30-35", exp: "Le SA alimente les couches supérieures en données d'état." },
+            { c: 0, tag: "Rôle acronyme", q: "Pourquoi le terme STAD est-il central en droit pénal numérique ?", opts: ["Définir le périmètre protégé contre l'accès ou le maintien frauduleux", "Imposer un algorithme de hachage", "Standardiser les en-têtes HTTP", "Remplacer l'analyse d'impact"], ans: 0, ref: "Chap. 1, p. 50", exp: "STAD qualifie le système visé par les incriminations." },
+            { c: 1, tag: "Rôle acronyme", q: "Quel impact résume l'acronyme XSS en sécurité web ?", opts: ["Exécution de script non maîtrisée dans le contexte du navigateur", "Saturation des tables ARP locales", "Corruption des en-têtes BGP", "Déchiffrement hors ligne des sauvegardes"], ans: 0, ref: "Chap. 2, p. 5-9", exp: "XSS compromet l'exécution côté client." },
+            { c: 1, tag: "Rôle acronyme", q: "Quel rôle joue un WAF devant une application web ?", opts: ["Filtrer les requêtes HTTP/HTTPS selon des règles ou anomalies", "Compiler les requêtes SQL préparées", "Remplacer la gestion des mots de passe", "Garantir la disponibilité électrique"], ans: 0, ref: "Chap. 2, p. 11-12", exp: "Le WAF agit en défense périmétrique applicative." },
+            { c: 1, tag: "Rôle acronyme", q: "Que désigne SQLi dans l'audit des bases relationnelles ?", opts: ["L'altération de la structure d'une requête par des données non fiables", "L'indexation automatique des colonnes", "La réplication synchrone des nœuds", "La compression des journaux"], ans: 0, ref: "Chap. 2, p. 14-19", exp: "SQLi survient lorsque l'entrée change l'intention de la requête." },
+            { c: 1, tag: "Rôle acronyme", q: "Quel rôle a le DOM dans l'analyse des failles côté client ?", opts: ["Représenter l'arbre modifiable du document où agissent les sinks JS", "Stocker les clés privées HSM", "Routage des paquets IPv6", "Validation des signatures SAML"], ans: 0, ref: "Chap. 2, p. 7-11", exp: "Le DOM est le support des injections DOM XSS." },
+            { c: 2, tag: "Rôle acronyme", q: "Quel mécanisme résume l'acronyme CSRF ?", opts: ["Déclenchement d'une action authentifiée à l'insu de l'utilisateur", "Vol de clé privée sur le disque", "Débordement de tampon natif", "Empoisonnement du cache DNS"], ans: 0, ref: "Chap. 3, p. 5-9", exp: "CSRF exploite l'envoi automatique des identifiants." },
+            { c: 2, tag: "Rôle acronyme", q: "Quel périmètre couvre l'acronyme VGAS dans le cours ?", opts: ["Les failles liées aux identifiants, secrets et cycles de session", "Les erreurs de routage optique", "Les défauts d'isolation physique", "Les licences logicielles"], ans: 0, ref: "Chap. 3, p. 13-17", exp: "VGAS regroupe les vulnérabilités d'authentification et de session." },
+            { c: 3, tag: "Rôle acronyme", q: "Quel risque recouvre l'acronyme XXE ?", opts: ["L'exploitation d'entités externes lors du traitement XML", "La collision de clés symétriques", "La perte de trames Wi-Fi", "L'exécution de macros Office"], ans: 0, ref: "Chap. 4, p. 9-14", exp: "XXE cible la résolution d'entités dans les parseurs XML." },
+            { c: 3, tag: "Rôle acronyme", q: "Quel rôle joue une DTD dans un flux XML ?", opts: ["Déclarer la grammaire et les entités possibles du document", "Chiffrer le corps HTTP", "Remplacer l'authentification TLS", "Indexer les lignes SQL"], ans: 0, ref: "Chap. 4, p. 4-7", exp: "La DTD encadre structure et entités." },
+            { c: 3, tag: "Rôle acronyme", q: "À quoi sert SAML dans les architectures d'identité ?", opts: ["Véhiculer des assertions d'authentification au format XML", "Capturer le trafic Layer 2", "Optimiser les requêtes SELECT", "Calculer le score résiduel"], ans: 0, ref: "Chap. 4, p. 8-9", exp: "SAML fédère l'identité via des assertions XML." },
+            { c: 4, tag: "Rôle acronyme", q: "Quel rôle occupe SAST dans le cycle de développement ?", opts: ["Détecter des motifs à risque dans le code sans exécution", "Simuler une charge DDoS en production", "Auditer les câblages physiques", "Valider les clauses d'assurance"], ans: 0, ref: "Chap. 5, p. 3-5", exp: "SAST intervient tôt sur le code source ou binaire." },
+            { c: 4, tag: "Rôle acronyme", q: "Quel rôle occupe DAST lors de la recette sécurité ?", opts: ["Tester l'application déployée en observant ses réponses réelles", "Lire les dépôts Git hors ligne", "Remplacer la revue d'architecture", "Générer des identifiants CVE"], ans: 0, ref: "Chap. 5, p. 3-5", exp: "DAST vérifie le comportement runtime et la configuration." },
+            { c: 5, tag: "Rôle acronyme", q: "Quel rôle ajoute la composante T dans DICT par rapport à CIA ?", opts: ["Assurer la traçabilité et l'imputabilité des actions", "Accélérer le chiffrement symétrique", "Réduire la taille des sauvegardes", "Supprimer les contrôles d'accès"], ans: 0, ref: "Chap. 6, p. 3", exp: "DICT complète CIA par la preuve et la traçabilité." }
+        ];
+
+        for (const item of ACRONYM_ROLE_QUESTIONS) {
             const key = `qcu::${normalizePhrase(item.q)}`;
             if (!usedQuestions.has(key)) {
                 usedQuestions.add(key);
