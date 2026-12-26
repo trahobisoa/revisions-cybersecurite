@@ -108,8 +108,8 @@
                     <p class="text-sm text-slate-600 mt-0.5">Principe général (« En clair »), définition et réflexes d'examen.</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <input id="vocab-search" type="search" placeholder="Filtrer (ex. XXE, sink, CSRF...)"
-                        class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm w-56">
+                    <input id="vocab-search" type="search" placeholder="Filtrer (ex. XXE, sink, CSRF, STAD...)"
+                        class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm w-60">
                     <button id="btn-close-vocab" type="button" class="text-slate-400 hover:text-slate-700 font-bold px-2">✕</button>
                 </div>
             </div>
@@ -296,7 +296,6 @@
             }
         }
 
-        // Questions mot-à-mot sur les acronymes (saisie libre)
         for (const acr of TOP_ACRONYMS) {
             const c = CHAP_INDEX_MAP[acr.chap] ?? 0;
             const q = `Citez mot par mot la signification de l'acronyme ${acr.code} (FR ou EN) :`;
@@ -316,13 +315,12 @@
             }
         }
 
-        // Complément de questions à saisie libre pour dépasser 40 questions "text" distinctes
         const EXTRA_TEXT_QUESTIONS = [
             { c: 0, tag: "Saisie • Notion", q: "Quel terme désigne une faille exploitable avant publication d'un correctif officiel ?", accept: ["zero day", "zero-day", "0day", "0-day"], ref: "Chap. 1, p. 6", exp: "Une vulnérabilité zero-day n'a pas encore de correctif public." },
             { c: 0, tag: "Saisie • Référentiel", q: "Quel acronyme désigne le catalogue de patrons d'attaque observables reliés aux faiblesses ?", accept: ["capec"], ref: "Chap. 1, p. 92-94", exp: "CAPEC décrit les scénarios récurrents d'attaque." },
             { c: 0, tag: "Saisie • Protocole", q: "Quel protocole de résolution d'adresse sur réseau local est empoisonné lors d'un spoofing L2 ?", accept: ["arp"], ref: "Chap. 1, p. 70-71", exp: "L'ARP spoofing fausse la correspondance IP/MAC dans le cache local." },
             { c: 0, tag: "Saisie • Disclosure", q: "Quel terme anglais désigne la divulgation coordonnée d'une faille après notification à l'éditeur ?", accept: ["coordinated disclosure", "responsible disclosure"], ref: "Chap. 1, p. 96-97", exp: "La divulgation coordonnée laisse le temps de préparer un correctif." },
-            { c: 0, tag: "Saisie • Preuve", q: "Quelle propriété empêche de nier l'émission ou la réception d'un échange ?", accept: ["non-repudiation", "non repudiation", "non-repudiation", "non repudiation"], ref: "Chap. 1, p. 16", exp: "La non-répudiation repose sur des preuves intègres et horodatées." },
+            { c: 0, tag: "Saisie • Preuve", q: "Quelle propriété empêche de nier l'émission ou la réception d'un échange ?", accept: ["non-repudiation", "non repudiation"], ref: "Chap. 1, p. 16", exp: "La non-répudiation repose sur des preuves intègres et horodatées." },
             { c: 1, tag: "Saisie • Notion", q: "Quel terme désigne le point de sortie (ex. innerHTML, echo) où s'applique l'échappement XSS ?", accept: ["sink", "evier"], ref: "Chap. 2, p. 10-12", exp: "Le sink détermine le contexte d'encodage requis." },
             { c: 1, tag: "Saisie • Défense", q: "Quel en-tête HTTP restreint l'origine des scripts et ressources exécutables côté navigateur ?", accept: ["csp", "content-security-policy", "content security policy"], ref: "Chap. 2, p. 10-12", exp: "Content-Security-Policy limite l'exécution de scripts non autorisés." },
             { c: 1, tag: "Saisie • SQLi", q: "Quel mot-clé SQL combine deux requêtes compatibles pour extraire des colonnes ?", accept: ["union"], ref: "Chap. 2, p. 16-17", exp: "UNION SELECT impose la compatibilité du nombre et du type des colonnes." },
@@ -350,7 +348,6 @@
             }
         }
 
-        // Compléter jusqu'à 200 questions uniques avec des questions de compréhension / rôle / pièges d'examen
         const EXTRA_UNIQUE_QCU = [
             ...TOP_ACRONYMS.map((acr, i) => ({
                 c: CHAP_INDEX_MAP[acr.chap] ?? (i % 6),
@@ -414,38 +411,71 @@
 
         const VOCAB = [
             { term: "MITRE & CVE", chap: "Chap. 1", plain: "En clair : la carte d'identité officielle d'une faille connue.", def: "MITRE maintient des référentiels standards ; CVE identifie chaque vulnérabilité connue par un code unique.", exam: "À retenir : CVE = faille avérée ; CWE = faiblesse en amont ; CAPEC = patron d'attaque." },
-            { term: "EBIOS RM", chap: "Chap. 6", plain: "En clair : la méthode française pour cartographier et traiter les risques cyber.", def: "Méthode ANSSI articulant cadrage, socle, sources de menaces, scénarios et traitement du risque résiduel.", exam: "À retenir : le risque résiduel doit être formellement accepté par le porteur de risque." },
-            { term: "WAF", chap: "Chap. 2 & 5", plain: "En clair : un videur HTTP/HTTPS placé devant l'application.", def: "Pare-feu applicatif filtrant requêtes malveillantes (SQLi, XSS) en amont du serveur.", exam: "À retenir : utile en défense en profondeur, ne remplace pas les requêtes préparées." },
-            { term: "XSS", chap: "Chap. 2", plain: "En clair : du JavaScript injecté qui s'exécute dans le navigateur de la victime.", def: "Reflected, stored ou DOM-based selon l'origine et le rendu de la donnée non assainie.", exam: "À retenir : parade = encodage contextuel en sortie + HttpOnly sur les cookies." },
+            { term: "CWE", chap: "Chap. 1", plain: "En clair : la famille du défaut de code à l'origine de plusieurs failles.", def: "Common Weakness Enumeration classe les erreurs de conception ou d'implémentation (ex. CWE-79 pour XSS, CWE-89 pour SQLi).", exam: "À retenir : CWE est en amont de la CVE ; corriger la CWE évite des familles entières de failles." },
+            { term: "CAPEC", chap: "Chap. 1", plain: "En clair : le catalogue des scénarios d'attaque types.", def: "Common Attack Pattern Enumeration and Classification décrit comment un attaquant exploite des faiblesses (CWE).", exam: "À retenir : relie les faiblesses logicielles aux modes opératoires observables." },
+            { term: "STAD (Art. 323-1)", chap: "Chap. 1", plain: "En clair : tout système informatique visé par la loi pénale.", def: "Système de Traitement Automatisé de Données : l'accès ou le maintien frauduleux est réprimé ; l'art. 323-3-1 encadre les outils (motif légitime).", exam: "À retenir : un audit ou pentest sans mandat écrit et périmètre clair expose à des poursuites." },
+            { term: "Full vs Coordinated Disclosure", chap: "Chap. 1", plain: "En clair : publier tout de suite vs laisser l'éditeur patcher d'abord.", def: "Full disclosure publie immédiatement les détails ; coordinated disclosure laisse un délai privé pour corriger avant annonce.", exam: "À retenir : la divulgation coordonnée réduit l'exploitation zero-day." },
+            { term: "Zero-day", chap: "Chap. 1", plain: "En clair : une faille exploitée avant qu'un correctif officiel existe.", def: "Vulnérabilité sans patch connu au moment de l'attaque, limitant l'efficacité des signatures classiques.", exam: "À retenir : compenser par cloisonnement, EDR/comportemental et réduction de surface." },
+            { term: "ARP spoofing", chap: "Chap. 1", plain: "En clair : mentir sur l'adresse MAC associée à une IP sur un réseau local.", def: "Empoisonnement du cache ARP (niveau 2) permettant d'intercepter ou détourner le trafic LAN.", exam: "À retenir : segmentation réseau, DAI (Dynamic ARP Inspection) et chiffrement de bout en bout." },
+            { term: "Attaque Smurf", chap: "Chap. 1", plain: "En clair : un déni de service par amplification broadcast avec IP falsifiée.", def: "Envoi vers une adresse de broadcast avec usurpation de l'IP victime pour multiplier les réponses.", exam: "À retenir : filtrage anti-spoofing (BCP 38) et désactivation du broadcast dirigé." },
+            { term: "Non-répudiation", chap: "Chap. 1", plain: "En clair : impossible de nier avoir envoyé ou reçu un message.", def: "Propriété assurée par preuves cryptographiques, signatures et journaux intègres horodatés.", exam: "À retenir : distincte de la confidentialité (CIA) ; centrale en audit et litige." },
             { term: "SIC / SCADA / SA", chap: "Chap. 1", plain: "En clair : capteurs (SA), supervision (SCADA) et pilotage/SI (SIC).", def: "SA collecte les mesures physiques, SCADA supervise/commande, SIC orchestre les données critiques.", exam: "À retenir : cloisonner strictement les flux entre IT et OT." },
-            { term: "VGAS", chap: "Chap. 3", plain: "En clair : les failles de gestion des mots de passe et des sessions.", def: "Violations de gestion d'authentification et de session (fixation, fuite d'ID, cookies mal protégés).", exam: "À retenir : régénérer l'ID après connexion, éviter l'ID dans l'URL, Secure + HttpOnly." },
-            { term: "Fuzzing", chap: "Chap. 5", plain: "En clair : envoyer des tonnes d'entrées tordues pour voir ce qui casse.", def: "Test dynamique automatisé révélant bugs de parsing, bornes et plantages.", exam: "À retenir : très bon sur la robustesse technique, limité sur la logique métier." },
-            { term: "DOM", chap: "Chap. 2", plain: "En clair : l'arbre HTML en mémoire manipulé par JavaScript.", def: "Représentation côté client ; une DOM XSS naît d'un flux source -> sink sans assainissement.", exam: "À retenir : peut exister sans charge utile visible dans la réponse HTTP brute." },
-            { term: "DTD", chap: "Chap. 4", plain: "En clair : la règle de grammaire d'un document XML.", def: "Définit éléments et entités autorisées ; source classique d'XXE et d'expansion abusive.", exam: "À retenir : désactiver les DTD/entités externes dans le parseur." },
-            { term: "SAST / DAST", chap: "Chap. 5", plain: "En clair : relire le code (SAST) vs attaquer l'appli qui tourne (DAST).", def: "Analyse statique sans exécution vs test dynamique en fonctionnement.", exam: "À retenir : complémentaires (faux positifs côté SAST, couverture runtime côté DAST)." },
-            { term: "Jeton CSRF", chap: "Chap. 3", plain: "En clair : un code secret lié à la session pour prouver que l'action est voulue.", def: "Synchronizer Token imprévisible vérifié côté serveur sur les actions sensibles.", exam: "À retenir : éviter de le placer en GET (fuites via historique/logs/Referer)." },
             { term: "CVSS", chap: "Chap. 1", plain: "En clair : la note de gravité d'une vulnérabilité (0 à 10).", def: "Combine Base, Temporal et Environmental pour adapter la priorité au contexte.", exam: "À retenir : le score environnemental reflète la réalité du SI." },
+            { term: "Source & Sink", chap: "Chap. 2", plain: "En clair : l'entrée douteuse (source) et la sortie dangereuse (sink).", def: "En analyse de flux (taint analysis), la source amène la donnée externe et le sink l'interprète (echo, innerHTML, SQL).", exam: "À retenir : toute faille d'injection se vérifie par le chemin source -> assainissement -> sink." },
+            { term: "XSS (Reflected / Stored / DOM)", chap: "Chap. 2", plain: "En clair : du JavaScript injecté qui s'exécute dans le navigateur de la victime.", def: "Reflected (via lien/paramètre), stored (persisté en base), DOM-based (flux côté client sans repasser par le serveur).", exam: "À retenir : parade = encodage contextuel en sortie + CSP + HttpOnly sur les cookies." },
+            { term: "DOM", chap: "Chap. 2", plain: "En clair : l'arbre HTML en mémoire manipulé par JavaScript.", def: "Représentation côté client ; une DOM XSS naît d'un flux source -> sink sans assainissement.", exam: "À retenir : peut exister sans charge utile visible dans la réponse HTTP brute." },
+            { term: "SQLi Blind (booléenne / temporelle)", chap: "Chap. 2", plain: "En clair : deviner la base sans voir d'erreur, grâce au vrai/faux ou au temps.", def: "Inférence par écart de réponse/état (booléenne) ou par délai mesuré (SLEEP/WAITFOR).", exam: "À retenir : la parade reste la requête préparée paramétrée, pas le masquage d'erreurs." },
+            { term: "Requêtes préparées", chap: "Chap. 2", plain: "En clair : figer la requête SQL avant d'y injecter les valeurs.", def: "Sépare l'AST de la requête et les paramètres liés, empêchant la rupture de chaîne.", exam: "À retenir : ne remplace pas les contrôles d'autorisation ni la validation métier." },
+            { term: "WAF", chap: "Chap. 2 & 5", plain: "En clair : un videur HTTP/HTTPS placé devant l'application.", def: "Pare-feu applicatif filtrant requêtes malveillantes (SQLi, XSS) en amont du serveur.", exam: "À retenir : utile en défense en profondeur, ne remplace pas les requêtes préparées." },
+            { term: "CSRF", chap: "Chap. 3", plain: "En clair : faire exécuter une action à l'insu d'un utilisateur déjà connecté.", def: "Le navigateur joint automatiquement cookies/auth à une requête forgée depuis un site tiers.", exam: "À retenir : jeton anti-CSRF lié à la session (en POST/en-tête) + SameSite + ré-authentification sensible." },
+            { term: "Jeton CSRF (Synchronizer Token)", chap: "Chap. 3", plain: "En clair : un code secret lié à la session pour prouver que l'action est voulue.", def: "Valeur aléatoire imprévisible vérifiée côté serveur sur les actions modifiant l'état.", exam: "À retenir : éviter de le placer en GET (fuites via historique/logs/Referer)." },
+            { term: "VGAS", chap: "Chap. 3", plain: "En clair : les failles de gestion des mots de passe et des sessions.", def: "Violations de gestion d'authentification et de session (fixation, fuite d'ID, cookies mal protégés).", exam: "À retenir : régénérer l'ID après connexion, éviter l'ID dans l'URL, Secure + HttpOnly." },
+            { term: "Fixation de session", chap: "Chap. 3", plain: "En clair : garder le même ID de session avant et après connexion.", def: "Permet à un attaquant de pré-positionner un identifiant repris par la victime.", exam: "À retenir : toujours régénérer l'identifiant lors du changement de privilège." },
+            { term: "Salage", chap: "Chap. 3", plain: "En clair : ajouter un grain de sel aléatoire avant de hacher un mot de passe.", def: "Empêche les tables arc-en-ciel et masque les mots de passe identiques.", exam: "À retenir : à coupler avec un hachage lent (Argon2, bcrypt, PBKDF2)." },
+            { term: "Attributs Secure & HttpOnly", chap: "Chap. 3", plain: "En clair : chiffrer le transport (Secure) et cacher le cookie au JS (HttpOnly).", def: "Secure interdit l'envoi hors HTTPS ; HttpOnly bloque l'accès via document.cookie.", exam: "À retenir : HttpOnly protège contre le vol de cookie en XSS, pas contre le CSRF." },
+            { term: "DTD & standalone", chap: "Chap. 4", plain: "En clair : la grammaire XML et l'indication de dépendances externes.", def: "DTD définit éléments/entités ; standalone=\"no\" signale des déclarations externes possibles.", exam: "À retenir : désactiver les DTD et entités externes dans le parseur." },
             { term: "Out-of-Band Blind XXE", chap: "Chap. 4", plain: "En clair : exfiltrer un fichier XML par un appel réseau externe quand rien ne s'affiche.", def: "Utilise entité paramètre et DTD externe vers un serveur contrôlé.", exam: "À retenir : contourne l'absence de retour direct dans la réponse HTTP." },
-            { term: "Salage", chap: "Chap. 3", plain: "En clair : ajouter un grain de sel aléatoire avant de hacher un mot de passe.", def: "Empêche les tables arc-en-ciel et masque les mots de passe identiques.", exam: "À retenir : à coupler avec un hachage lent (Argon2, bcrypt, PBKDF2)." }
+            { term: "Billion Laughs / Quadratic Blowup", chap: "Chap. 4", plain: "En clair : faire exploser la RAM/CPU du parseur XML avec des entités.", def: "Expansion exponentielle imbriquée (Billion Laughs) ou répétition massive (Quadratic Blowup).", exam: "À retenir : limiter taille/profondeur et couper la résolution d'entités." },
+            { term: "SAST / DAST", chap: "Chap. 5", plain: "En clair : relire le code (SAST) vs attaquer l'appli qui tourne (DAST).", def: "Analyse statique sans exécution vs test dynamique en fonctionnement.", exam: "À retenir : complémentaires (faux positifs côté SAST, couverture runtime côté DAST)." },
+            { term: "Fuzzing", chap: "Chap. 5", plain: "En clair : envoyer des tonnes d'entrées tordues pour voir ce qui casse.", def: "Test dynamique automatisé révélant bugs de parsing, bornes et plantages.", exam: "À retenir : très bon sur la robustesse technique, limité sur la logique métier." },
+            { term: "Crawler & Faux négatif", chap: "Chap. 5", plain: "En clair : cartographier les routes (crawler) ; rater une faille réelle (faux négatif).", def: "Le crawler découvre la surface d'entrée ; un faux négatif masque une vulnérabilité existante.", exam: "À retenir : croiser outils et revue manuelle pour limiter les angles morts." },
+            { term: "EBIOS RM", chap: "Chap. 6", plain: "En clair : la méthode française pour cartographier et traiter les risques cyber.", def: "Méthode ANSSI articulant cadrage, socle, sources de menaces, scénarios et traitement du risque résiduel.", exam: "À retenir : le risque résiduel doit être formellement accepté par le porteur de risque." },
+            { term: "Risque brut / résiduel & Porteur", chap: "Chap. 6", plain: "En clair : avant mesures vs après mesures, validé par le décideur.", def: "Réduction, maintien, refus et partage structurent le traitement ; la matrice résiduelle justifie l'acceptation.", exam: "À retenir : toujours documenter bibliographie, échelles et acceptation formelle." },
+            { term: "DICT / CIA", chap: "Chap. 6", plain: "En clair : les critères de sécurité qui mesurent ce qu'on protège.", def: "CIA = Confidentialité, Intégrité, Disponibilité ; DICT ajoute la Traçabilité (preuve et imputation).", exam: "À retenir : adapter les seuils d'impact (financier, interruption) au contexte métier." },
+            { term: "Matrice résiduelle", chap: "Chap. 6", plain: "En clair : le tableau « après mesures » qui prouve que le risque est devenu acceptable.", def: "Recote vraisemblance et impact une fois les contrôles déployés afin de comparer au seuil d'appétence.", exam: "À retenir : indispensable pour étayer l'acceptation formelle du porteur de risque." }
         ];
+
+        function formatPlainLabel(plain) {
+            const cleaned = String(plain || "")
+                .replace(/^en clair\s*:\s*/i, "")
+                .trim();
+            return cleaned || "notion clé du cours à relier à son mécanisme concret.";
+        }
 
         function renderVocab(query = "") {
             const q = normalizePhrase(query);
             const list = document.getElementById("vocab-list");
             const filtered = VOCAB.filter(v => !q || normalizePhrase(`${v.term} ${v.chap} ${v.plain} ${v.def} ${v.exam}`).includes(q));
-            list.innerHTML = filtered.map(v => `
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-2">
+            list.innerHTML = filtered.map(v => {
+                const plainText = formatPlainLabel(v.plain);
+                const examText = v.exam || "À retenir : identifier le périmètre, la limite et la parade associée.";
+                return `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-2.5">
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-bold text-sm text-slate-900">${escapeHtml(v.term)}</span>
                             <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100 shrink-0">${escapeHtml(v.chap)}</span>
                         </div>
-                        <p class="text-xs font-semibold text-indigo-900 mt-1">${escapeHtml(v.plain)}</p>
-                        <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">${escapeHtml(v.def)}</p>
+                        <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-indigo-50/90 border border-indigo-200/80 text-xs text-indigo-950 leading-snug">
+                            <span class="font-bold uppercase tracking-wide text-[10px] text-indigo-700 mr-1.5">En clair</span>
+                            <span>${escapeHtml(plainText)}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">${escapeHtml(v.def)}</p>
                     </div>
-                    <p class="text-xs text-amber-950 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 leading-snug">${escapeHtml(v.exam)}</p>
+                    <p class="text-xs text-amber-950 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 leading-snug">${escapeHtml(examText)}</p>
                 </div>
-            `).join("") || `<p class="text-sm text-slate-500 col-span-2">Aucune notion correspondante.</p>`;
+            `;
+            }).join("") || `<p class="text-sm text-slate-500 col-span-2">Aucune notion correspondante.</p>`;
         }
 
         let acronymInputs = {};
