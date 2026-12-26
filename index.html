@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QCM Cybersécurité — 160 questions (Format Moodle)</title>
+    <title>QCM Cybersécurité — Master 2 I2A (200 questions)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
                             Master 2 I2A • 6 Chapitres
                         </span>
-                        <span class="text-xs text-slate-500 font-medium">Banque : 180 questions • Tirage Moodle : 20</span>
+                        <span class="text-xs text-slate-500 font-medium">Banque : 200 questions • Tirage Moodle : 20 / 50 / 100</span>
                     </div>
                     <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
                         Entraînement Cybersécurité (30 min • QCU / QCM / Saisie / Ordre)
@@ -67,7 +67,7 @@
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <!-- Cadre officiel confirmé -->
         <section class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 mb-6 text-sm text-amber-950">
-            <strong>Consignes confirmées (Moodle) :</strong> 20 questions tirées au sort, ordre des réponses aléatoire, 30 minutes, formats variés (QCU, QCM, saisie libre, réorganisation), périmètre strictement issu des 6 chapitres du cours.
+            <strong>Consignes confirmées (Moodle) :</strong> 20 questions tirées au sort (ou 50 / 100 pour révision intensive), ordre des réponses aléatoire, 30 minutes, formats variés (QCU, QCM, saisie libre, réorganisation), périmètre strictement issu des 6 chapitres du cours.
         </section>
 
         <!-- Contrôles -->
@@ -77,11 +77,11 @@
                     <span class="text-xs font-semibold text-slate-600">Taille du tirage :</span>
                     <button type="button" data-draw="20" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white">20 (Examen)</button>
                     <button type="button" data-draw="50" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">50</button>
-                    <button type="button" data-draw="180" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">180 (Tout)</button>
+                    <button type="button" data-draw="100" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">100</button>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button id="btn-new-draw" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">
-                        🎲 Nouveau tirage + 30 min
+                        Nouveau tirage + 30 min
                     </button>
                     <button id="btn-toggle-summary" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
                         Bilan
@@ -105,7 +105,7 @@
             <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3 mb-4">
                 <div>
                     <h2 class="text-lg font-bold text-slate-900">Vocabulaire &amp; Notions clés du cours</h2>
-                    <p class="text-sm text-slate-600 mt-0.5">Définitions développées et réflexes d'examen pour retenir l'essentiel.</p>
+                    <p class="text-sm text-slate-600 mt-0.5">Principe général (« En clair »), définition et réflexes d'examen.</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <input id="vocab-search" type="search" placeholder="Filtrer (ex. XXE, sink, CSRF...)"
@@ -116,33 +116,26 @@
             <div id="vocab-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </section>
 
-        <!-- Onglet dédié : Saisie mot par mot des acronymes fréquents -->
+        <!-- Onglet Acronymes (saisie mot par mot) -->
         <section id="acronyms-panel" class="hidden bg-white rounded-2xl border border-emerald-200 p-5 sm:p-6 shadow-sm mb-6">
             <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3 mb-4">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-900">Atelier Acronymes — Saisie mot par mot</h2>
-                    <p class="text-sm text-slate-600 mt-0.5">
-                        Saisis la signification complète (FR ou EN) des acronymes les plus fréquents.
-                        Score : <strong id="acronym-score">0 / 0</strong>
-                    </p>
+                    <h2 class="text-lg font-bold text-slate-900">Atelier Acronymes — Signification mot par mot</h2>
+                    <p class="text-sm text-slate-600 mt-0.5">Saisis la signification FR ou EN (accents et ponctuation ignorés). Score : <strong id="acronym-score">0 / 0</strong></p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button id="btn-check-all-acronyms" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition">
-                        Tout corriger
-                    </button>
-                    <button id="btn-reset-acronyms" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
-                        Réinitialiser
-                    </button>
+                    <button id="btn-check-acronyms" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500">Tout corriger</button>
+                    <button id="btn-reset-acronyms" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200">Réinitialiser</button>
                     <button id="btn-close-acronyms" type="button" class="text-slate-400 hover:text-slate-700 font-bold px-2">✕</button>
                 </div>
             </div>
-            <div id="acronyms-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            <div id="acronyms-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </section>
 
         <!-- Bandeau fin de temps -->
         <div id="timeout-banner" class="hidden bg-rose-600 text-white rounded-2xl p-4 shadow-md mb-6 flex items-center justify-between gap-4">
             <div>
-                <div class="font-bold">⏱️ Temps écoulé (30:00)</div>
+                <div class="font-bold">Temps écoulé (30:00)</div>
                 <div id="timeout-text" class="text-sm text-rose-100"></div>
             </div>
             <button id="btn-timeout-bilan" type="button" class="px-4 py-2 rounded-xl bg-white text-rose-700 font-bold text-sm">Voir le bilan</button>
@@ -184,6 +177,39 @@
             "Chap. 6 : Analyse de Risque"
         ];
 
+        const CHAP_INDEX_MAP = {
+            "Chap. 1": 0,
+            "Chap. 2": 1,
+            "Chap. 3": 2,
+            "Chap. 4": 3,
+            "Chap. 5": 4,
+            "Chap. 6": 5
+        };
+
+        const TOP_ACRONYMS = [
+            { code: "CVE", chap: "Chap. 1", full: "Common Vulnerabilities and Exposures", fr: "Vulnérabilités et expositions communes", accept: ["common vulnerabilities and exposures", "vulnerabilites et expositions communes"] },
+            { code: "CWE", chap: "Chap. 1", full: "Common Weakness Enumeration", fr: "Énumération des faiblesses communes", accept: ["common weakness enumeration", "enumeration des faiblesses communes"] },
+            { code: "CAPEC", chap: "Chap. 1", full: "Common Attack Pattern Enumeration and Classification", fr: "Énumération et classification des patrons d'attaque", accept: ["common attack pattern enumeration and classification", "enumeration et classification des patrons d attaque"] },
+            { code: "CVSS", chap: "Chap. 1", full: "Common Vulnerability Scoring System", fr: "Système commun d'évaluation des vulnérabilités", accept: ["common vulnerability scoring system", "systeme commun d evaluation des vulnerabilites"] },
+            { code: "SCADA", chap: "Chap. 1", full: "Supervisory Control and Data Acquisition", fr: "Télésurveillance et acquisition de données", accept: ["supervisory control and data acquisition", "telesurveillance et acquisition de donnees"] },
+            { code: "SIC", chap: "Chap. 1", full: "Système d'Information Critique", fr: "Système d'Information Critique", accept: ["systeme d information critique", "critical information system"] },
+            { code: "SA", chap: "Chap. 1", full: "Système d'Acquisition", fr: "Système d'Acquisition", accept: ["systeme d acquisition", "acquisition system"] },
+            { code: "STAD", chap: "Chap. 1", full: "Système de Traitement Automatisé de Données", fr: "Système de Traitement Automatisé de Données", accept: ["systeme de traitement automatise de donnees"] },
+            { code: "XSS", chap: "Chap. 2", full: "Cross-Site Scripting", fr: "Script intersites", accept: ["cross site scripting", "cross-site scripting", "script intersites"] },
+            { code: "WAF", chap: "Chap. 2", full: "Web Application Firewall", fr: "Pare-feu applicatif web", accept: ["web application firewall", "pare feu applicatif web"] },
+            { code: "SQLi", chap: "Chap. 2", full: "SQL Injection", fr: "Injection SQL", accept: ["sql injection", "injection sql"] },
+            { code: "DOM", chap: "Chap. 2", full: "Document Object Model", fr: "Modèle objet de document", accept: ["document object model", "modele objet de document"] },
+            { code: "CSRF", chap: "Chap. 3", full: "Cross-Site Request Forgery", fr: "Falsification de requête intersites", accept: ["cross site request forgery", "cross-site request forgery", "falsification de requete intersites"] },
+            { code: "VGAS", chap: "Chap. 3", full: "Violations de Gestion d'Authentification et de Session", fr: "Violations de Gestion d'Authentification et de Session", accept: ["violations de gestion d authentification et de session"] },
+            { code: "XXE", chap: "Chap. 4", full: "XML External Entity", fr: "Entité externe XML", accept: ["xml external entity", "entite externe xml"] },
+            { code: "DTD", chap: "Chap. 4", full: "Document Type Definition", fr: "Définition de type de document", accept: ["document type definition", "definition de type de document"] },
+            { code: "SAML", chap: "Chap. 4", full: "Security Assertion Markup Language", fr: "Langage de balisage d'assertion de sécurité", accept: ["security assertion markup language"] },
+            { code: "SAST", chap: "Chap. 5", full: "Static Application Security Testing", fr: "Test de sécurité statique des applications", accept: ["static application security testing", "analyse statique"] },
+            { code: "DAST", chap: "Chap. 5", full: "Dynamic Application Security Testing", fr: "Test de sécurité dynamique des applications", accept: ["dynamic application security testing", "analyse dynamique"] },
+            { code: "DICT", chap: "Chap. 6", full: "Disponibilité, Intégrité, Confidentialité, Traçabilité", fr: "Disponibilité, Intégrité, Confidentialité, Traçabilité", accept: ["disponibilite integrite confidentialite tracabilite"] },
+            { code: "CIA", chap: "Chap. 6", full: "Confidentiality, Integrity, Availability", fr: "Confidentialité, Intégrité, Disponibilité", accept: ["confidentiality integrity availability", "confidentialite integrite disponibilite"] }
+        ];
+
         function normalizePhrase(str) {
             return String(str || "")
                 .normalize("NFD")
@@ -193,28 +219,20 @@
                 .trim();
         }
 
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
         const CORE_QUESTIONS = [
             { id: 1, c: 0, type: "text", tag: "Acronyme", q: "Quel acronyme désigne la base publique de vulnérabilités identifiées par MITRE ?", accept: ["cve"], ref: "Chap. 1, p. 87-89", exp: "CVE (Common Vulnerabilities and Exposures) identifie chaque vulnérabilité connue par un code normalisé." },
-            { id: 2, c: 0, type: "text", tag: "Acronyme", q: "Quel acronyme désigne la taxonomie des faiblesses logicielles en amont du code ?", accept: ["cwe"], ref: "Chap. 1, p. 89-92", exp: "CWE (Common Weakness Enumeration) regroupe les défauts de conception ou d'implémentation à l'origine de plusieurs CVE." },
+            { id: 2, c: 0, type: "text", tag: "Acronyme", q: "Quel acronyme désigne la taxonomie des faiblesses logicielles en amont du code ?", accept: ["cwe"], ref: "Chap. 1, p. 89-92", exp: "CWE (Common Weakness Enumeration) regroupe les défauts de conception ou d'implémentation à l'origine de CVE." },
             { id: 3, c: 0, type: "qcu", tag: "SIC & SA", q: "Quelle distinction sépare un système d'information critique (SIC) d'un système d'acquisition (SA) ?", opts: ["Le SIC traite et orchestre les données métier/contrôle ; le SA collecte les mesures physiques.", "Le SIC remplace les automates industriels ; le SA gère l'authentification SSO.", "Le SIC ne fonctionne que hors ligne ; le SA audite les journaux DNS.", "Le SIC chiffre les disques ; le SA compile les requêtes SQL."], ans: 0, ref: "Chap. 1, p. 30-35", exp: "Le système d'acquisition (SA) capte l'état physique et alimente supervision/contrôle et SIC." },
-            { id: 4, c: 0, type: "order", tag: "Disclosure", q: "Ordonnez ces étapes d'une divulgation coordonnée (du début à la fin) :", items: ["Détection et vérification de la faille", "Notification privée à l'éditeur", "Développement et test du correctif", "Publication coordonnée de l'avis"], ref: "Chap. 1, p. 96-97", exp: "La divulgation coordonnée réduit la fenêtre d'exposition zero-day avant l'annonce publique." },
+            { id: 4, c: 0, type: "order", tag: "Disclosure", q: "Ordonnez ces étapes d'une divulgation coordonnée (du début à la fin) :", items: ["Détection et vérification de la faille", "Notification privée à l'éditeur", "Développement et test du correctif", "Publication coordonnée de l'avis"], ref: "Chap. 1, p. 96-97", exp: "La divulgation coordonnée réduit la fenêtre d'exposition zero-day en laissant l'éditeur préparer un correctif." },
             { id: 5, c: 1, type: "qcu", tag: "Sink XSS", q: "Pourquoi l'identification d'un sink est-elle centrale lors d'un audit XSS ?", opts: ["C'est le point de sortie vers le DOM ou la réponse où l'encodage contextuel doit s'appliquer.", "C'est le module qui génère le sel des cookies de session.", "C'est le pare-feu réseau qui bloque ICMP.", "C'est le schéma XSD qui valide SAML."], ans: 0, ref: "Chap. 2, p. 10-12", exp: "Un sink (echo, innerHTML, document.write) fixe le contexte d'interprétation." },
             { id: 6, c: 1, type: "qcu", tag: "Blind SQLi", q: "Comment distinguer une SQLi aveugle booléenne d'une SQLi aveugle temporelle ?", opts: ["La première s'appuie sur des écarts de réponse/état ; la seconde sur des délais mesurés.", "La première exige l'affichage complet des tables ; la seconde désactive le parseur SQL.", "La première ne cible que PostgreSQL ; la seconde cible les cookies.", "La première utilise XPath ; la seconde remplace SELECT par DROP."], ans: 0, ref: "Chap. 2, p. 17-18", exp: "Sans message d'erreur, l'inférence repose sur des conditions vraies/fausses ou sur la temporisation." },
             { id: 7, c: 1, type: "qcm", tag: "Requêtes préparées", q: "Quels bénéfices apportent les requêtes préparées face aux injections SQL ?", opts: ["Séparation de la structure et des paramètres", "Neutralisation des ruptures de chaîne", "Réutilisation côté pilote", "Suppression des contrôles d'autorisation"], ans: [0, 1, 2], ref: "Chap. 2, p. 19", exp: "Les requêtes préparées empêchent l'entrée de modifier l'AST SQL, sans remplacer les contrôles d'accès." },
-            { id: 8, c: 2, type: "qcu", tag: "CSRF", q: "Quelle limite conserve un jeton anti-CSRF mal lié à la session utilisateur ?", opts: ["Un jeton statique ou non vérifié n'empêche pas la forge de requêtes.", "Un jeton lié à la session force l'envoi sur HTTP en clair.", "Un jeton désactive la politique d'origine du navigateur.", "Un jeton remplace l'authentification multi-facteurs."], ans: 0, ref: "Chap. 3, p. 8-9", exp: "Le Synchronizer Token doit être imprévisible, lié à la session active et vérifié côté serveur." },
+            { id: 8, c: 2, type: "qcu", tag: "CSRF", q: "Quelle limite conserve un jeton anti-CSRF mal lié à la session utilisateur ?", opts: ["Un jeton statique ou non vérifié n'empêche pas la forge de requêtes.", "Un jeton lié à la session force l'envoi sur HTTP en clair.", "Un jeton désactive la politique d'origine du navigateur.", "Un jeton remplace l'authentification multi-facteurs."], ans: 0, ref: "Chap. 3, p. 8-9", exp: "Le Synchronizer Token doit être imprévisible, associé à la session active et vérifié côté serveur." },
             { id: 9, c: 2, type: "text", tag: "Cookie", q: "Quel attribut de cookie limite l'accès depuis JavaScript (document.cookie) ?", accept: ["httponly"], ref: "Chap. 3, p. 17", exp: "HttpOnly réduit l'exposition du cookie de session face à une XSS." },
-            { id: 10, c: 3, type: "qcu", tag: "Out-of-Band XXE", q: "Quel rôle joue le canal hors-bande dans une attaque Blind XXE ?", opts: ["Exfiltrer le contenu lu vers un serveur contrôlé lorsque la réponse est muette.", "Chiffrer la DTD locale avec une clé symétrique.", "Forcer l'ignorance de l'en-tête Content-Type.", "Compresser l'arbre DOM avant validation."], ans: 0, ref: "Chap. 4, p. 12-14", exp: "En Blind XXE, une entité paramètre et une DTD externe permettent un appel sortant observable." },
+            { id: 10, c: 3, type: "qcu", tag: "Out-of-Band XXE", q: "Quel rôle joue le canal hors-bande dans une attaque Blind XXE ?", opts: ["Exfiltrer le contenu lu vers un serveur contrôlé lorsque la réponse est muette.", "Chiffrer la DTD locale avec une clé symétrique.", "Forcer l'ignorance de l'en-tête Content-Type.", "Compresser l'arbre DOM avant validation."], ans: 0, ref: "Chap. 4, p. 12-14", exp: "En Blind XXE, une entité paramètre et une DTD externe permettent d'exfiltrer via un canal sortant." },
             { id: 11, c: 3, type: "qcm", tag: "Durcissement XML", q: "Quelles mesures réduisent fortement la surface d'attaque XXE ?", opts: ["Désactivation des DTD dans le parseur", "Désactivation des entités externes", "Limitation de taille/profondeur", "Autorisation des entités SYSTEM locales"], ans: [0, 1, 2], ref: "Chap. 4, p. 14", exp: "Désactiver les DTD et l'accès aux ressources externes reste la défense la plus fiable." },
             { id: 12, c: 4, type: "qcu", tag: "SAST / DAST", q: "Quelle complémentarité résume le couple SAST / DAST ?", opts: ["SAST analyse le code sans exécution ; DAST observe le comportement réel et la configuration.", "SAST remplace les tests unitaires ; DAST corrige les requêtes SQL.", "SAST ne couvre que le réseau ; DAST lit les Dockerfiles.", "SAST calcule le CVSS ; DAST rédige le RGPD."], ans: 0, ref: "Chap. 5, p. 3-5", exp: "SAST couvre des branches peu atteintes ; DAST teste l'application en fonctionnement." },
-            { id: 13, c: 4, type: "order", tag: "Pentest", q: "Placez dans l'ordre ces phases d'audit offensif encadré :", items: ["Cadrage et autorisation", "Reconnaissance et cartographie", "Détection et exploitation contrôlée", "Restitution et nettoyage"], ref: "Chap. 5, p. 6-9", exp: "Le cadrage précède la collecte et la validation, puis la restitution inclut le nettoyage des traces." },
+            { id: 13, c: 4, type: "order", tag: "Pentest", q: "Placez dans l'ordre ces phases d'audit offensif encadré :", items: ["Cadrage et autorisation", "Reconnaissance et cartographie", "Détection et exploitation contrôlée", "Restitution et nettoyage"], ref: "Chap. 5, p. 6-9", exp: "Le cadrage précède la collecte et l'exploitation contrôlée, puis la restitution inclut le nettoyage." },
             { id: 14, c: 5, type: "text", tag: "Référentiel", q: "Quel cadre d'analyse de risques est promu par l'ANSSI en France (2 mots) ?", accept: ["ebios rm", "ebios-rm"], ref: "Chap. 6, p. 5-6", exp: "EBIOS Risk Manager structure l'appréciation des risques et le traitement du risque résiduel." },
             { id: 15, c: 5, type: "qcu", tag: "Risque brut / résiduel", q: "Quelle différence oppose risque brut et risque résiduel ?", opts: ["Avant mesures vs après mise en œuvre des mesures.", "Après mesures vs après transfert assurantiel.", "Vraisemblance initiale vs gravité pondérée.", "Périmètre interne vs périmètre externe."], ans: 0, ref: "Chap. 6, p. 4 & 13", exp: "Le risque résiduel mesure ce qui subsiste après traitement et doit être accepté." }
         ];
@@ -222,100 +240,46 @@
         const CHAPTER_ANGLES = [
             [
                 { tag: "Zero-day", q: "Qu'est-ce qui caractérise une vulnérabilité zero-day ?", opts: ["Elle est exploitable avant publication d'un correctif officiel.", "Son score CVSS est toujours inférieur à 2,0.", "Elle n'affecte que les protocoles UDP sans état.", "Elle nécessite l'accès physique au poste client."], ans: 0, ref: "Chap. 1, p. 6", exp: "Zero-day = absence de patch connu au moment de l'exploitation." },
-                { tag: "Code pénal", q: "Quel principe encadre l'article 323-1 du Code pénal ?", opts: ["La répression de l'accès ou du maintien frauduleux dans un STAD.", "L'autorisation implicite des scans de ports externes.", "L'immunité des audits sans ordre de mission.", "La dépénalisation des altérations sans préjudice."], ans: 0, ref: "Chap. 1, p. 50", exp: "L'accès ou le maintien frauduleux est punissable, avec circonstances aggravantes." },
+                { tag: "Code pénal", q: "Quel principe encadre l'article 323-1 du Code pénal ?", opts: ["La répression de l'accès ou du maintien frauduleux dans un STAD.", "L'autorisation implicite des scans de ports externes.", "L'immunité des audits sans ordre de mission.", "La dépénalisation des altérations sans préjudice."], ans: 0, ref: "Chap. 1, p. 50", exp: "L'accès ou le maintien frauduleux est punissable, avec aggravation selon l'impact." },
                 { tag: "ARP spoofing", q: "Quel mécanisme est falsifié lors d'un ARP spoofing ?", opts: ["La correspondance IP/MAC dans le cache ARP local.", "La signature DNSSEC des zones racines.", "Les certificats X.509 de l'autorité racine.", "Les tables BGP inter-AS."], ans: 0, ref: "Chap. 1, p. 70-71", exp: "L'empoisonnement du cache ARP détourne le trafic L2 sur un réseau local." },
-                { tag: "Smurf", q: "Quel principe caractérise une attaque Smurf ?", opts: ["Amplification broadcast avec usurpation d'IP source.", "Épuisement des sessions TLS par renégociation.", "Injection d'entités externes dans un flux SOAP.", "Désynchronisation de cookies SameSite."], ans: 0, ref: "Chap. 1, p. 75", exp: "L'usurpation d'IP dirige les réponses amplifiées vers la cible." },
-                { tag: "CAPEC", q: "À quoi sert le référentiel CAPEC ?", opts: ["Décrire les patrons et scénarios d'attaque récurrents.", "Attribuer un identifiant aux correctifs Linux.", "Calculer le coût d'assurance cyber.", "Remplacer les journaux d'audit système."], ans: 0, ref: "Chap. 1, p. 92-94", exp: "CAPEC relie les faiblesses (CWE) aux modes opératoires observables." },
-                { tag: "CVSS", q: "Quel groupe CVSS adapte la note au contexte propre de l'organisation ?", opts: ["Le groupe environnemental (Environmental).", "Le groupe lexical (Lexical).", "Le groupe binaire (Binary).", "Le groupe passif (Passive)."], ans: 0, ref: "Chap. 1, p. 89", exp: "Le score environnemental pondère l'impact selon les contrôles actifs." },
-                { tag: "SCADA", q: "Quel est le rôle principal d'un système SCADA ?", opts: ["Superviser et contrôler des procédés à distance.", "Gérer la paie et la comptabilité générale.", "Compiler les dépôts Git d'une équipe.", "Fournir un annuaire LDAP grand public."], ans: 0, ref: "Chap. 1, p. 30-35", exp: "SCADA assure télésurveillance et télécommande industrielle." },
-                { tag: "Non-répudiation", q: "Que garantit la non-répudiation dans un échange ?", opts: ["L'impossibilité de nier l'émission ou la réception prouvée.", "La confidentialité absolue face au stockage local.", "La compression automatique des trames.", "L'anonymat complet de l'émetteur."], ans: 0, ref: "Chap. 1, p. 16", exp: "La preuve cryptographique et la journalisation soutiennent la non-répudiation." },
-                { tag: "Sniffing", q: "Quelle limite rencontre un sniffer passif face à HTTPS ?", opts: ["Il ne lit pas la charge utile chiffrée sans clés.", "Il bloque automatiquement les requêtes POST.", "Il réécrit les en-têtes TCP en transit.", "Il remplace le routage IP."], ans: 0, ref: "Chap. 1, p. 62", exp: "Le chiffrement de transport empêche la lecture en clair." },
-                { tag: "Forensics", q: "Quelle source est la plus déterminante en investigation numérique ?", opts: ["Les journaux corrélés et horodatés des systèmes.", "Les suppositions sans artefacts persistants.", "La purge préventive des fichiers temporaires.", "L'arrêt sans capture mémoire."], ans: 0, ref: "Chap. 1, p. 51", exp: "La chronologie repose sur des traces intègres." }
+                { tag: "Smurf", q: "Quel principe caractérise une attaque Smurf ?", opts: ["Amplification broadcast avec usurpation d'IP source.", "Épuisement des sessions TLS par renégociation.", "Injection d'entités externes dans un flux SOAP.", "Désynchronisation de cookies SameSite."], ans: 0, ref: "Chap. 1, p. 75", exp: "L'usurpation de l'adresse victime dirige les réponses amplifiées vers la cible." },
+                { tag: "CVSS", q: "Quel groupe CVSS adapte la note au contexte propre de l'organisation ?", opts: ["Le groupe environnemental (Environmental).", "Le groupe lexical (Lexical).", "Le groupe binaire (Binary).", "Le groupe passif (Passive)."], ans: 0, ref: "Chap. 1, p. 89", exp: "Le score environnemental pondère l'impact selon les contrôles et actifs présents." }
             ],
             [
-                { tag: "Stored XSS", q: "Pourquoi le XSS persistant est-il plus critique que le XSS réfléchi ?", opts: ["Il touche tout visiteur consultant la ressource stockée.", "Il s'exécute uniquement dans le SGBD.", "Il contourne l'obligation d'authentification.", "Il supprime le besoin de navigateur."], ans: 0, ref: "Chap. 2, p. 8-9", exp: "La charge utile survit côté serveur sans ciblage individuel." },
-                { tag: "Liste noire", q: "Pourquoi filtrer uniquement '<script>' échoue-t-il contre le XSS ?", opts: ["D'autres balises, événements et encodages exécutent du JS.", "Le navigateur ignore les attributs HTML.", "Les entités HTML sont interdites en UTF-8.", "La balise script est obligatoire pour l'injection."], ans: 0, ref: "Chap. 2, p. 10", exp: "L'encodage contextuel en sortie remplace les listes noires." },
-                { tag: "Scanners XSS", q: "Pourquoi un scanner DAST rate-t-il souvent un XSS stocké ?", opts: ["Le rendu peut survenir sur une autre vue ou un autre rôle.", "Les scanners n'envoient jamais de chaînes.", "Le stockage désactive l'exécution JS.", "Les formulaires POST sont exclus."], ans: 0, ref: "Chap. 2, p. 11", exp: "La corrélation différée dépasse souvent l'exploration automatique." },
-                { tag: "DOM XSS", q: "Qu'est-ce qui caractérise une faille DOM XSS ?", opts: ["Le flux source → sink reste côté client dans le DOM.", "La requête SQL est exécutée sans paramètres.", "Le cookie perd l'attribut Path.", "Le certificat TLS est auto-signé."], ans: 0, ref: "Chap. 2, p. 7-11", exp: "Des API comme location.hash alimentant innerHTML créent une exécution locale." },
-                { tag: "Auth SQLi", q: "Quel effet produit une rupture de chaîne suivie de 'OR 1=1' dans un filtre ?", opts: ["Elle modifie la logique booléenne de la clause WHERE.", "Elle chiffre les colonnes de la table.", "Elle force l'usage de requêtes préparées.", "Elle ferme le port TCP 3306."], ans: 0, ref: "Chap. 2, p. 15-16", exp: "Sans paramétrage, l'entrée change la structure syntaxique." },
-                { tag: "UNION SQLi", q: "Quelle contrainte technique encadre l'extraction via UNION SELECT ?", opts: ["La compatibilité du nombre et du type des colonnes.", "La désactivation du moteur de stockage.", "L'absence de clé primaire.", "L'usage exclusif de requêtes DELETE."], ans: 0, ref: "Chap. 2, p. 16-17", exp: "L'union exige un schéma projeté cohérent." },
-                { tag: "Blind temporel", q: "Quand recourt-on à une inférence temporelle en SQLi ?", opts: ["Quand ni erreur ni différence visible n'apparaît.", "Quand la base renvoie le dump complet.", "Quand le WAF bloque tout trafic HTTP.", "Quand l'authentification est MFA."], ans: 0, ref: "Chap. 2, p. 17-18", exp: "La latence induite révèle la vérité d'une condition." },
-                { tag: "SQLmap", q: "Quel rôle joue SQLmap par rapport à un simple scanner passif ?", opts: ["Automatiser la détection et l'exploitation de SQLi.", "Auditer les licences open source.", "Générer des certificats clients.", "Surveiller la charge CPU."], ans: 0, ref: "Chap. 2, p. 19-20", exp: "Teste et exploite différents vecteurs d'injection sous contrôle." },
-                { tag: "Échappement", q: "Pourquoi l'encodage doit-il être contextuel (HTML, attribut, JS) ?", opts: ["Chaque contexte possède ses propres métacaractères.", "L'encodage HTML suffit pour tout script.", "Le contexte JS ignore les guillemets.", "La base réencode automatiquement."], ans: 0, ref: "Chap. 2, p. 10-12", exp: "Un échappement inadapté laisse subsister des vecteurs." },
-                { tag: "Source / Sink", q: "Quel couple modélise le flux vulnérable en analyse statique ?", opts: ["Une source non fiable vers un sink sans assainissement.", "Un index SQL vers une vue matérialisée.", "Un en-tête TLS vers un socket UDP.", "Un cron vers un pare-feu."], ans: 0, ref: "Chap. 2, p. 11", exp: "La taint analysis suit la propagation des entrées." }
+                { tag: "Stored XSS", q: "Pourquoi le XSS persistant est-il plus critique que le XSS réfléchi ?", opts: ["Il touche tout visiteur consultant la ressource stockée.", "Il s'exécute uniquement dans le SGBD.", "Il contourne l'obligation d'authentification.", "Il supprime le besoin de navigateur."], ans: 0, ref: "Chap. 2, p. 8-9", exp: "La charge utile survit côté serveur et se déclenche sans ciblage individuel." },
+                { tag: "Liste noire", q: "Pourquoi filtrer uniquement '<script>' échoue-t-il contre le XSS ?", opts: ["D'autres balises, événements et encodages exécutent du JS.", "Le navigateur ignore les attributs HTML.", "Les entités HTML sont interdites en UTF-8.", "La balise script est obligatoire pour l'injection."], ans: 0, ref: "Chap. 2, p. 10", exp: "L'encodage contextuel en sortie remplace avantageusement les listes noires." },
+                { tag: "DOM XSS", q: "Qu'est-ce qui caractérise une faille DOM XSS ?", opts: ["Le flux source -> sink reste côté client dans le DOM.", "La requête SQL est exécutée sans paramètres.", "Le cookie perd l'attribut Path.", "Le certificat TLS est auto-signé."], ans: 0, ref: "Chap. 2, p. 7-11", exp: "Des API comme location.hash alimentant innerHTML créent une exécution locale." },
+                { tag: "UNION SQLi", q: "Quelle contrainte technique encadre l'extraction via UNION SELECT ?", opts: ["La compatibilité du nombre et du type des colonnes.", "La désactivation du moteur de stockage.", "L'absence de clé primaire.", "L'usage exclusif de requêtes DELETE."], ans: 0, ref: "Chap. 2, p. 16-17", exp: "L'union exige un schéma projeté cohérent avec la requête d'origine." },
+                { tag: "Échappement", q: "Pourquoi l'encodage doit-il être contextuel (HTML, attribut, JS) ?", opts: ["Chaque contexte possède ses propres métacaractères.", "L'encodage HTML suffit pour tout script.", "Le contexte JS ignore les guillemets.", "La base réencode automatiquement."], ans: 0, ref: "Chap. 2, p. 10-12", exp: "Un échappement inadapté au contexte laisse subsister des vecteurs d'exécution." }
             ],
             [
-                { tag: "Mécanisme CSRF", q: "Quelle confiance est détournée dans une attaque CSRF ?", opts: ["Celle du serveur envers les identifiants joints automatiquement.", "Celle du SGBD envers les vues SQL.", "Celle du DNS envers les zones privées.", "Celle du BIOS envers l'USB."], ans: 0, ref: "Chap. 3, p. 5", exp: "Le navigateur joint cookies/auth à une requête tierce." },
-                { tag: "POST seul", q: "Pourquoi exiger POST ne suffit-il pas contre le CSRF ?", opts: ["Un formulaire tiers peut auto-soumettre du POST.", "POST n'envoie jamais les cookies.", "GET est interdit par HTTP.", "POST désactive la session."], ans: 0, ref: "Chap. 3, p. 8", exp: "La méthode seule ne prouve pas l'intention légitime." },
-                { tag: "Jeton en GET", q: "Quel risque crée un jeton anti-CSRF dans une URL GET ?", opts: ["Exposition via historique, logs et en-tête Referer.", "Impossibilité de charger la page.", "Chiffrement désactivé sur TLS.", "Expiration immédiate du cookie."], ans: 0, ref: "Chap. 3, p. 9 & 13", exp: "Les paramètres d'URL fuient plus facilement." },
-                { tag: "Salage", q: "Quel problème résout le salage d'un mot de passe haché ?", opts: ["Neutraliser les tables arc-en-ciel et homonymies d'empreintes.", "Rendre le hachage réversible par l'admin.", "Remplacer le protocole HTTPS.", "Réduire la longueur du mot de passe."], ans: 0, ref: "Chap. 3, p. 15", exp: "Un sel aléatoire unique empêche les précalculs mutualisés." },
-                { tag: "Chiffrement vs hash", q: "Quand un chiffrement réversible de mot de passe est-il envisagé ?", opts: ["Uniquement si le système doit rejouer le secret en clair.", "Systématiquement pour tout compte web.", "Pour remplacer le contrôle d'accès.", "Pour accélérer la connexion."], ans: 0, ref: "Chap. 3, p. 15", exp: "Le hachage lent salé reste la norme." },
-                { tag: "Fixation session", q: "Quelle mesure limite la fixation de session ?", opts: ["Régénérer l'identifiant après authentification.", "Réutiliser l'ID anonyme initial.", "Publier l'ID dans les logs d'accès.", "Désactiver l'expiration."], ans: 0, ref: "Chap. 3, p. 15-16", exp: "Changer l'ID invalide un jeton pré-positionné." },
-                { tag: "Attribut Secure", q: "Quel effet produit l'attribut Secure sur un cookie ?", opts: ["Interdire sa transmission hors canal chiffré.", "Bloquer sa lecture par le serveur.", "Effacer le cookie à chaque clic.", "Autoriser l'accès cross-origin."], ans: 0, ref: "Chap. 3, p. 17", exp: "Protège le transport contre l'interception." },
-                { tag: "Ré-authentification", q: "Quelle action critique justifie une ré-authentification ?", opts: ["Modification d'adresse e-mail ou de mot de passe.", "Consultation du catalogue public.", "Changement de langue d'affichage.", "Ouverture de la page d'accueil."], ans: 0, ref: "Chap. 3, p. 10 & 15", exp: "Confirme le secret sur action sensible." },
-                { tag: "Détection CSRF", q: "Pourquoi l'audit manuel complète-t-il les scanners sur CSRF ?", opts: ["La détection automatique reste limitée sur la logique métier.", "Les scanners ne lisent pas les réponses HTTP.", "CSRF n'existe pas sur les SPA.", "Les en-têtes sont chiffrés."], ans: 0, ref: "Chap. 3, p. 9", exp: "Vérifier quelles actions changent d'état demande une analyse." },
-                { tag: "ID en URL", q: "Pourquoi éviter l'identifiant de session dans l'URL ?", opts: ["Risque de capture par partage de lien et Referer.", "Interdiction syntaxique RFC.", "Perte de compatibilité TLS.", "Blocage par les proxys."], ans: 0, ref: "Chap. 3, p. 13-14", exp: "Les cookies dédiés offrent un meilleur cadrage." }
+                { tag: "Mécanisme CSRF", q: "Quelle confiance est détournée dans une attaque CSRF ?", opts: ["Celle du serveur envers les identifiants joints automatiquement.", "Celle du SGBD envers les vues SQL.", "Celle du DNS envers les zones privées.", "Celle du BIOS envers l'USB."], ans: 0, ref: "Chap. 3, p. 5", exp: "Le navigateur joint cookies/auth de la cible à une requête déclenchée depuis un tiers." },
+                { tag: "Jeton en GET", q: "Quel risque crée un jeton anti-CSRF dans une URL GET ?", opts: ["Exposition via historique, logs et en-tête Referer.", "Impossibilité de charger la page.", "Chiffrement désactivé sur TLS.", "Expiration immédiate du cookie."], ans: 0, ref: "Chap. 3, p. 9 & 13", exp: "Les paramètres d'URL fuient plus facilement que les champs corps ou en-têtes." },
+                { tag: "Salage", q: "Quel problème résout le salage d'un mot de passe haché ?", opts: ["Neutraliser les tables arc-en-ciel et homonymies d'empreintes.", "Rendre le hachage réversible par l'admin.", "Remplacer le protocole HTTPS.", "Réduire la longueur du mot de passe."], ans: 0, ref: "Chap. 3, p. 15", exp: "Un sel aléatoire unique par utilisateur empêche les précalculs mutualisés." },
+                { tag: "Fixation session", q: "Quelle mesure limite la fixation de session ?", opts: ["Régénérer l'identifiant après authentification.", "Réutiliser l'ID anonyme initial.", "Publier l'ID dans les logs d'accès.", "Désactiver l'expiration."], ans: 0, ref: "Chap. 3, p. 15-16", exp: "Changer l'ID au changement de privilège invalide un jeton pré-positionné." },
+                { tag: "Attribut Secure", q: "Quel effet produit l'attribut Secure sur un cookie ?", opts: ["Interdire sa transmission hors canal chiffré.", "Bloquer sa lecture par le serveur.", "Effacer le cookie à chaque clic.", "Autoriser l'accès cross-origin."], ans: 0, ref: "Chap. 3, p. 17", exp: "Secure protège le transport contre l'interception sur liaison non chiffrée." }
             ],
             [
-                { tag: "Prérequis XXE", q: "Quelle condition rend une application vulnérable aux XXE ?", opts: ["Un parseur acceptant des DTD et résolvant des entités externes.", "L'absence d'index sur la base SQL.", "L'usage de JSON sans schéma.", "La compression GZIP activée."], ans: 0, ref: "Chap. 4, p. 9", exp: "Sans résolution d'entités externes, l'injection n'accède pas aux ressources." },
-                { tag: "Protocole SAML", q: "Pourquoi SAML est-il concerné par les enjeux XXE ?", opts: ["Il repose sur des assertions XML échangées pour l'SSO.", "Il remplace le routage IP.", "Il compile du bytecode Java.", "Il chiffre les disques locaux."], ans: 0, ref: "Chap. 4, p. 8-9", exp: "Le traitement d'assertions XML non durcies expose à des failles." },
-                { tag: "Billion laughs", q: "Quel mécanisme provoque l'attaque Billion Laughs ?", opts: ["L'expansion exponentielle d'entités internes imbriquées.", "L'inondation SYN sur le port 443.", "La collision MD5 sur un jeton.", "Le contournement du pare-feu ARP."], ans: 0, ref: "Chap. 4, p. 11", exp: "Consommation mémoire/CPU massive lors du développement." },
-                { tag: "Quadratic blowup", q: "En quoi Quadratic Blowup diffère-t-il de Billion Laughs ?", opts: ["Il répète une entité volumineuse sans imbrication profonde.", "Il exfiltre /etc/shadow par DNS.", "Il modifie le schéma SQL.", "Il exige un accès SSH."], ans: 0, ref: "Chap. 4, p. 11", exp: "Contourne certains garde-fous de profondeur." },
-                { tag: "Entité paramètre", q: "À quoi sert une entité paramètre (%nom;) en DTD ?", opts: ["Composer ou déclencher des résolutions au sein de la DTD.", "Remplacer les balises HTML body.", "Signer un certificat TLS.", "Indexer une table."], ans: 0, ref: "Chap. 4, p. 6-7", exp: "Syntaxe propre aux déclarations de DTD." },
-                { tag: "DTD externe", q: "Pourquoi recourir à une DTD externe en Blind XXE ?", opts: ["Certaines références d'entités sont interdites en interne.", "La DTD interne est ignorée par HTTP.", "Le parseur refuse tout DOCTYPE local.", "L'encodage UTF-8 l'exige."], ans: 0, ref: "Chap. 4, p. 13", exp: "La grammaire XML limite l'imbrication interne." },
-                { tag: "standalone", q: "Que signifie standalone=\"no\" dans un prologue XML ?", opts: ["Le document peut dépendre de déclarations externes.", "Le parseur doit ignorer les erreurs.", "Le flux est chiffré de bout en bout.", "Aucune DTD n'est autorisée."], ans: 0, ref: "Chap. 4, p. 4", exp: "Indique des dépendances potentielles hors document." },
-                { tag: "Limites filtres", q: "Pourquoi une liste noire de mots-clés est-elle fragile face aux XXE ?", opts: ["Encodages, schémas alternatifs et variantes contournent le filtre.", "XML interdit les commentaires.", "Les parseurs ignorent SYSTEM.", "La validation est inutile."], ans: 0, ref: "Chap. 4, p. 14", exp: "Désactiver les DTD reste la mesure structurelle." },
-                { tag: "SOAP / XML-RPC", q: "Quel risque commun touche SOAP et XML-RPC mal configurés ?", opts: ["Parsing XML permissif menant à XXE ou DoS.", "Absence de contrôle d'intégrité TCP.", "Fuite systématique des clés TPM.", "Corruption du MBR."], ans: 0, ref: "Chap. 4, p. 3 & 9", exp: "Durcir la fabrique XML sur tous les endpoints." },
-                { tag: "SSRF lié", q: "Quel rebond réseau peut accompagner une résolution d'entité externe ?", opts: ["L'interrogation de services internes joignables par le serveur.", "La mise à jour du microcode BIOS.", "La révocation des baux DHCP.", "La défragmentation NTFS."], ans: 0, ref: "Chap. 4, p. 9-14", exp: "Le serveur agit comme relais interne." }
+                { tag: "Prérequis XXE", q: "Quelle condition rend une application vulnérable aux XXE ?", opts: ["Un parseur acceptant des DTD et résolvant des entités externes.", "L'absence d'index sur la base SQL.", "L'usage de JSON sans schéma.", "La compression GZIP activée."], ans: 0, ref: "Chap. 4, p. 9", exp: "Sans résolution d'entités externes ni DTD actives, l'injection XML n'accède pas aux ressources." },
+                { tag: "Billion laughs", q: "Quel mécanisme provoque l'attaque Billion Laughs ?", opts: ["L'expansion exponentielle d'entités internes imbriquées.", "L'inondation SYN sur le port 443.", "La collision MD5 sur un jeton.", "Le contournement du pare-feu ARP."], ans: 0, ref: "Chap. 4, p. 11", exp: "Une faible charge XML génère un volume mémoire/CPU massif." },
+                { tag: "Entité paramètre", q: "À quoi sert une entité paramètre (%nom;) en DTD ?", opts: ["Composer ou déclencher des résolutions au sein de la DTD.", "Remplacer les balises HTML body.", "Signer un certificat TLS.", "Indexer une table."], ans: 0, ref: "Chap. 4, p. 6-7", exp: "La syntaxe en '%' est propre aux déclarations de DTD." },
+                { tag: "DTD externe", q: "Pourquoi recourir à une DTD externe en Blind XXE ?", opts: ["Certaines références d'entités sont interdites en interne.", "La DTD interne est ignorée par HTTP.", "Le parseur refuse tout DOCTYPE local.", "L'encodage UTF-8 l'exige."], ans: 0, ref: "Chap. 4, p. 13", exp: "La grammaire XML limite l'imbrication de références dans le sous-ensemble interne." },
+                { tag: "SSRF lié", q: "Quel rebond réseau peut accompagner une résolution d'entité externe ?", opts: ["L'interrogation de services internes joignables par le serveur.", "La mise à jour du microcode BIOS.", "La révocation des baux DHCP.", "La défragmentation NTFS."], ans: 0, ref: "Chap. 4, p. 9-14", exp: "Le serveur agit comme relais vers des ressources non exposées directement." }
             ],
             [
-                { tag: "Faux négatif", q: "Pourquoi un faux négatif est-il particulièrement trompeur en audit ?", opts: ["Il laisse croire à l'absence d'une faille pourtant réelle.", "Il ralentit la compilation du projet.", "Il bloque les connexions SSH.", "Il efface les sauvegardes."], ans: 0, ref: "Chap. 5, p. 5", exp: "Fausse la priorisation de la remédiation." },
-                { tag: "Crawler", q: "Quel est le rôle initial d'un crawler dans un scanner web ?", opts: ["Recenser pages, routes, formulaires et points d'entrée.", "Déchiffrer le trafic TLS.", "Appliquer les correctifs OS.", "Rédiger l'analyse d'impact."], ans: 0, ref: "Chap. 5, p. 10-11", exp: "Conditionne la couverture des tests." },
-                { tag: "Fuzzing", q: "Quel type de défaut le fuzzing révèle-t-il le plus naturellement ?", opts: ["Erreurs de parsing, bornes et plantages sur entrées atypiques.", "Mauvais alignement d'un modèle EBIOS RM.", "Absence de clause RGPD.", "Retard de renouvellement DNS."], ans: 0, ref: "Chap. 5, p. 5 & 12", exp: "Expose les robustesses insuffisantes." },
-                { tag: "Proxy intrusif", q: "Quel intérêt offre un proxy interceptant en test applicatif ?", opts: ["Inspecter et rejouer précisément chaque requête HTTP.", "Remplacer les tests unitaires.", "Chiffrer la base de données.", "Supprimer les sessions."], ans: 0, ref: "Chap. 5, p. 10-12", exp: "Valide des cas métier non automatisés." },
-                { tag: "Nettoyage", q: "Pourquoi la phase de nettoyage est-elle indispensable après un pentest ?", opts: ["Retirer comptes, fichiers ou configurations de test laissés en place.", "Masquer les vulnérabilités au RSSI.", "Réinitialiser les logs d'audit.", "Éviter la rédaction du rapport."], ans: 0, ref: "Chap. 5, p. 8-9", exp: "Restaure l'intégrité opérationnelle." },
-                { tag: "Boîte grise", q: "Quel avantage distingue l'audit en boîte grise ?", opts: ["Combiner contexte interne partiel et vérification réaliste.", "Ne fournir aucune information technique.", "Exclure toute authentification.", "Remplacer la revue de code."], ans: 0, ref: "Chap. 5, p. 3-6", exp: "Optimise le ciblage des zones sensibles." },
-                { tag: "Revue manuelle", q: "Quelle limite commune touche SAST et DAST sans expertise humaine ?", opts: ["L'interprétation de la logique métier et des droits d'accès.", "La détection des en-têtes HTTP.", "L'inventaire des dépendances.", "La mesure du temps de réponse."], ans: 0, ref: "Chap. 5, p. 4-11", exp: "Les règles génériques saisissent mal la logique métier." },
-                { tag: "Priorisation", q: "Comment exploiter conjointement alertes SAST et DAST ?", opts: ["Croiser preuves d'exploitabilité et chemins de code exposés.", "Conserver uniquement le plus long rapport.", "Ignorer les alertes moyennes.", "Supprimer les doublons au hasard."], ans: 0, ref: "Chap. 5, p. 5-11", exp: "Réduit le bruit et accélère la correction." },
-                { tag: "Cadrage", q: "Que doit fixer le cadrage avant tout test offensif ?", opts: ["Périmètre, fenêtres autorisées, règles d'arrêt et responsabilités.", "Le nom des attaquants potentiels.", "La suppression des alertes SOC.", "Le budget marketing."], ans: 0, ref: "Chap. 5, p. 6-7", exp: "Prévient les débordements techniques et juridiques." },
-                { tag: "Restitution", q: "Que doit contenir une restitution actionnable de vulnérabilité ?", opts: ["Preuve reproductible, impact contextualisé et remédiation vérifiable.", "Uniquement un score sans explication.", "Le dump complet des données clients.", "Une promesse de patch."], ans: 0, ref: "Chap. 5, p. 8-9", exp: "Facilite la correction et le contrôle post-correctif." }
+                { tag: "Faux négatif", q: "Pourquoi un faux négatif est-il particulièrement trompeur en audit ?", opts: ["Il laisse croire à l'absence d'une faille pourtant réelle.", "Il ralentit la compilation du projet.", "Il bloque les connexions SSH.", "Il efface les sauvegardes."], ans: 0, ref: "Chap. 5, p. 5", exp: "Un angle mort non signalé fausse la priorisation de la remédiation." },
+                { tag: "Crawler", q: "Quel est le rôle initial d'un crawler dans un scanner web ?", opts: ["Recenser pages, routes, formulaires et points d'entrée.", "Déchiffrer le trafic TLS.", "Appliquer les correctifs OS.", "Rédiger l'analyse d'impact."], ans: 0, ref: "Chap. 5, p. 10-11", exp: "La cartographie conditionne la couverture des tests d'injection." },
+                { tag: "Fuzzing", q: "Quel type de défaut le fuzzing révèle-t-il le plus naturellement ?", opts: ["Erreurs de parsing, bornes et plantages sur entrées atypiques.", "Mauvais alignement d'un modèle EBIOS RM.", "Absence de clause RGPD.", "Retard de renouvellement DNS."], ans: 0, ref: "Chap. 5, p. 5 & 12", exp: "L'injection massive d'entrées anormales expose les robustesses insuffisantes." },
+                { tag: "Proxy intrusif", q: "Quel intérêt offre un proxy interceptant en test applicatif ?", opts: ["Inspecter et rejouer précisément chaque requête HTTP.", "Remplacer les tests unitaires.", "Chiffrer la base de données.", "Supprimer les sessions."], ans: 0, ref: "Chap. 5, p. 10-12", exp: "Permet de valider des cas métier que l'automatisation n'atteint pas." },
+                { tag: "Nettoyage", q: "Pourquoi la phase de nettoyage est-elle indispensable après un pentest ?", opts: ["Retirer comptes, fichiers ou configurations de test laissés en place.", "Masquer les vulnérabilités au RSSI.", "Réinitialiser les logs d'audit.", "Éviter la rédaction du rapport."], ans: 0, ref: "Chap. 5, p. 8-9", exp: "Restaure l'intégrité opérationnelle et évite qu'une porte de test reste exploitable." }
             ],
             [
-                { tag: "DICT", q: "Que complète la traçabilité (T) dans le modèle DICT ?", opts: ["La capacité à imputer et reconstituer les actions.", "Le chiffrement symétrique des disques.", "La redondance électrique.", "La traduction des RFC."], ans: 0, ref: "Chap. 6, p. 3", exp: "DICT ajoute la preuve/traçabilité aux trois piliers CIA." },
-                { tag: "Échelle paire", q: "Pourquoi préférer une échelle paire (ex. 1-4) en cotation de risque ?", opts: ["Réduire le biais de refuge systématique au centre.", "Interdire les notes élevées.", "Simplifier l'export CSV.", "Éviter la multiplication."], ans: 0, ref: "Chap. 6, p. 6", exp: "Force une prise de position plus nette." },
-                { tag: "Options traitement", q: "Quelle option consiste à transférer l'impact financier d'un risque ?", opts: ["Le partage (ou transfert, ex. assurance).", "Le refus d'activité.", "La réduction technique.", "L'ignorance documentaire."], ans: 0, ref: "Chap. 6, p. 4", exp: "Réduction, maintien, refus, partage." },
-                { tag: "Porteur de risque", q: "Quel est le rôle central du porteur de risque ?", opts: ["Assumer et valider formellement le traitement et le résiduel.", "Compiler les noyaux Linux.", "Scanner les ports externes.", "Émettre les CVE."], ans: 0, ref: "Chap. 6, p. 9 & 13", exp: "La responsabilité d'acceptation appartient au porteur." },
-                { tag: "Méthode quant.", q: "Quel exemple relève d'une approche quantitative des risques ?", opts: ["L'estimation probabiliste ou coûts-avantages chiffrés.", "Un entretien sans métrique.", "Un schéma de flux sans pondération.", "Une liste de mots-clés."], ans: 0, ref: "Chap. 6, p. 5-6", exp: "Repose sur des données mesurables." },
-                { tag: "Scénario EBIOS", q: "À quoi sert la modélisation de scénarios en EBIOS RM ?", opts: ["Relier sources de menace, chemins d'attaque et impacts.", "Remplacer la sauvegarde.", "Compiler le code source.", "Auditer les licences."], ans: 0, ref: "Chap. 6, p. 5-12", exp: "Structure la cohérence des scénarios." },
-                { tag: "Refus de risque", q: "Quand retient-on l'option de refus d'un risque ?", opts: ["Lorsque l'exposition dépasse l'acceptable et qu'on arrête l'activité.", "Dès qu'un correctif existe.", "Pour réduire le budget d'audit.", "Pour éviter la journalisation."], ans: 0, ref: "Chap. 6, p. 4", exp: "L'arrêt élimine le risque associé." },
-                { tag: "Maintien", q: "Quelle condition encadre le maintien (acceptation) d'un risque ?", opts: ["Justification, validation formelle et réexamen périodique.", "Absence de mesure de suivi.", "Décision anonyme.", "Masquage du registre."], ans: 0, ref: "Chap. 6, p. 4 & 13", exp: "L'acceptation reste révisable." },
-                { tag: "Réduction", q: "Que vise l'option de réduction d'un risque ?", opts: ["Abaisser la vraisemblance, l'impact ou les deux par contrôles.", "Supprimer la définition du bien.", "Externaliser la responsabilité pénale.", "Ignorer les vulnérabilités."], ans: 0, ref: "Chap. 6, p. 4", exp: "Combine mesures organisationnelles et techniques." },
-                { tag: "Suivi continu", q: "Pourquoi l'analyse de risque n'est-elle jamais figée ?", opts: ["Menaces, usages et périmètres évoluent en continu.", "Les normes changent chaque jour.", "Les matrices expirent après un scan.", "Les logs sont effacés."], ans: 0, ref: "Chap. 6, p. 12-13", exp: "Nécessite des revues périodiques." }
+                { tag: "DICT", q: "Que complète la traçabilité (T) dans le modèle DICT ?", opts: ["La capacité à imputer et reconstituer les actions.", "Le chiffrement symétrique des disques.", "La redondance électrique.", "La traduction des RFC."], ans: 0, ref: "Chap. 6, p. 3", exp: "DICT ajoute la preuve/traçabilité explicite aux trois piliers CIA." },
+                { tag: "Échelle paire", q: "Pourquoi préférer une échelle paire (ex. 1-4) en cotation de risque ?", opts: ["Réduire le biais de refuge systématique au centre.", "Interdire les notes élevées.", "Simplifier l'export CSV.", "Éviter la multiplication."], ans: 0, ref: "Chap. 6, p. 6", exp: "Force une prise de position plus nette entre niveaux." },
+                { tag: "Options traitement", q: "Quelle option consiste à transférer l'impact financier d'un risque ?", opts: ["Le partage (ou transfert, ex. assurance).", "Le refus d'activité.", "La réduction technique.", "L'ignorance documentaire."], ans: 0, ref: "Chap. 6, p. 4", exp: "Réduction, maintien, refus et partage constituent les 4 options classiques." },
+                { tag: "Porteur de risque", q: "Quel est le rôle central du porteur de risque ?", opts: ["Assumer et valider formellement le traitement et le résiduel.", "Compiler les noyaux Linux.", "Scanner les ports externes.", "Émettre les CVE."], ans: 0, ref: "Chap. 6, p. 9 & 13", exp: "La responsabilité d'acceptation appartient à l'autorité métier/gestionnaire." },
+                { tag: "Suivi continu", q: "Pourquoi l'analyse de risque n'est-elle jamais figée ?", opts: ["Menaces, usages et périmètres évoluent en continu.", "Les normes changent chaque jour.", "Les matrices expirent après un scan.", "Les logs sont effacés."], ans: 0, ref: "Chap. 6, p. 12-13", exp: "Nécessite des revues périodiques et après changement majeur." }
             ]
-        ];
-
-        const ACRONYM_TEXT_QUESTIONS = [
-            { c: 0, tag: "Signification acronyme", q: "Que signifie l'acronyme CVE (en anglais ou français) ?", accept: ["common vulnerabilities and exposures", "vulnerabilites et expositions communes"], ref: "Chap. 1, p. 87-89", exp: "CVE = Common Vulnerabilities and Exposures (Vulnérabilités et expositions communes)." },
-            { c: 0, tag: "Signification acronyme", q: "Que signifie l'acronyme CWE (en anglais ou français) ?", accept: ["common weakness enumeration", "enumeration des faiblesses communes"], ref: "Chap. 1, p. 89-92", exp: "CWE = Common Weakness Enumeration (Énumération des faiblesses communes)." },
-            { c: 0, tag: "Signification acronyme", q: "Que signifie l'acronyme CAPEC (en anglais ou français) ?", accept: ["common attack pattern enumeration and classification", "enumeration et classification des patrons d attaque"], ref: "Chap. 1, p. 92-94", exp: "CAPEC = Common Attack Pattern Enumeration and Classification." },
-            { c: 0, tag: "Signification acronyme", q: "Que signifie l'acronyme CVSS (en anglais ou français) ?", accept: ["common vulnerability scoring system", "systeme commun d evaluation de vulnerabilites"], ref: "Chap. 1, p. 89", exp: "CVSS = Common Vulnerability Scoring System." },
-            { c: 0, tag: "Signification acronyme", q: "Que signifie l'acronyme SCADA (en anglais ou français) ?", accept: ["supervisory control and data acquisition", "supervision controle et acquisition de donnees"], ref: "Chap. 1, p. 30-35", exp: "SCADA = Supervisory Control and Data Acquisition." },
-            { c: 0, tag: "Signification acronyme", q: "Que signifie l'acronyme SIC dans le cours ?", accept: ["systeme d information critique"], ref: "Chap. 1, p. 30-35", exp: "SIC = Système d'Information Critique." },
-            { c: 0, tag: "Signification acronyme", q: "Que signifie l'acronyme SA dans le cours (contexte industriel) ?", accept: ["systeme d acquisition"], ref: "Chap. 1, p. 30-35", exp: "SA = Système d'Acquisition." },
-            { c: 0, tag: "Signification acronyme", q: "Que signifie l'acronyme STAD (droit pénal) ?", accept: ["systeme de traitement automatise de donnees"], ref: "Chap. 1, p. 50", exp: "STAD = Système de Traitement Automatisé de Données." },
-            { c: 1, tag: "Signification acronyme", q: "Que signifie l'acronyme XSS ?", accept: ["cross-site scripting", "cross site scripting", "script inter-sites"], ref: "Chap. 2, p. 5-9", exp: "XSS = Cross-Site Scripting (Script inter-sites)." },
-            { c: 1, tag: "Signification acronyme", q: "Que signifie l'acronyme WAF ?", accept: ["web application firewall", "pare-feu applicatif web"], ref: "Chap. 2, p. 11-12", exp: "WAF = Web Application Firewall (Pare-feu applicatif web)." },
-            { c: 1, tag: "Signification acronyme", q: "Que signifie l'acronyme SQLi ?", accept: ["sql injection", "injection sql"], ref: "Chap. 2, p. 14-19", exp: "SQLi = SQL Injection (Injection SQL)." },
-            { c: 1, tag: "Signification acronyme", q: "Que signifie l'acronyme DOM ?", accept: ["document object model", "modele objet de document"], ref: "Chap. 2, p. 7-11", exp: "DOM = Document Object Model (Modèle objet de document)." },
-            { c: 2, tag: "Signification acronyme", q: "Que signifie l'acronyme CSRF ?", accept: ["cross-site request forgery", "cross site request forgery", "falsification de requete inter-sites"], ref: "Chap. 3, p. 5-9", exp: "CSRF = Cross-Site Request Forgery." },
-            { c: 2, tag: "Signification acronyme", q: "Que signifie l'acronyme VGAS dans le cours ?", accept: ["violations de gestion d authentification et de session"], ref: "Chap. 3, p. 13-17", exp: "VGAS = Violations de Gestion d'Authentification et de Session." },
-            { c: 3, tag: "Signification acronyme", q: "Que signifie l'acronyme XXE ?", accept: ["xml external entity", "entite externe xml"], ref: "Chap. 4, p. 9-14", exp: "XXE = XML External Entity." },
-            { c: 3, tag: "Signification acronyme", q: "Que signifie l'acronyme DTD ?", accept: ["document type definition", "definition de type de document"], ref: "Chap. 4, p. 4-7", exp: "DTD = Document Type Definition." },
-            { c: 3, tag: "Signification acronyme", q: "Que signifie l'acronyme SAML ?", accept: ["security assertion markup language", "langage de balisage d assertions de securite"], ref: "Chap. 4, p. 8-9", exp: "SAML = Security Assertion Markup Language." },
-            { c: 4, tag: "Signification acronyme", q: "Que signifie l'acronyme SAST ?", accept: ["static application security testing", "test statique de securite applicative"], ref: "Chap. 5, p. 3-5", exp: "SAST = Static Application Security Testing." },
-            { c: 4, tag: "Signification acronyme", q: "Que signifie l'acronyme DAST ?", accept: ["dynamic application security testing", "test dynamique de securite applicative"], ref: "Chap. 5, p. 3-5", exp: "DAST = Dynamic Application Security Testing." },
-            { c: 5, tag: "Signification acronyme", q: "Que signifie l'acronyme DICT ?", accept: ["disponibilite integrite confidentialite tracabilite"], ref: "Chap. 6, p. 3", exp: "DICT = Disponibilité, Intégrité, Confidentialité, Traçabilité." },
-            { c: 5, tag: "Signification acronyme", q: "Que signifie l'acronyme CIA ?", accept: ["confidentiality integrity availability", "confidentialite integrite disponibilite"], ref: "Chap. 6, p. 3", exp: "CIA = Confidentiality, Integrity, Availability." }
         ];
 
         const BANK = [...CORE_QUESTIONS];
@@ -325,494 +289,14 @@
         for (let c = 0; c < CHAPTERS.length; c++) {
             for (const item of CHAPTER_ANGLES[c]) {
                 const key = `qcu::${normalizePhrase(item.q)}`;
-                if (!usedQuestions.has(key) && BANK.length < 180) {
+                if (!usedQuestions.has(key)) {
                     usedQuestions.add(key);
                     BANK.push({ id: nextId++, c, type: "qcu", ...item });
                 }
             }
         }
 
-        for (const item of ACRONYM_TEXT_QUESTIONS) {
-            const key = `text::${normalizePhrase(item.q)}`;
-            if (!usedQuestions.has(key) && BANK.length < 180) {
-                usedQuestions.add(key);
-                BANK.push({ id: nextId++, type: "text", ...item });
-            }
-        }
-
-        const ROLE_TARGETS = [
-            ["CVE", "Identifiant normalisé d'une vulnérabilité connue", "Chap. 1, p. 87"],
-            ["CWE", "Catégorie de faiblesse logicielle en amont du code", "Chap. 1, p. 89"],
-            ["CAPEC", "Catalogue de patrons d'attaque observables", "Chap. 1, p. 92"],
-            ["WAF", "Filtrage applicatif HTTP/HTTPS en amont du serveur", "Chap. 2, p. 11"],
-            ["SQLi Blind", "Déduction d'informations SQL sans affichage d'erreur", "Chap. 2, p. 17"],
-            ["Synchronizer Token", "Jeton aléatoire lié à la session contre le CSRF", "Chap. 3, p. 8"],
-            ["HttpOnly", "Restriction d'accès d'un cookie à document.cookie", "Chap. 3, p. 17"],
-            ["Out-of-Band XXE", "Exfiltration XML via un canal réseau externe distinct", "Chap. 4, p. 12"],
-            ["DAST", "Test dynamique d'une application en exécution", "Chap. 5, p. 3"],
-            ["EBIOS RM", "Méthode d'appréciation et de traitement des risques ANSSI", "Chap. 6, p. 5"]
-        ];
-        const usedConcepts = new Set();
-        let rIdx = 0;
-        while (BANK.length < 180 && rIdx < 350) {
-            const c = BANK.length % CHAPTERS.length;
-            const [term, role, ref] = ROLE_TARGETS[rIdx % ROLE_TARGETS.length];
-            const mode = Math.floor(rIdx / ROLE_TARGETS.length);
-            const conceptKey = `${term}::${mode}`;
-            rIdx++;
-            if (usedConcepts.has(conceptKey)) continue;
-
-            const q = mode === 0
-                ? `Quel rôle associe-t-on directement à « ${term} » dans le cours ?`
-                : mode === 1
-                    ? `Dans quel cas pratique mobilise-t-on « ${term} » lors d'un audit ou d'une analyse ?`
-                    : `Quelle limite ou précaution d'usage concerne « ${term} » ?`;
-            const key = `qcu::${normalizePhrase(q)}`;
-            if (usedQuestions.has(key)) continue;
-
-            usedConcepts.add(conceptKey);
-            usedQuestions.add(key);
-
-            const optsByMode = mode === 0
-                ? [role, "Protocole de routage dynamique entre systèmes autonomes", "Algorithme de compression sans perte pour archives ZIP", "Mécanisme d'allocation mémoire exclusif au noyau"]
-                : mode === 1
-                    ? [`Valider ou documenter : ${role.toLowerCase()}.`, "Remplacer la segmentation réseau par une clé DNS statique.", "Compresser les sauvegardes hors ligne sans contrôle d'intégrité.", "Automatiser la révocation des certificats racine."]
-                    : ["Ne pas le considérer comme une garantie isolée hors contexte.", "Désactiver systématiquement la journalisation applicative.", "Supprimer le contrôle d'accès côté serveur.", "Remplacer la revue humaine par un export CSV."];
-
-            BANK.push({
-                id: nextId++,
-                c,
-                type: "qcu",
-                tag: mode === 0 ? "Rôle clé" : mode === 1 ? "Usage" : "Précaution",
-                q,
-                opts: optsByMode,
-                ans: 0,
-                ref,
-                exp: `${term} (${ref}) : ${optsByMode[0]}`
-            });
-        }
-
-        const FALLBACK_UNIQUE = [
-            { c: 5, type: "qcu", tag: "Matrice", q: "Pourquoi une matrice de risques sans échelle résiduelle est-elle incomplète ?", opts: ["Elle ne montre pas l'effet réel des mesures après traitement.", "Elle interdit l'usage de la norme ISO 27005.", "Elle supprime la notion de vraisemblance.", "Elle ne s'applique qu'aux réseaux sans fil."], ans: 0, ref: "Chap. 6, p. 9-13", exp: "La matrice résiduelle vérifie que l'exposition restante passe sous le seuil accepté." },
-            { c: 5, type: "qcu", tag: "Bibliographie", q: "Quel rôle joue la bibliographie dans un rapport d'analyse de risques ?", opts: ["Justifier les hypothèses de menace, normes et seuils retenus.", "Remplacer la définition des biens supports.", "Éviter la validation du porteur de risque.", "Réduire la durée de rétention des logs."], ans: 0, ref: "Chap. 6, p. 5-13", exp: "Elle assure la traçabilité documentaire des référentiels et sources." },
-            { c: 5, type: "qcu", tag: "Seuils", q: "À quoi servent les seuils financiers et de durée d'interruption dans l'impact ?", opts: ["Objectiver la cotation d'impact selon le contexte métier.", "Calculer automatiquement le score CVSS Base.", "Désactiver les alertes de supervision.", "Remplacer l'analyse des scénarios."], ans: 0, ref: "Chap. 6, p. 6-10", exp: "Des critères explicites limitent l'arbitraire entre évaluateurs." },
-            { c: 0, type: "qcu", tag: "Surface", q: "Comment réduire la surface d'attaque d'un système exposé ?", opts: ["Limiter les services, ports, entrées et privilèges au strict nécessaire.", "Ajouter un proxy sans règle de filtrage.", "Multiplier les comptes de service partagés.", "Conserver les versions obsolètes pour compatibilité."], ans: 0, ref: "Chap. 1, p. 39-48", exp: "Moindre privilège et réduction de surface limitent les points d'entrée." },
-            { c: 1, type: "qcu", tag: "CSP", q: "Quel est l'intérêt d'une politique CSP bien calibrée face au XSS ?", opts: ["Restreindre l'origine des scripts et exécutions autorisées.", "Remplacer l'échappement des requêtes SQL.", "Chiffrer les tables de la base.", "Supprimer les cookies de session."], ans: 0, ref: "Chap. 2, p. 10-12", exp: "CSP agit comme garde-fou complémentaire côté navigateur." },
-            { c: 2, type: "qcu", tag: "SameSite", q: "Quel rôle joue l'attribut SameSite sur un cookie de session ?", opts: ["Limiter l'envoi inter-sites automatique du cookie.", "Hacher le mot de passe côté client.", "Accélérer la résolution DNS.", "Valider le certificat TLS."], ans: 0, ref: "Chap. 3, p. 17", exp: "SameSite réduit l'exposition aux requêtes forgées cross-site." },
-            { c: 3, type: "qcu", tag: "XXE interne", q: "Quelle limite rencontre une entité interne simple face à une exfiltration ?", opts: ["Elle ne résout pas de ressource externe distante.", "Elle est toujours interdite par UTF-8.", "Elle bloque le parseur DOM.", "Elle exige un jeton CSRF."], ans: 0, ref: "Chap. 4, p. 6-12", exp: "L'accès aux fichiers/réseaux passe par des entités externes autorisées." },
-            { c: 4, type: "qcu", tag: "Reproductibilité", q: "Pourquoi documenter la requête exacte lors d'un test dynamique ?", opts: ["Permettre la vérification du correctif et l'analyse d'incident.", "Éviter d'appliquer le patch en production.", "Masquer la vulnérabilité au RSSI.", "Réduire la taille du rapport."], ans: 0, ref: "Chap. 5, p. 8-9", exp: "Une preuve reproductible accélère la correction et le contrôle." }
-        ];
-        let fIdx = 0;
-        while (BANK.length < 180 && fIdx < 250) {
-            const base = FALLBACK_UNIQUE[fIdx % FALLBACK_UNIQUE.length];
-            const cycle = Math.floor(fIdx / FALLBACK_UNIQUE.length);
-            fIdx++;
-            const q = cycle === 0 ? base.q : `${base.q} (vérification ${cycle + 1})`;
-            const key = `${base.type}::${normalizePhrase(q)}`;
-            if (usedQuestions.has(key)) continue;
-            usedQuestions.add(key);
-            BANK.push({ id: nextId++, ...base, q });
-        }
-
-        const VOCAB = [
-            { term: "MITRE & CVE", chap: "Chap. 1", def: "CVE identifie chaque vulnérabilité connue par un code unique pour croiser bulletins, patches et scanners.", exam: "À retenir : CVE = faille avérée ; CWE = faiblesse en amont ; CAPEC = patrons d'attaque.", plain: "En clair : c'est la carte d'identité officielle d'une faille déjà découverte, pratique pour vérifier si son logiciel est touché et s'il existe un correctif." },
-            { term: "EBIOS RM", chap: "Chap. 6", def: "Méthode ANSSI d'appréciation et de traitement des risques cyber.", exam: "À retenir : le risque résiduel doit être formellement accepté par le porteur de risque.", plain: "En clair : une méthode pas à pas pour lister ce qui peut mal tourner, choisir des parades réalistes et décider ce qu'on accepte de garder comme risque." },
-            { term: "WAF", chap: "Chap. 2 & 5", def: "Pare-feu applicatif filtrant le trafic HTTP/HTTPS en amont du serveur.", exam: "À retenir : ne remplace pas la correction du code ni les requêtes préparées.", plain: "En clair : un vigile à l'entrée du site web qui inspecte les requêtes suspectes avant qu'elles n'atteignent le code, sans corriger les défauts du code lui-même." },
-            { term: "XSS", chap: "Chap. 2", def: "Injection de code exécuté dans le navigateur (reflected, stored, DOM).", exam: "À retenir : encodage contextuel en sortie + HttpOnly.", plain: "En clair : un intrus glisse du JavaScript dans une page ; le navigateur de la victime l'exécute comme s'il venait du site légitime." },
-            { term: "SIC / SCADA / SA", chap: "Chap. 1", def: "SIC : système d'information critique ; SCADA : supervision/contrôle ; SA : acquisition physique.", exam: "À retenir : cloisonnement strict entre acquisition, supervision et SI.", plain: "En clair : SA capte le terrain, SCADA surveille et commande l'usine à distance, et le SIC gère les données et décisions critiques de l'organisation." },
-            { term: "VGAS", chap: "Chap. 3", def: "Violations de Gestion d'Authentification et de Session.", exam: "À retenir : régénérer l'ID après connexion, éviter l'ID dans l'URL.", plain: "En clair : tout ce qui permet de usurper un compte ou de voler un « badge » de session mal protégé, mal expiré ou mal renouvelé." },
-            { term: "Fuzzing", chap: "Chap. 5", def: "Envoi massif d'entrées atypiques pour provoquer erreurs ou plantages.", exam: "À retenir : fort sur le parsing, faible sur la logique métier.", plain: "En clair : on bourre un programme de données bizarres, trop longues ou tordues pour voir s'il craque ou révèle un bug." },
-            { term: "DOM", chap: "Chap. 2", def: "Arbre en mémoire manipulé côté client par JavaScript.", exam: "À retenir : vérifier Source → Sink côté client.", plain: "En clair : la maquette vivante de la page web dans la mémoire du navigateur, que JavaScript peut lire ou modifier à la volée." },
-            { term: "DTD", chap: "Chap. 4", def: "Schéma déclaratif définissant la structure et les entités XML.", exam: "À retenir : désactiver les DTD pour bloquer XXE et expansions.", plain: "En clair : un mode d'emploi intégré à un fichier XML qui peut parfois appeler des ressources extérieures si on le laisse faire." },
-            { term: "SAST / DAST", chap: "Chap. 5", def: "SAST : analyse statique sans exécution ; DAST : test dynamique en exécution.", exam: "À retenir : approches complémentaires.", plain: "En clair : SAST relit le plan (le code) avant le lancement, tandis que DAST teste la voiture sur route (l'application allumée)." },
-            { term: "Jeton CSRF", chap: "Chap. 3", def: "Jeton aléatoire lié à la session pour valider l'intention d'une requête.", exam: "À retenir : éviter l'URL GET.", plain: "En clair : un code secret temporaire glissé dans le formulaire pour vérifier que l'utilisateur a bien voulu faire l'action, pas un site tiers." },
-            { term: "CVSS", chap: "Chap. 1", def: "Score de gravité (0-10) : Base, Temporal, Environmental.", exam: "À retenir : l'environnemental adapte la priorité au contexte.", plain: "En clair : une note sur 10 pour estimer la dangerosité d'une faille, puis l'ajuster à ce qui est vraiment exposé chez soi." },
-            { term: "Out-of-Band Blind XXE", chap: "Chap. 4", def: "Exfiltration XML via un canal externe (HTTP/DNS) quand la réponse est muette.", exam: "À retenir : utilise souvent une DTD externe.", plain: "En clair : le serveur ne montre rien à l'écran, alors l'attaquant le force à envoyer l'info en douce vers un autre serveur qu'il surveille." },
-            { term: "Salage", chap: "Chap. 3", def: "Sel aléatoire unique ajouté avant hachage pour neutraliser les précalculs.", exam: "À retenir : coupler avec un hachage lent.", plain: "En clair : on mélange un petit hasard unique à chaque mot de passe avant de le hacher, pour que deux mots de passe identiques ne donnent pas la même empreinte." }
-        ];
-
-        function renderVocab(query = "") {
-            const q = normalizePhrase(query);
-            const list = document.getElementById("vocab-list");
-            const filtered = VOCAB.filter(v =>
-                !q ||
-                normalizePhrase(v.term).includes(q) ||
-                normalizePhrase(v.def).includes(q) ||
-                normalizePhrase(v.exam).includes(q) ||
-                normalizePhrase(v.plain || "").includes(q) ||
-                normalizePhrase(v.chap).includes(q)
-            );
-            list.innerHTML = filtered.map(v => `
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-2">
-                    <div>
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-bold text-sm text-slate-900">${escapeHtml(v.term)}</span>
-                            <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100 shrink-0">${escapeHtml(v.chap)}</span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">${escapeHtml(v.def)}</p>
-                        ${v.plain ? `<p class="text-xs sm:text-sm text-indigo-950 bg-indigo-50/70 border border-indigo-100 rounded-lg px-2.5 py-1.5 mt-2 leading-relaxed">${escapeHtml(v.plain)}</p>` : ""}
-                    </div>
-                    <p class="text-xs text-amber-950 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 leading-snug">${escapeHtml(v.exam)}</p>
-                </div>
-            `).join("") || `<p class="text-sm text-slate-500 col-span-2">Aucune notion correspondante.</p>`;
-        }
-
-        const TOP_ACRONYMS = [
-            { code: "CVE", chap: "Chap. 1", full: "Common Vulnerabilities and Exposures", fr: "Vulnérabilités et expositions communes", accept: ["common vulnerabilities and exposures", "vulnerabilites et expositions communes"] },
-            { code: "CWE", chap: "Chap. 1", full: "Common Weakness Enumeration", fr: "Énumération des faiblesses communes", accept: ["common weakness enumeration", "enumeration des faiblesses communes"] },
-            { code: "CAPEC", chap: "Chap. 1", full: "Common Attack Pattern Enumeration and Classification", fr: "Énumération et classification des patrons d'attaque", accept: ["common attack pattern enumeration and classification", "enumeration et classification des patrons d attaque"] },
-            { code: "CVSS", chap: "Chap. 1", full: "Common Vulnerability Scoring System", fr: "Système commun d'évaluation de vulnérabilités", accept: ["common vulnerability scoring system", "systeme commun d evaluation de vulnerabilites"] },
-            { code: "SCADA", chap: "Chap. 1", full: "Supervisory Control and Data Acquisition", fr: "Supervision, contrôle et acquisition de données", accept: ["supervisory control and data acquisition", "supervision controle et acquisition de donnees"] },
-            { code: "SIC", chap: "Chap. 1", full: "Système d'Information Critique", fr: "Système d'Information Critique", accept: ["systeme d information critique"] },
-            { code: "SA", chap: "Chap. 1", full: "Système d'Acquisition", fr: "Système d'Acquisition", accept: ["systeme d acquisition"] },
-            { code: "STAD", chap: "Chap. 1", full: "Système de Traitement Automatisé de Données", fr: "Système de Traitement Automatisé de Données", accept: ["systeme de traitement automatise de donnees"] },
-            { code: "XSS", chap: "Chap. 2", full: "Cross-Site Scripting", fr: "Script inter-sites", accept: ["cross-site scripting", "cross site scripting", "script inter sites"] },
-            { code: "WAF", chap: "Chap. 2", full: "Web Application Firewall", fr: "Pare-feu applicatif web", accept: ["web application firewall", "pare feu applicatif web"] },
-            { code: "SQLi", chap: "Chap. 2", full: "SQL Injection", fr: "Injection SQL", accept: ["sql injection", "injection sql"] },
-            { code: "DOM", chap: "Chap. 2", full: "Document Object Model", fr: "Modèle objet de document", accept: ["document object model", "modele objet de document"] },
-            { code: "CSRF", chap: "Chap. 3", full: "Cross-Site Request Forgery", fr: "Falsification de requête inter-sites", accept: ["cross-site request forgery", "cross site request forgery", "falsification de requete inter sites"] },
-            { code: "VGAS", chap: "Chap. 3", full: "Violations de Gestion d'Authentification et de Session", fr: "Violations de Gestion d'Authentification et de Session", accept: ["violations de gestion d authentification et de session"] },
-            { code: "XXE", chap: "Chap. 4", full: "XML External Entity", fr: "Entité externe XML", accept: ["xml external entity", "entite externe xml"] },
-            { code: "DTD", chap: "Chap. 4", full: "Document Type Definition", fr: "Définition de type de document", accept: ["document type definition", "definition de type de document"] },
-            { code: "SAML", chap: "Chap. 4", full: "Security Assertion Markup Language", fr: "Langage de balisage d'assertions de sécurité", accept: ["security assertion markup language", "langage de balisage d assertions de securite"] },
-            { code: "SAST", chap: "Chap. 5", full: "Static Application Security Testing", fr: "Test statique de sécurité applicative", accept: ["static application security testing", "test statique de securite applicative"] },
-            { code: "DAST", chap: "Chap. 5", full: "Dynamic Application Security Testing", fr: "Test dynamique de sécurité applicative", accept: ["dynamic application security testing", "test dynamique de securite applicative"] },
-            { code: "DICT", chap: "Chap. 6", full: "Disponibilité, Intégrité, Confidentialité, Traçabilité", fr: "Disponibilité, Intégrité, Confidentialité, Traçabilité", accept: ["disponibilite integrite confidentialite tracabilite"] },
-            { code: "CIA", chap: "Chap. 6", full: "Confidentiality, Integrity, Availability", fr: "Confidentialité, Intégrité, Disponibilité", accept: ["confidentiality integrity availability", "confidentialite integrite disponibilite"] }
-        ];
-
-        const ACRONYM_CLOSE_DISTRACTOR_QUESTIONS = [
-            {
-                c: 0,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à CVE dans le cours ?",
-                opts: [
-                    "Common Vulnerabilities and Exposures (identifiants de failles connues)",
-                    "Common Weaknesses and Exploits (catalogue des défauts de conception)",
-                    "Certified Vulnerability Evaluations (rapports d'audit éditeurs)",
-                    "Centralized Verification Engine (moteur de corrélation des alertes)"
-                ],
-                ans: 0,
-                ref: "Chap. 1, p. 87-89",
-                exp: "CVE désigne Common Vulnerabilities and Exposures ; les faiblesses en amont relèvent de CWE."
-            },
-            {
-                c: 0,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à CWE ?",
-                opts: [
-                    "Common Weakness Enumeration (catégories de défauts en amont du code)",
-                    "Common Warning Events (journaux d'alerte des sondes réseau)",
-                    "Certified Weakness Exchange (échanges de correctifs signés)",
-                    "Code Workflow Evaluation (mesure de couverture de tests)"
-                ],
-                ans: 0,
-                ref: "Chap. 1, p. 89-92",
-                exp: "CWE regroupe les faiblesses logicielles (conception/implémentation) dont découlent des CVE."
-            },
-            {
-                c: 0,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à CAPEC ?",
-                opts: [
-                    "Common Attack Pattern Enumeration and Classification",
-                    "Common Application Protocol Error Catalog",
-                    "Certified Attack Prevention and Execution Control",
-                    "Catalog of Automated Penetration Events and Checks"
-                ],
-                ans: 0,
-                ref: "Chap. 1, p. 92-94",
-                exp: "CAPEC décrit les patrons d'attaque observables en lien avec les CWE."
-            },
-            {
-                c: 0,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à CVSS ?",
-                opts: [
-                    "Common Vulnerability Scoring System (évaluation 0 à 10)",
-                    "Common Vulnerability Severity Standard (classification binaire)",
-                    "Centralized Vulnerability Scanning Suite (outil d'audit réseau)",
-                    "Contextual Verification Security Score (pondération métier)"
-                ],
-                ans: 0,
-                ref: "Chap. 1, p. 89",
-                exp: "CVSS calcule un score (Base, Temporal, Environmental), distinct du seul contexte interne."
-            },
-            {
-                c: 0,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à SCADA ?",
-                opts: [
-                    "Supervisory Control and Data Acquisition",
-                    "System Control and Diagnostic Architecture",
-                    "Secure Command and Dispatch Automation",
-                    "Supervisory Core and Device Auditing"
-                ],
-                ans: 0,
-                ref: "Chap. 1, p. 30-35",
-                exp: "SCADA couvre la supervision, le contrôle et l'acquisition de données industrielles."
-            },
-            {
-                c: 0,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à SIC dans le cours ?",
-                opts: [
-                    "Système d'Information Critique",
-                    "Service d'Inspection et de Contrôle",
-                    "Système d'Intégration Centralisé",
-                    "Sous-système d'Identification Cryptographique"
-                ],
-                ans: 0,
-                ref: "Chap. 1, p. 30-35",
-                exp: "Le SIC regroupe les fonctions critiques d'information et d'orchestration."
-            },
-            {
-                c: 0,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à SA dans le contexte industriel du cours ?",
-                opts: [
-                    "Système d'Acquisition (capteurs et mesures physiques)",
-                    "Serveur d'Authentification (gestion des identités)",
-                    "Sonde d'Analyse (collecte passive de paquets)",
-                    "Segment d'Administration (bastion de maintenance)"
-                ],
-                ans: 0,
-                ref: "Chap. 1, p. 30-35",
-                exp: "En opposition au SIC, SA désigne le système d'acquisition des données terrain."
-            },
-            {
-                c: 0,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à STAD ?",
-                opts: [
-                    "Système de Traitement Automatisé de Données",
-                    "Service Technique d'Analyse et de Défense",
-                    "Standard de Transmission et d'Archivage Digital",
-                    "Système de Traçabilité des Accès Distants"
-                ],
-                ans: 0,
-                ref: "Chap. 1, p. 50",
-                exp: "STAD est le terme juridique mobilisé dans les infractions d'accès/maintien frauduleux."
-            },
-            {
-                c: 1,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à XSS ?",
-                opts: [
-                    "Cross-Site Scripting (injection exécutée côté client)",
-                    "Cross-Session Serialization (désérialisation inter-sessions)",
-                    "XML Cross-Schema Substitution (substitution de schéma)",
-                    "Extended Script Sanitization (filtrage de balises)"
-                ],
-                ans: 0,
-                ref: "Chap. 2, p. 5-9",
-                exp: "XSS désigne Cross-Site Scripting (et non CSRF, qui porte sur la forge de requête)."
-            },
-            {
-                c: 1,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à WAF ?",
-                opts: [
-                    "Web Application Firewall (filtrage HTTP/HTTPS)",
-                    "Wide Area Filtering (routage filtrant inter-sites)",
-                    "Web Authentication Federation (SSO applicatif)",
-                    "Workload Access Framework (contrôle de conteneurs)"
-                ],
-                ans: 0,
-                ref: "Chap. 2, p. 11-12",
-                exp: "WAF est un pare-feu applicatif dédié aux flux web."
-            },
-            {
-                c: 1,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à SQLi ?",
-                opts: [
-                    "SQL Injection (altération de requête par données)",
-                    "SQL Indexing (optimisation des jointures)",
-                    "Secure Query Layer (couche de chiffrement SGBD)",
-                    "Session Query Lock (verrouillage transactionnel)"
-                ],
-                ans: 0,
-                ref: "Chap. 2, p. 14-19",
-                exp: "SQLi désigne l'injection SQL lorsque l'entrée modifie la structure de la requête."
-            },
-            {
-                c: 1,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à DOM ?",
-                opts: [
-                    "Document Object Model (arbre en mémoire du document)",
-                    "Data Output Module (composant de rendu serveur)",
-                    "Dynamic Origin Mapping (résolution d'origines)",
-                    "Document Obfuscation Mechanism (encodage JS)"
-                ],
-                ans: 0,
-                ref: "Chap. 2, p. 7-11",
-                exp: "Le DOM représente la structure manipulable du document côté navigateur."
-            },
-            {
-                c: 2,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à CSRF ?",
-                opts: [
-                    "Cross-Site Request Forgery (forge de requête inter-sites)",
-                    "Cross-Site Response Filtering (filtrage de réponses)",
-                    "Client Session Replay Framework (rejeu de jetons)",
-                    "Cookie Same-Origin Restriction (politique de cookies)"
-                ],
-                ans: 0,
-                ref: "Chap. 3, p. 5-9",
-                exp: "CSRF consiste à faire émettre une requête authentifiée à l'insu de l'utilisateur."
-            },
-            {
-                c: 2,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à VGAS dans le cours ?",
-                opts: [
-                    "Violations de Gestion d'Authentification et de Session",
-                    "Vérification Globale d'Accès et de Secret",
-                    "Vulnérabilités de Génération d'Attributs Sécurisés",
-                    "Validation Groupée d'Authentification Statique"
-                ],
-                ans: 0,
-                ref: "Chap. 3, p. 13-17",
-                exp: "VGAS recouvre les failles liées aux identifiants, sessions et secrets."
-            },
-            {
-                c: 3,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à XXE ?",
-                opts: [
-                    "XML External Entity (résolution d'entité externe XML)",
-                    "XML Extended Encoding (encodage étendu de balises)",
-                    "XPath Execution Engine (évaluateur de requêtes)",
-                    "XML Schema Extension (extension de validation)"
-                ],
-                ans: 0,
-                ref: "Chap. 4, p. 9-14",
-                exp: "XXE exploite la résolution d'entités externes déclarées dans un parseur XML."
-            },
-            {
-                c: 3,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à DTD ?",
-                opts: [
-                    "Document Type Definition (structure et entités XML)",
-                    "Data Transfer Directive (en-tête de flux SOAP)",
-                    "Dynamic Tag Descriptor (métadonnées de parseur)",
-                    "Document Trust Domain (périmètre de signature)"
-                ],
-                ans: 0,
-                ref: "Chap. 4, p. 4-7",
-                exp: "La DTD définit les règles et entités d'un document XML."
-            },
-            {
-                c: 3,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à SAML ?",
-                opts: [
-                    "Security Assertion Markup Language",
-                    "Secure Authentication Messaging Layer",
-                    "Standardized Attribute Mapping Logic",
-                    "Session Assertion Management Link"
-                ],
-                ans: 0,
-                ref: "Chap. 4, p. 8-9",
-                exp: "SAML repose sur des assertions XML pour l'échange d'identité."
-            },
-            {
-                c: 4,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à SAST ?",
-                opts: [
-                    "Static Application Security Testing (analyse sans exécution)",
-                    "System Architecture Security Telemetry (supervision runtime)",
-                    "Secure API Scanning Tool (test de charges HTTP)",
-                    "Source Artifact Signature Tracking (signature de builds)"
-                ],
-                ans: 0,
-                ref: "Chap. 5, p. 3-5",
-                exp: "SAST inspecte le code ou les binaires sans exécuter l'application."
-            },
-            {
-                c: 4,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à DAST ?",
-                opts: [
-                    "Dynamic Application Security Testing (test en exécution)",
-                    "Distributed Audit Simulation Tool (rejeu de journaux)",
-                    "Dependency Analysis Security Tracker (inventaire SBOM)",
-                    "Defensive Access Security Tier (segmentation réseau)"
-                ],
-                ans: 0,
-                ref: "Chap. 5, p. 3-5",
-                exp: "DAST sonde l'application déployée pour observer ses réponses réelles."
-            },
-            {
-                c: 5,
-                tag: "Acronyme (pièges proches)",
-                q: "Quelle signification correspond exactement à DICT ?",
-                opts: [
-                    "Disponibilité, Intégrité, Confidentialité, Traçabilité",
-                    "Défense, Intégrité, Contrôle, Transparence",
-                    "Disponibilité, Imputabilité, Clé, Traçabilité",
-                    "Diagnostic, Intégrité, Classification, Tolérance"
-                ],
-                ans: 0,
-                ref: "Chap. 6, p. 3",
-                exp: "DICT étend les trois critères CIA par la traçabilité des opérations."
-            }
-        ];
-
-        // Injection des 20 questions QCU d'acronymes à distracteurs proches (sans doublon)
-        for (const item of ACRONYM_CLOSE_DISTRACTOR_QUESTIONS) {
-            const key = `qcu::${normalizePhrase(item.q)}`;
-            if (!usedQuestions.has(key)) {
-                usedQuestions.add(key);
-                BANK.push({ id: nextId++, type: "qcu", ...item });
-            }
-        }
-
-        const ACRONYM_ROLE_QUESTIONS = [
-            { c: 0, tag: "Rôle acronyme", q: "Dans un suivi de vulnérabilités, quel rôle joue l'identifiant CVE ?", opts: ["Référencer une faille connue pour croiser avis et correctifs", "Définir la politique de rétention des journaux", "Chiffrer les flux entre sondes", "Valider la conformité contractuelle"], ans: 0, ref: "Chap. 1, p. 87-89", exp: "CVE relie les bulletins, scanners et correctifs autour d'une faille identifiée." },
-            { c: 0, tag: "Rôle acronyme", q: "Quel est l'apport principal de CWE par rapport à un bulletin de patch ?", opts: ["Catégoriser la faiblesse sous-jacente pour orienter les règles de codage", "Fournir la clé publique de signature", "Remplacer la supervision réseau", "Mesurer la bande passante disponible"], ans: 0, ref: "Chap. 1, p. 89-92", exp: "CWE aide à corriger la classe de défaut en amont." },
-            { c: 0, tag: "Rôle acronyme", q: "À quoi sert CAPEC lors de la modélisation d'une menace ?", opts: ["Décrire les schémas d'attaque observables associés aux faiblesses", "Attribuer les adresses IP internes", "Compiler les schémas XSD", "Calculer l'amortissement comptable"], ans: 0, ref: "Chap. 1, p. 92-94", exp: "CAPEC documente les modes opératoires d'exploitation." },
-            { c: 0, tag: "Rôle acronyme", q: "Quel rôle remplit CVSS dans la gestion des correctifs ?", opts: ["Fournir une échelle commune de gravité à contextualiser", "Bloquer les requêtes HTTP malformées", "Générer les sels cryptographiques", "Archiver les sauvegardes"], ans: 0, ref: "Chap. 1, p. 89", exp: "CVSS hiérarchise l'exposition avant ajustement au SI." },
-            { c: 0, tag: "Rôle acronyme", q: "Quelle fonction assure SCADA dans une infrastructure industrielle ?", opts: ["Superviser et télécommander les procédés à distance", "Gérer les contrats fournisseurs", "Analyser le code source statique", "Signer les jetons de session"], ans: 0, ref: "Chap. 1, p. 30-35", exp: "SCADA assure télésurveillance et contrôle opérationnel." },
-            { c: 0, tag: "Rôle acronyme", q: "Quel rôle distingue le SIC dans l'architecture du cours ?", opts: ["Piloter et traiter les informations critiques de l'organisation", "Capturer uniquement le signal électrique brut", "Remplacer le pare-feu périmétrique", "Encoder les DTD externes"], ans: 0, ref: "Chap. 1, p. 30-35", exp: "Le SIC concentre les traitements critiques d'information." },
-            { c: 0, tag: "Rôle acronyme", q: "Quel rôle remplit un SA (système d'acquisition) ?", opts: ["Collecter les mesures physiques terrain vers la supervision", "Émettre les certificats TLS", "Filtrer les cookies SameSite", "Rédiger la politique de risque"], ans: 0, ref: "Chap. 1, p. 30-35", exp: "Le SA alimente les couches supérieures en données d'état." },
-            { c: 0, tag: "Rôle acronyme", q: "Pourquoi le terme STAD est-il central en droit pénal numérique ?", opts: ["Définir le périmètre protégé contre l'accès ou le maintien frauduleux", "Imposer un algorithme de hachage", "Standardiser les en-têtes HTTP", "Remplacer l'analyse d'impact"], ans: 0, ref: "Chap. 1, p. 50", exp: "STAD qualifie le système visé par les incriminations." },
-            { c: 1, tag: "Rôle acronyme", q: "Quel impact résume l'acronyme XSS en sécurité web ?", opts: ["Exécution de script non maîtrisée dans le contexte du navigateur", "Saturation des tables ARP locales", "Corruption des en-têtes BGP", "Déchiffrement hors ligne des sauvegardes"], ans: 0, ref: "Chap. 2, p. 5-9", exp: "XSS compromet l'exécution côté client." },
-            { c: 1, tag: "Rôle acronyme", q: "Quel rôle joue un WAF devant une application web ?", opts: ["Filtrer les requêtes HTTP/HTTPS selon des règles ou anomalies", "Compiler les requêtes SQL préparées", "Remplacer la gestion des mots de passe", "Garantir la disponibilité électrique"], ans: 0, ref: "Chap. 2, p. 11-12", exp: "Le WAF agit en défense périmétrique applicative." },
-            { c: 1, tag: "Rôle acronyme", q: "Que désigne SQLi dans l'audit des bases relationnelles ?", opts: ["L'altération de la structure d'une requête par des données non fiables", "L'indexation automatique des colonnes", "La réplication synchrone des nœuds", "La compression des journaux"], ans: 0, ref: "Chap. 2, p. 14-19", exp: "SQLi survient lorsque l'entrée change l'intention de la requête." },
-            { c: 1, tag: "Rôle acronyme", q: "Quel rôle a le DOM dans l'analyse des failles côté client ?", opts: ["Représenter l'arbre modifiable du document où agissent les sinks JS", "Stocker les clés privées HSM", "Routage des paquets IPv6", "Validation des signatures SAML"], ans: 0, ref: "Chap. 2, p. 7-11", exp: "Le DOM est le support des injections DOM XSS." },
-            { c: 2, tag: "Rôle acronyme", q: "Quel mécanisme résume l'acronyme CSRF ?", opts: ["Déclenchement d'une action authentifiée à l'insu de l'utilisateur", "Vol de clé privée sur le disque", "Débordement de tampon natif", "Empoisonnement du cache DNS"], ans: 0, ref: "Chap. 3, p. 5-9", exp: "CSRF exploite l'envoi automatique des identifiants." },
-            { c: 2, tag: "Rôle acronyme", q: "Quel périmètre couvre l'acronyme VGAS dans le cours ?", opts: ["Les failles liées aux identifiants, secrets et cycles de session", "Les erreurs de routage optique", "Les défauts d'isolation physique", "Les licences logicielles"], ans: 0, ref: "Chap. 3, p. 13-17", exp: "VGAS regroupe les vulnérabilités d'authentification et de session." },
-            { c: 3, tag: "Rôle acronyme", q: "Quel risque recouvre l'acronyme XXE ?", opts: ["L'exploitation d'entités externes lors du traitement XML", "La collision de clés symétriques", "La perte de trames Wi-Fi", "L'exécution de macros Office"], ans: 0, ref: "Chap. 4, p. 9-14", exp: "XXE cible la résolution d'entités dans les parseurs XML." },
-            { c: 3, tag: "Rôle acronyme", q: "Quel rôle joue une DTD dans un flux XML ?", opts: ["Déclarer la grammaire et les entités possibles du document", "Chiffrer le corps HTTP", "Remplacer l'authentification TLS", "Indexer les lignes SQL"], ans: 0, ref: "Chap. 4, p. 4-7", exp: "La DTD encadre structure et entités." },
-            { c: 3, tag: "Rôle acronyme", q: "À quoi sert SAML dans les architectures d'identité ?", opts: ["Véhiculer des assertions d'authentification au format XML", "Capturer le trafic Layer 2", "Optimiser les requêtes SELECT", "Calculer le score résiduel"], ans: 0, ref: "Chap. 4, p. 8-9", exp: "SAML fédère l'identité via des assertions XML." },
-            { c: 4, tag: "Rôle acronyme", q: "Quel rôle occupe SAST dans le cycle de développement ?", opts: ["Détecter des motifs à risque dans le code sans exécution", "Simuler une charge DDoS en production", "Auditer les câblages physiques", "Valider les clauses d'assurance"], ans: 0, ref: "Chap. 5, p. 3-5", exp: "SAST intervient tôt sur le code source ou binaire." },
-            { c: 4, tag: "Rôle acronyme", q: "Quel rôle occupe DAST lors de la recette sécurité ?", opts: ["Tester l'application déployée en observant ses réponses réelles", "Lire les dépôts Git hors ligne", "Remplacer la revue d'architecture", "Générer des identifiants CVE"], ans: 0, ref: "Chap. 5, p. 3-5", exp: "DAST vérifie le comportement runtime et la configuration." },
-            { c: 5, tag: "Rôle acronyme", q: "Quel rôle ajoute la composante T dans DICT par rapport à CIA ?", opts: ["Assurer la traçabilité et l'imputabilité des actions", "Accélérer le chiffrement symétrique", "Réduire la taille des sauvegardes", "Supprimer les contrôles d'accès"], ans: 0, ref: "Chap. 6, p. 3", exp: "DICT complète CIA par la preuve et la traçabilité." }
-        ];
-
-        for (const item of ACRONYM_ROLE_QUESTIONS) {
-            const key = `qcu::${normalizePhrase(item.q)}`;
-            if (!usedQuestions.has(key)) {
-                usedQuestions.add(key);
-                BANK.push({ id: nextId++, type: "qcu", ...item });
-            }
-        }
-
-        // Injection des questions de rappel mot-à-mot des acronymes dans la banque (sans doublon)
-        const CHAP_INDEX_MAP = {
-            "Chap. 1": 0,
-            "Chap. 2": 1,
-            "Chap. 3": 2,
-            "Chap. 4": 3,
-            "Chap. 5": 4,
-            "Chap. 6": 5
-        };
+        // Questions mot-à-mot sur les acronymes (saisie libre)
         for (const acr of TOP_ACRONYMS) {
             const c = CHAP_INDEX_MAP[acr.chap] ?? 0;
             const q = `Citez mot par mot la signification de l'acronyme ${acr.code} (FR ou EN) :`;
@@ -832,78 +316,173 @@
             }
         }
 
-        function isAcronymAnswerCorrect(item, rawValue) {
-            const norm = normalizePhrase(rawValue);
-            if (!norm) return false;
-            return item.accept.some(acc => normalizePhrase(acc) === norm);
+        // Complément de questions à saisie libre pour dépasser 40 questions "text" distinctes
+        const EXTRA_TEXT_QUESTIONS = [
+            { c: 0, tag: "Saisie • Notion", q: "Quel terme désigne une faille exploitable avant publication d'un correctif officiel ?", accept: ["zero day", "zero-day", "0day", "0-day"], ref: "Chap. 1, p. 6", exp: "Une vulnérabilité zero-day n'a pas encore de correctif public." },
+            { c: 0, tag: "Saisie • Référentiel", q: "Quel acronyme désigne le catalogue de patrons d'attaque observables reliés aux faiblesses ?", accept: ["capec"], ref: "Chap. 1, p. 92-94", exp: "CAPEC décrit les scénarios récurrents d'attaque." },
+            { c: 0, tag: "Saisie • Protocole", q: "Quel protocole de résolution d'adresse sur réseau local est empoisonné lors d'un spoofing L2 ?", accept: ["arp"], ref: "Chap. 1, p. 70-71", exp: "L'ARP spoofing fausse la correspondance IP/MAC dans le cache local." },
+            { c: 0, tag: "Saisie • Disclosure", q: "Quel terme anglais désigne la divulgation coordonnée d'une faille après notification à l'éditeur ?", accept: ["coordinated disclosure", "responsible disclosure"], ref: "Chap. 1, p. 96-97", exp: "La divulgation coordonnée laisse le temps de préparer un correctif." },
+            { c: 0, tag: "Saisie • Preuve", q: "Quelle propriété empêche de nier l'émission ou la réception d'un échange ?", accept: ["non-repudiation", "non repudiation", "non-repudiation", "non repudiation"], ref: "Chap. 1, p. 16", exp: "La non-répudiation repose sur des preuves intègres et horodatées." },
+            { c: 1, tag: "Saisie • Notion", q: "Quel terme désigne le point de sortie (ex. innerHTML, echo) où s'applique l'échappement XSS ?", accept: ["sink", "evier"], ref: "Chap. 2, p. 10-12", exp: "Le sink détermine le contexte d'encodage requis." },
+            { c: 1, tag: "Saisie • Défense", q: "Quel en-tête HTTP restreint l'origine des scripts et ressources exécutables côté navigateur ?", accept: ["csp", "content-security-policy", "content security policy"], ref: "Chap. 2, p. 10-12", exp: "Content-Security-Policy limite l'exécution de scripts non autorisés." },
+            { c: 1, tag: "Saisie • SQLi", q: "Quel mot-clé SQL combine deux requêtes compatibles pour extraire des colonnes ?", accept: ["union"], ref: "Chap. 2, p. 16-17", exp: "UNION SELECT impose la compatibilité du nombre et du type des colonnes." },
+            { c: 1, tag: "Saisie • Analyse", q: "Quel terme désigne l'entrée initiale non fiable dans un flux source -> sink ?", accept: ["source"], ref: "Chap. 2, p. 11", exp: "La taint analysis suit la propagation depuis une source vers un sink." },
+            { c: 2, tag: "Saisie • Cookie", q: "Quel attribut de cookie impose l'envoi uniquement sur canal chiffré ?", accept: ["secure"], ref: "Chap. 3, p. 17", exp: "Secure interdit la transmission du cookie en clair." },
+            { c: 2, tag: "Saisie • Cookie", q: "Quel attribut de cookie limite l'envoi inter-sites automatique ?", accept: ["samesite", "same-site", "same site"], ref: "Chap. 3, p. 17", exp: "SameSite réduit l'exposition aux requêtes cross-site." },
+            { c: 2, tag: "Saisie • CSRF", q: "Quel terme désigne le jeton aléatoire lié à la session contre le CSRF ?", accept: ["synchronizer token", "jeton csrf", "jeton anti-csrf", "csrf token"], ref: "Chap. 3, p. 8-9", exp: "Le Synchronizer Token vérifie l'origine légitime de la requête." },
+            { c: 2, tag: "Saisie • Défaut", q: "Quel défaut consiste à réutiliser un identifiant de session défini avant authentification ?", accept: ["fixation de session", "session fixation"], ref: "Chap. 3, p. 15-16", exp: "La régénération de l'identifiant après connexion neutralise la fixation." },
+            { c: 3, tag: "Saisie • XML", q: "Quel mot-clé DTD déclare une entité référençant une ressource externe ?", accept: ["system"], ref: "Chap. 4, p. 6-9", exp: "SYSTEM désigne un identifiant système (fichier ou URI externe)." },
+            { c: 3, tag: "Saisie • XML", q: "Quel attribut du prologue XML signale la présence possible de dépendances externes ?", accept: ["standalone"], ref: "Chap. 4, p. 4", exp: "standalone=\"no\" indique que des déclarations externes peuvent s'appliquer." },
+            { c: 3, tag: "Saisie • DoS XML", q: "Quel nom célèbre désigne l'expansion exponentielle d'entités XML en mémoire ?", accept: ["billion laughs", "billion-laughs"], ref: "Chap. 4, p. 11", exp: "Billion Laughs sature la mémoire ou le CPU du parseur XML." },
+            { c: 4, tag: "Saisie • Audit", q: "Quel terme désigne l'envoi massif d'entrées aléatoires ou malformées pour provoquer des défauts ?", accept: ["fuzzing", "fuzz"], ref: "Chap. 5, p. 5 & 12", exp: "Le fuzzing expose surtout des faiblesses de parsing et de bornes." },
+            { c: 4, tag: "Saisie • Composant", q: "Quel module d'un scanner web recense routes, liens et formulaires ?", accept: ["crawler", "spider"], ref: "Chap. 5, p. 10-11", exp: "Le crawler cartographie la surface d'entrée avant les tests actifs." },
+            { c: 4, tag: "Saisie • Erreur", q: "Quel terme désigne une vulnérabilité réelle non signalée par un audit ?", accept: ["faux negatif", "faux négatif", "false negative"], ref: "Chap. 5, p. 5", exp: "Le faux négatif crée un angle mort dans la priorisation." },
+            { c: 5, tag: "Saisie • Gouvernance", q: "Quel terme désigne le risque qui subsiste après mise en œuvre des mesures ?", accept: ["risque residuel", "risque résiduel", "residual risk"], ref: "Chap. 6, p. 4 & 13", exp: "Le risque résiduel doit être formellement accepté par le porteur de risque." },
+            { c: 5, tag: "Saisie • Rôle", q: "Qui valide formellement le traitement et l'acceptation du risque résiduel ?", accept: ["porteur de risque", "risk owner"], ref: "Chap. 6, p. 9 & 13", exp: "Le porteur de risque assume la décision d'acceptation." },
+            { c: 5, tag: "Saisie • Option", q: "Quelle option de traitement consiste à transférer l'impact financier (ex. assurance) ?", accept: ["partage", "transfert", "partage du risque", "transfert du risque"], ref: "Chap. 6, p. 4", exp: "Le partage (ou transfert) répartit l'impact financier avec un tiers." }
+        ];
+
+        for (const item of EXTRA_TEXT_QUESTIONS) {
+            const key = `text::${normalizePhrase(item.q)}`;
+            if (!usedQuestions.has(key)) {
+                usedQuestions.add(key);
+                BANK.push({ id: nextId++, type: "text", ...item });
+            }
         }
 
-        const acronymInputs = {};
-        const acronymChecked = {};
+        // Compléter jusqu'à 200 questions uniques avec des questions de compréhension / rôle / pièges d'examen
+        const EXTRA_UNIQUE_QCU = [
+            ...TOP_ACRONYMS.map((acr, i) => ({
+                c: CHAP_INDEX_MAP[acr.chap] ?? (i % 6),
+                type: "qcu",
+                tag: "Signification proche",
+                q: `Quelle définition correspond exactement à l'acronyme ${acr.code} ?`,
+                opts: [
+                    `${acr.full} (${acr.fr}).`,
+                    `Protocole de transport chiffré sans état pour couches L2/L3.`,
+                    `Mécanisme d'indexation de clés asymétriques dans un HSM.`,
+                    `Algorithme de compression différentielle pour journaux SIEM.`
+                ],
+                ans: 0,
+                ref: acr.chap,
+                exp: `${acr.code} signifie ${acr.full} (${acr.fr}).`
+            })),
+            ...TOP_ACRONYMS.map((acr, i) => ({
+                c: CHAP_INDEX_MAP[acr.chap] ?? (i % 6),
+                type: "qcu",
+                tag: "Rôle en audit",
+                q: `Dans quel objectif mobilise-t-on ${acr.code} lors d'une revue de sécurité ?`,
+                opts: [
+                    `Qualifier ou maîtriser l'aspect couvert par ${acr.code} (${acr.fr}).`,
+                    `Remplacer toute authentification par un en-tête Referer.`,
+                    `Supprimer l'obligation de sauvegarde hors site.`,
+                    `Forcer l'exécution de requêtes SQL non paramétrées.`
+                ],
+                ans: 0,
+                ref: acr.chap,
+                exp: `En audit, ${acr.code} sert à cadrer : ${acr.fr}.`
+            })),
+            ...TOP_ACRONYMS.slice(0, 18).map((acr, i) => ({
+                c: CHAP_INDEX_MAP[acr.chap] ?? (i % 6),
+                type: "qcu",
+                tag: "Piège d'examen",
+                q: `Quelle affirmation est fausse au sujet de ${acr.code} ?`,
+                opts: [
+                    `${acr.code} dispense à lui seul de toute défense en profondeur et de revue humaine.`,
+                    `${acr.code} est rattaché au périmètre de ${acr.chap}.`,
+                    `${acr.code} s'intègre dans une démarche de maîtrise des risques.`,
+                    `La documentation de ${acr.code} facilite la traçabilité.`
+                ],
+                ans: 0,
+                ref: acr.chap,
+                exp: `Piège classique : aucun sigle ou outil ne remplace la défense en profondeur.`
+            })),
+            { c: 5, type: "qcu", tag: "Matrice résiduelle", q: "Pourquoi l'absence de matrice résiduelle fragilise-t-elle un dossier d'analyse de risques ?", opts: ["Elle ne démontre pas que les mesures ramènent l'exposition sous le seuil acceptable.", "Elle empêche le calcul de l'empreinte SHA-256.", "Elle interdit l'usage d'une échelle paire.", "Elle bloque le chiffrement TLS."], ans: 0, ref: "Chap. 6, p. 12-13", exp: "La matrice résiduelle justifie la décision d'acceptation du porteur de risque." },
+            { c: 5, type: "qcu", tag: "Bibliographie", q: "Quel rôle joue une bibliographie normée dans un rapport d'analyse de risques ?", opts: ["Ancrer échelles, menaces et hypothèses dans des sources vérifiables.", "Remplacer l'identification des biens supports.", "Supprimer la phase de traitement.", "Éviter la validation métier."], ans: 0, ref: "Chap. 6, p. 5-13", exp: "Elle renforce la crédibilité et l'auditabilité des choix méthodologiques." },
+            { c: 2, type: "qcu", tag: "Salage", q: "Quel est l'effet concret du salage sur deux utilisateurs partageant le même mot de passe ?", opts: ["Leurs empreintes stockées diffèrent grâce au sel aléatoire unique.", "Leur mot de passe devient déchiffrable par l'administrateur.", "Leur session n'expire jamais.", "Leur cookie perd l'attribut Secure."], ans: 0, ref: "Chap. 3, p. 15", exp: "Le sel empêche la détection d'homonymie et neutralise les tables arc-en-ciel." },
+            { c: 3, type: "qcu", tag: "Blind XXE", q: "Pourquoi l'exfiltration en Out-of-Band Blind XXE s'appuie-t-elle sur HTTP ou DNS ?", opts: ["Pour observer l'extraction d'une donnée quand la réponse applicative est muette.", "Pour accélérer la compilation du schéma XSD.", "Pour contourner l'authentification MFA.", "Pour réduire la taille du certificat."], ans: 0, ref: "Chap. 4, p. 12-14", exp: "Le canal externe rend visible un impact autrement silencieux." }
+        ];
 
-        function renderAcronymsGrid() {
-            const grid = document.getElementById("acronyms-grid");
-            grid.innerHTML = "";
+        for (const item of EXTRA_UNIQUE_QCU) {
+            if (BANK.length >= 200) break;
+            const key = `${item.type}::${normalizePhrase(item.q)}`;
+            if (!usedQuestions.has(key)) {
+                usedQuestions.add(key);
+                BANK.push({ id: nextId++, ...item });
+            }
+        }
+
+        const VOCAB = [
+            { term: "MITRE & CVE", chap: "Chap. 1", plain: "En clair : la carte d'identité officielle d'une faille connue.", def: "MITRE maintient des référentiels standards ; CVE identifie chaque vulnérabilité connue par un code unique.", exam: "À retenir : CVE = faille avérée ; CWE = faiblesse en amont ; CAPEC = patron d'attaque." },
+            { term: "EBIOS RM", chap: "Chap. 6", plain: "En clair : la méthode française pour cartographier et traiter les risques cyber.", def: "Méthode ANSSI articulant cadrage, socle, sources de menaces, scénarios et traitement du risque résiduel.", exam: "À retenir : le risque résiduel doit être formellement accepté par le porteur de risque." },
+            { term: "WAF", chap: "Chap. 2 & 5", plain: "En clair : un videur HTTP/HTTPS placé devant l'application.", def: "Pare-feu applicatif filtrant requêtes malveillantes (SQLi, XSS) en amont du serveur.", exam: "À retenir : utile en défense en profondeur, ne remplace pas les requêtes préparées." },
+            { term: "XSS", chap: "Chap. 2", plain: "En clair : du JavaScript injecté qui s'exécute dans le navigateur de la victime.", def: "Reflected, stored ou DOM-based selon l'origine et le rendu de la donnée non assainie.", exam: "À retenir : parade = encodage contextuel en sortie + HttpOnly sur les cookies." },
+            { term: "SIC / SCADA / SA", chap: "Chap. 1", plain: "En clair : capteurs (SA), supervision (SCADA) et pilotage/SI (SIC).", def: "SA collecte les mesures physiques, SCADA supervise/commande, SIC orchestre les données critiques.", exam: "À retenir : cloisonner strictement les flux entre IT et OT." },
+            { term: "VGAS", chap: "Chap. 3", plain: "En clair : les failles de gestion des mots de passe et des sessions.", def: "Violations de gestion d'authentification et de session (fixation, fuite d'ID, cookies mal protégés).", exam: "À retenir : régénérer l'ID après connexion, éviter l'ID dans l'URL, Secure + HttpOnly." },
+            { term: "Fuzzing", chap: "Chap. 5", plain: "En clair : envoyer des tonnes d'entrées tordues pour voir ce qui casse.", def: "Test dynamique automatisé révélant bugs de parsing, bornes et plantages.", exam: "À retenir : très bon sur la robustesse technique, limité sur la logique métier." },
+            { term: "DOM", chap: "Chap. 2", plain: "En clair : l'arbre HTML en mémoire manipulé par JavaScript.", def: "Représentation côté client ; une DOM XSS naît d'un flux source -> sink sans assainissement.", exam: "À retenir : peut exister sans charge utile visible dans la réponse HTTP brute." },
+            { term: "DTD", chap: "Chap. 4", plain: "En clair : la règle de grammaire d'un document XML.", def: "Définit éléments et entités autorisées ; source classique d'XXE et d'expansion abusive.", exam: "À retenir : désactiver les DTD/entités externes dans le parseur." },
+            { term: "SAST / DAST", chap: "Chap. 5", plain: "En clair : relire le code (SAST) vs attaquer l'appli qui tourne (DAST).", def: "Analyse statique sans exécution vs test dynamique en fonctionnement.", exam: "À retenir : complémentaires (faux positifs côté SAST, couverture runtime côté DAST)." },
+            { term: "Jeton CSRF", chap: "Chap. 3", plain: "En clair : un code secret lié à la session pour prouver que l'action est voulue.", def: "Synchronizer Token imprévisible vérifié côté serveur sur les actions sensibles.", exam: "À retenir : éviter de le placer en GET (fuites via historique/logs/Referer)." },
+            { term: "CVSS", chap: "Chap. 1", plain: "En clair : la note de gravité d'une vulnérabilité (0 à 10).", def: "Combine Base, Temporal et Environmental pour adapter la priorité au contexte.", exam: "À retenir : le score environnemental reflète la réalité du SI." },
+            { term: "Out-of-Band Blind XXE", chap: "Chap. 4", plain: "En clair : exfiltrer un fichier XML par un appel réseau externe quand rien ne s'affiche.", def: "Utilise entité paramètre et DTD externe vers un serveur contrôlé.", exam: "À retenir : contourne l'absence de retour direct dans la réponse HTTP." },
+            { term: "Salage", chap: "Chap. 3", plain: "En clair : ajouter un grain de sel aléatoire avant de hacher un mot de passe.", def: "Empêche les tables arc-en-ciel et masque les mots de passe identiques.", exam: "À retenir : à coupler avec un hachage lent (Argon2, bcrypt, PBKDF2)." }
+        ];
+
+        function renderVocab(query = "") {
+            const q = normalizePhrase(query);
+            const list = document.getElementById("vocab-list");
+            const filtered = VOCAB.filter(v => !q || normalizePhrase(`${v.term} ${v.chap} ${v.plain} ${v.def} ${v.exam}`).includes(q));
+            list.innerHTML = filtered.map(v => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-2">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-sm text-slate-900">${escapeHtml(v.term)}</span>
+                            <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100 shrink-0">${escapeHtml(v.chap)}</span>
+                        </div>
+                        <p class="text-xs font-semibold text-indigo-900 mt-1">${escapeHtml(v.plain)}</p>
+                        <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">${escapeHtml(v.def)}</p>
+                    </div>
+                    <p class="text-xs text-amber-950 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 leading-snug">${escapeHtml(v.exam)}</p>
+                </div>
+            `).join("") || `<p class="text-sm text-slate-500 col-span-2">Aucune notion correspondante.</p>`;
+        }
+
+        let acronymInputs = {};
+        let acronymChecked = false;
+
+        function isAcronymInputValid(acr, val) {
+            const norm = normalizePhrase(val);
+            if (!norm) return false;
+            return acr.accept.some(acc => normalizePhrase(acc) === norm);
+        }
+
+        function renderAcronyms() {
+            const list = document.getElementById("acronyms-list");
             let okCount = 0;
-
-            TOP_ACRONYMS.forEach(item => {
-                const val = acronymInputs[item.code] || "";
-                const checked = Boolean(acronymChecked[item.code]);
-                const isOk = checked && isAcronymAnswerCorrect(item, val);
-                if (isOk) okCount++;
-
-                const card = document.createElement("div");
-                card.className = `p-4 rounded-xl border transition ${!checked ? "border-slate-200 bg-slate-50/70" : isOk ? "border-emerald-300 bg-emerald-50/70" : "border-amber-300 bg-amber-50/70"}`;
-
-                const topRow = document.createElement("div");
-                topRow.className = "flex items-center justify-between gap-2 mb-2";
-                topRow.innerHTML = `
-                    <span class="font-mono font-bold text-base text-slate-900">${escapeHtml(item.code)}</span>
-                    <span class="text-[11px] font-semibold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">${escapeHtml(item.chap)}</span>
+            list.innerHTML = TOP_ACRONYMS.map((acr, i) => {
+                const val = acronymInputs[i] || "";
+                const valid = isAcronymInputValid(acr, val);
+                if (valid) okCount++;
+                const borderCls = !acronymChecked ? "border-slate-200 bg-slate-50/70" : valid ? "border-emerald-400 bg-emerald-50/60" : "border-rose-300 bg-rose-50/60";
+                return `
+                    <div class="p-3.5 rounded-xl border ${borderCls}">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="font-mono font-bold text-sm text-slate-900">${escapeHtml(acr.code)}</span>
+                            <span class="text-[11px] text-slate-500">${escapeHtml(acr.chap)}</span>
+                        </div>
+                        <input data-acr-idx="${i}" type="text" value="${escapeHtml(val)}" placeholder="Signification mot par mot (FR ou EN)..."
+                            class="acr-input w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm">
+                        ${acronymChecked ? `<div class="mt-1.5 text-[11px] ${valid ? "text-emerald-800" : "text-rose-800"}">Attendu : ${escapeHtml(acr.full)} (${escapeHtml(acr.fr)})</div>` : ""}
+                    </div>
                 `;
-
-                const formRow = document.createElement("div");
-                formRow.className = "flex gap-2";
-
-                const input = document.createElement("input");
-                input.type = "text";
-                input.value = val;
-                input.placeholder = "Signification mot par mot...";
-                input.className = "flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm";
-                input.oninput = (e) => { acronymInputs[item.code] = e.target.value; };
-                input.onkeydown = (e) => {
-                    if (e.key === "Enter") {
-                        acronymChecked[item.code] = true;
-                        renderAcronymsGrid();
-                    }
-                };
-
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.textContent = "Vérifier";
-                btn.className = "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0";
-                btn.onclick = () => {
-                    acronymChecked[item.code] = true;
-                    renderAcronymsGrid();
-                };
-
-                formRow.append(input, btn);
-                card.append(topRow, formRow);
-
-                if (checked) {
-                    const fb = document.createElement("div");
-                    fb.className = `mt-2.5 text-xs leading-relaxed ${isOk ? "text-emerald-950" : "text-amber-950"}`;
-                    fb.innerHTML = `
-                        <div class="font-bold">${isOk ? "✓ Exact" : "✕ À revoir"}</div>
-                        <div><span class="font-semibold">EN :</span> ${escapeHtml(item.full)}</div>
-                        <div><span class="font-semibold">FR :</span> ${escapeHtml(item.fr)}</div>
-                    `;
-                    card.appendChild(fb);
-                }
-                grid.appendChild(card);
-            });
-
+            }).join("");
             document.getElementById("acronym-score").textContent = `${okCount} / ${TOP_ACRONYMS.length}`;
+            list.querySelectorAll(".acr-input").forEach(inp => {
+                inp.addEventListener("input", (e) => {
+                    acronymInputs[Number(e.target.dataset.acrIdx)] = e.target.value;
+                });
+            });
         }
 
         let drawSize = 20;
@@ -925,16 +504,17 @@
         }
 
         function prepareSession() {
-            const picked = shuffleArray(BANK).slice(0, Math.min(drawSize, BANK.length));
-            const seenInSession = new Set();
-            const uniquePicked = picked.filter(q => {
-                const key = `${q.type}::${normalizePhrase(q.q)}`;
-                if (seenInSession.has(key)) return false;
-                seenInSession.add(key);
-                return true;
-            });
-
-            sessionQuestions = uniquePicked.map(q => {
+            const dedupedBank = [];
+            const seen = new Set();
+            for (const q of BANK) {
+                const k = `${q.type}::${normalizePhrase(q.q)}`;
+                if (!seen.has(k)) {
+                    seen.add(k);
+                    dedupedBank.push(q);
+                }
+            }
+            const picked = shuffleArray(dedupedBank).slice(0, Math.min(drawSize, dedupedBank.length));
+            sessionQuestions = picked.map(q => {
                 if (q.type === "qcu") {
                     const pairs = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
                     const sh = shuffleArray(pairs);
@@ -953,7 +533,6 @@
                 }
                 return { ...q };
             });
-
             answers = {};
             orderDrafts = {};
             isExpired = false;
@@ -1034,7 +613,7 @@
             }
             if (q.type === "order") {
                 const ok = JSON.stringify(val) === JSON.stringify(q.items);
-                return { answered: true, correct: ok, display: val.join(" → ") };
+                return { answered: true, correct: ok, display: val.join(" -> ") };
             }
             return { answered: false, correct: false, display: "" };
         }
@@ -1058,6 +637,14 @@
             document.getElementById("grade-20").textContent = s.grade20.toFixed(1);
             const pct = sessionQuestions.length ? Math.round((s.answered / sessionQuestions.length) * 100) : 0;
             document.getElementById("progress-bar").style.width = `${pct}%`;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
         function renderQuestions() {
@@ -1137,7 +724,7 @@
                     inp.type = "text";
                     inp.value = answers[q.id] || "";
                     inp.disabled = ev.answered || isExpired;
-                    inp.placeholder = "Saisir la réponse...";
+                    inp.placeholder = "Saisir l'acronyme ou la signification...";
                     inp.className = "flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm";
                     const btn = document.createElement("button");
                     btn.type = "button";
@@ -1149,8 +736,8 @@
                 }
 
                 if (q.type === "order") {
-                    const current = ev.answered ? answers[q.id] : (orderDrafts[q.id] || [...q.shuffledItems]);
-                    if (!ev.answered && !orderDrafts[q.id]) orderDrafts[q.id] = [...current];
+                    if (!orderDrafts[q.id]) orderDrafts[q.id] = [...q.shuffledItems];
+                    const current = ev.answered ? answers[q.id] : orderDrafts[q.id];
                     body.className = "space-y-2";
                     current.forEach((item, pos) => {
                         const row = document.createElement("div");
@@ -1165,7 +752,7 @@
                         up.disabled = ev.answered || isExpired || pos === 0;
                         up.className = "px-2 py-1 rounded bg-white border text-xs font-bold disabled:opacity-40";
                         up.onclick = () => {
-                            const next = [...(orderDrafts[q.id] || current)];
+                            const next = [...orderDrafts[q.id]];
                             [next[pos - 1], next[pos]] = [next[pos], next[pos - 1]];
                             orderDrafts[q.id] = next;
                             renderQuestions();
@@ -1176,7 +763,7 @@
                         down.disabled = ev.answered || isExpired || pos === current.length - 1;
                         down.className = "px-2 py-1 rounded bg-white border text-xs font-bold disabled:opacity-40";
                         down.onclick = () => {
-                            const next = [...(orderDrafts[q.id] || current)];
+                            const next = [...orderDrafts[q.id]];
                             [next[pos + 1], next[pos]] = [next[pos], next[pos + 1]];
                             orderDrafts[q.id] = next;
                             renderQuestions();
@@ -1190,11 +777,7 @@
                         valBtn.type = "button";
                         valBtn.textContent = "Valider l'ordre";
                         valBtn.className = "mt-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold";
-                        valBtn.onclick = () => {
-                            answers[q.id] = [...(orderDrafts[q.id] || current)];
-                            updateStats();
-                            renderQuestions();
-                        };
+                        valBtn.onclick = () => { answers[q.id] = [...orderDrafts[q.id]]; updateStats(); renderQuestions(); };
                         body.appendChild(valBtn);
                     }
                 }
@@ -1204,9 +787,9 @@
                 if (ev.answered) {
                     const fb = document.createElement("div");
                     fb.className = `mt-4 p-4 rounded-xl border text-sm leading-relaxed ${ev.correct ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-amber-50 border-amber-200 text-amber-950"}`;
-                    const expected = q.type === "text" ? q.accept.join(" / ") : q.type === "order" ? q.items.join(" → ") : q.type === "qcm" ? q.ans.map(i => q.opts[i]).join(" • ") : q.opts[q.ans];
+                    const expected = q.type === "text" ? q.accept.join(" / ") : q.type === "order" ? q.items.join(" -> ") : q.type === "qcm" ? q.ans.map(i => q.opts[i]).join(" • ") : q.opts[q.ans];
                     fb.innerHTML = `
-                        <div class="font-bold mb-1">${ev.correct ? "✓ Bonne réponse" : "✕ Réponse à revoir"} — <span class="font-mono text-xs">${escapeHtml(q.ref)}</span></div>
+                        <div class="font-bold mb-1">${ev.correct ? "Bonne réponse" : "Réponse à revoir"} — <span class="font-mono text-xs">${escapeHtml(q.ref)}</span></div>
                         <div class="text-xs opacity-80 mb-1">Votre réponse : ${escapeHtml(ev.display || "(vide)")} • Attendu : ${escapeHtml(expected)}</div>
                         <p>${escapeHtml(q.exp)}</p>
                     `;
@@ -1259,37 +842,38 @@
             document.getElementById("btn-toggle-vocab").onclick = () => {
                 const panel = document.getElementById("vocab-panel");
                 panel.classList.toggle("hidden");
-                if (!panel.classList.contains("hidden")) {
-                    document.getElementById("acronyms-panel").classList.add("hidden");
-                    renderVocab(document.getElementById("vocab-search").value);
-                }
+                if (!panel.classList.contains("hidden")) renderVocab(document.getElementById("vocab-search").value);
             };
+            document.getElementById("btn-close-vocab").onclick = () => {
+                document.getElementById("vocab-panel").classList.add("hidden");
+            };
+            document.getElementById("vocab-search").addEventListener("input", (e) => renderVocab(e.target.value));
             document.getElementById("btn-toggle-acronyms").onclick = () => {
                 const panel = document.getElementById("acronyms-panel");
                 panel.classList.toggle("hidden");
-                if (!panel.classList.contains("hidden")) {
-                    document.getElementById("vocab-panel").classList.add("hidden");
-                    renderAcronymsGrid();
-                }
+                if (!panel.classList.contains("hidden")) renderAcronyms();
             };
-            document.getElementById("btn-close-acronyms").onclick = () => document.getElementById("acronyms-panel").classList.add("hidden");
-            document.getElementById("btn-check-all-acronyms").onclick = () => {
-                TOP_ACRONYMS.forEach(item => { acronymChecked[item.code] = true; });
-                renderAcronymsGrid();
+            document.getElementById("btn-close-acronyms").onclick = () => {
+                document.getElementById("acronyms-panel").classList.add("hidden");
+            };
+            document.getElementById("btn-check-acronyms").onclick = () => {
+                acronymChecked = true;
+                renderAcronyms();
             };
             document.getElementById("btn-reset-acronyms").onclick = () => {
-                TOP_ACRONYMS.forEach(item => { delete acronymInputs[item.code]; delete acronymChecked[item.code]; });
-                renderAcronymsGrid();
+                acronymInputs = {};
+                acronymChecked = false;
+                renderAcronyms();
             };
-            document.getElementById("btn-close-vocab").onclick = () => document.getElementById("vocab-panel").classList.add("hidden");
-            document.getElementById("vocab-search").addEventListener("input", (e) => renderVocab(e.target.value));
             document.getElementById("btn-timeout-bilan").onclick = () => {
                 renderSummary();
                 document.getElementById("summary-panel").classList.remove("hidden");
             };
-            document.getElementById("btn-close-summary").onclick = () => document.getElementById("summary-panel").classList.add("hidden");
+            document.getElementById("btn-close-summary").onclick = () => {
+                document.getElementById("summary-panel").classList.add("hidden");
+            };
             renderVocab();
-            renderAcronymsGrid();
+            renderAcronyms();
             prepareSession();
         });
     </script>
