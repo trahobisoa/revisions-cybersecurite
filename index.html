@@ -358,21 +358,6 @@
             ...TOP_ACRONYMS.map((acr, i) => ({
                 c: CHAP_INDEX_MAP[acr.chap] ?? (i % 6),
                 type: "qcu",
-                tag: "Signification proche",
-                q: `Quelle définition correspond exactement à l'acronyme ${acr.code} ?`,
-                opts: [
-                    `${acr.full} (${acr.fr}).`,
-                    `Protocole de transport chiffré sans état pour couches L2/L3.`,
-                    `Mécanisme d'indexation de clés asymétriques dans un HSM.`,
-                    `Algorithme de compression différentielle pour journaux SIEM.`
-                ],
-                ans: 0,
-                ref: acr.chap,
-                exp: `${acr.code} signifie ${acr.full} (${acr.fr}).`
-            })),
-            ...TOP_ACRONYMS.map((acr, i) => ({
-                c: CHAP_INDEX_MAP[acr.chap] ?? (i % 6),
-                type: "qcu",
                 tag: "Rôle en audit",
                 q: `Dans quel objectif mobilise-t-on ${acr.code} lors d'une revue de sécurité ?`,
                 opts: [
@@ -387,18 +372,18 @@
             })),
             ...TOP_ACRONYMS.slice(0, 18).map((acr, i) => ({
                 c: CHAP_INDEX_MAP[acr.chap] ?? (i % 6),
-                type: "qcu",
-                tag: "Piège d'examen",
-                q: `Quelle affirmation est fausse au sujet de ${acr.code} ?`,
+                type: "qcm",
+                tag: "Bonnes pratiques (multi-réponses)",
+                q: `Quelles affirmations sont exactes au sujet de ${acr.code} ?`,
                 opts: [
-                    `${acr.code} dispense à lui seul de toute défense en profondeur et de revue humaine.`,
                     `${acr.code} est rattaché au périmètre de ${acr.chap}.`,
                     `${acr.code} s'intègre dans une démarche de maîtrise des risques.`,
-                    `La documentation de ${acr.code} facilite la traçabilité.`
+                    `La documentation de ${acr.code} facilite la traçabilité.`,
+                    `${acr.code} dispense à lui seul de toute défense en profondeur et de revue humaine.`
                 ],
-                ans: 0,
+                ans: [0, 1, 2],
                 ref: acr.chap,
-                exp: `Piège classique : aucun sigle ou outil ne remplace la défense en profondeur.`
+                exp: `Réflexe QCM : coche les 3 propriétés exactes ; aucun sigle ou outil ne remplace la défense en profondeur.`
             })),
             { c: 5, type: "qcu", tag: "Matrice résiduelle", q: "Pourquoi l'absence de matrice résiduelle fragilise-t-elle un dossier d'analyse de risques ?", opts: ["Elle ne démontre pas que les mesures ramènent l'exposition sous le seuil acceptable.", "Elle empêche le calcul de l'empreinte SHA-256.", "Elle interdit l'usage d'une échelle paire.", "Elle bloque le chiffrement TLS."], ans: 0, ref: "Chap. 6, p. 12-13", exp: "La matrice résiduelle justifie la décision d'acceptation du porteur de risque." },
             { c: 5, type: "qcu", tag: "Bibliographie", q: "Quel rôle joue une bibliographie normée dans un rapport d'analyse de risques ?", opts: ["Ancrer échelles, menaces et hypothèses dans des sources vérifiables.", "Remplacer l'identification des biens supports.", "Supprimer la phase de traitement.", "Éviter la validation métier."], ans: 0, ref: "Chap. 6, p. 5-13", exp: "Elle renforce la crédibilité et l'auditabilité des choix méthodologiques." },
