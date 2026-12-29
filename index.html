@@ -541,6 +541,7 @@ const VOCAB=L(`
         }
 
         let drawSize = 20;
+        let current = 0;
         let activeChapter = -1;
         let sessionQuestions = [];
         let answers = {};
@@ -612,6 +613,7 @@ const VOCAB=L(`
             });
             answers = {};
             orderDrafts = {};
+            current = 0;
             isExpired = false;
             remainingSec = 30 * 60;
             stopTimer();
@@ -661,7 +663,7 @@ const VOCAB=L(`
             allBtn.type = "button";
             allBtn.textContent = `Tous (${sessionQuestions.length})`;
             allBtn.className = activeChapter === -1 ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white" : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200";
-            allBtn.onclick = () => { activeChapter = -1; renderFilters(); renderQuestions(); };
+            allBtn.onclick = () => { activeChapter = -1; current = 0; renderFilters(); renderQuestions(); };
             el.appendChild(allBtn);
 
             CHAPTERS.forEach((name, idx) => {
@@ -670,7 +672,7 @@ const VOCAB=L(`
                 btn.type = "button";
                 btn.textContent = `${name.split(":")[0]} (${count})`;
                 btn.className = activeChapter === idx ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white" : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200";
-                btn.onclick = () => { activeChapter = idx; renderFilters(); renderQuestions(); };
+                btn.onclick = () => { activeChapter = idx; current = 0; renderFilters(); renderQuestions(); };
                 el.appendChild(btn);
             });
         }
@@ -729,7 +731,9 @@ const VOCAB=L(`
             container.innerHTML = "";
             const list = activeChapter === -1 ? sessionQuestions : sessionQuestions.filter(q => q.c === activeChapter);
 
-            list.forEach((q, idx) => {
+            current = Math.max(0, Math.min(current, list.length - 1));
+            list.slice(current, current + 1).forEach((q) => {
+                const idx = current;
                 const ev = evaluateQuestion(q, answers[q.id]);
                 const card = document.createElement("article");
                 card.className = "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm";
@@ -738,6 +742,7 @@ const VOCAB=L(`
                 card.innerHTML = `
                     <div class="flex flex-wrap items-center gap-2 mb-3">
                         <span class="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                        <span class="text-xs font-bold text-slate-500">sur ${list.length}</span>
                         <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-100">${escapeHtml(CHAPTERS[q.c])}</span>
                         <span class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">${typeLabel}</span>
                         <span class="text-xs text-slate-500">${escapeHtml(q.tag)}</span>
@@ -872,6 +877,30 @@ const VOCAB=L(`
                     card.appendChild(fb);
                 }
 
+                const nav = document.createElement("div");
+                nav.className = "mt-4 flex justify-between gap-3";
+                const button = (label, cls, action) => {
+                    const b = document.createElement("button");
+                    b.type = "button";
+                    b.textContent = label;
+                    b.className = "px-4 py-2 rounded-xl text-sm font-semibold disabled:opacity-40 " + cls;
+                    b.onclick = action;
+                    return b;
+                };
+                const prev = button("← Précédente", "bg-slate-100 text-slate-700", () => { current--; renderQuestions(); });
+                prev.disabled = current === 0;
+                const last = current === list.length - 1;
+                const next = button(last ? "Voir le bilan" : ev.answered ? "Question suivante →" : "Passer →",
+                    ev.answered ? "bg-rose-600 text-white" : "bg-slate-100 text-slate-700",
+                    () => {
+                        if (!last) { current++; renderQuestions(); return; }
+                        renderSummary();
+                        const panel = document.getElementById("summary-panel");
+                        panel.classList.remove("hidden");
+                        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+                    });
+                nav.append(prev, next);
+                card.appendChild(nav);
                 container.appendChild(card);
             });
         }
