@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QCM Cybersécurité — Master 2 I2A (200+ questions)</title>
+    <title>QCM Cybersécurité — Master 2 I2A (300+ questions)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,10 +31,10 @@
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
                             Master 2 I2A • 6 Chapitres
                         </span>
-                        <span id="bank-meta" class="text-xs text-slate-500 font-medium">Banque : 200+ questions • Tirage Moodle : 20 / 50 / 100</span>
+                        <span id="bank-meta" class="text-xs text-slate-500 font-medium">Banque : 300+ questions • Tirage Moodle : 20 / 50 / 100</span>
                     </div>
                     <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
-                        Entraînement Cybersécurité (30 min • QCU / QCM / Saisie / Ordre)
+                        Entraînement Cybersécurité (30 min • QCU / QCM / Saisie / Acronymes)
                     </h1>
                 </div>
 
@@ -192,427 +192,276 @@
             "Chap. 6": 5
         };
 
-        const TOP_ACRONYMS = [
-            { code: "CVE", chap: "Chap. 1", full: "Common Vulnerabilities and Exposures", fr: "Vulnérabilités et expositions communes", accept: ["common vulnerabilities and exposures", "vulnerabilites et expositions communes"] },
-            { code: "CWE", chap: "Chap. 1", full: "Common Weakness Enumeration", fr: "Énumération des faiblesses communes", accept: ["common weakness enumeration", "enumeration des faiblesses communes"] },
-            { code: "CAPEC", chap: "Chap. 1", full: "Common Attack Pattern Enumeration and Classification", fr: "Énumération et classification des patrons d'attaque", accept: ["common attack pattern enumeration and classification", "enumeration et classification des patrons d attaque"] },
-            { code: "CVSS", chap: "Chap. 1", full: "Common Vulnerability Scoring System", fr: "Système commun d'évaluation des vulnérabilités", accept: ["common vulnerability scoring system", "systeme commun d evaluation des vulnerabilites"] },
-            { code: "SCADA", chap: "Chap. 1", full: "Supervisory Control and Data Acquisition", fr: "Télésurveillance et acquisition de données", accept: ["supervisory control and data acquisition", "telesurveillance et acquisition de donnees"] },
-            { code: "SIC", chap: "Chap. 1", full: "Système d'Information Critique", fr: "Système d'Information Critique", accept: ["systeme d information critique", "critical information system"] },
-            { code: "SA", chap: "Chap. 1", full: "Système d'Acquisition", fr: "Système d'Acquisition", accept: ["systeme d acquisition", "acquisition system"] },
-            { code: "STAD", chap: "Chap. 1", full: "Système de Traitement Automatisé de Données", fr: "Système de Traitement Automatisé de Données", accept: ["systeme de traitement automatise de donnees"] },
-            { code: "XSS", chap: "Chap. 2", full: "Cross-Site Scripting", fr: "Script intersites", accept: ["cross site scripting", "cross-site scripting", "script intersites"] },
-            { code: "CSP", chap: "Chap. 2", full: "Content Security Policy", fr: "Politique de sécurité du contenu", accept: ["content security policy", "content-security-policy", "politique de securite du contenu"] },
-            { code: "WAF", chap: "Chap. 2", full: "Web Application Firewall", fr: "Pare-feu applicatif web", accept: ["web application firewall", "pare feu applicatif web"] },
-            { code: "SQLi", chap: "Chap. 2", full: "SQL Injection", fr: "Injection SQL", accept: ["sql injection", "injection sql"] },
-            { code: "DOM", chap: "Chap. 2", full: "Document Object Model", fr: "Modèle objet de document", accept: ["document object model", "modele objet de document"] },
-            { code: "CSRF", chap: "Chap. 3", full: "Cross-Site Request Forgery", fr: "Falsification de requête intersites", accept: ["cross site request forgery", "cross-site request forgery", "falsification de requete intersites"] },
-            { code: "VGAS", chap: "Chap. 3", full: "Violations de Gestion d'Authentification et de Session", fr: "Violations de Gestion d'Authentification et de Session", accept: ["violations de gestion d authentification et de session"] },
-            { code: "XXE", chap: "Chap. 4", full: "XML External Entity", fr: "Entité externe XML", accept: ["xml external entity", "entite externe xml"] },
-            { code: "DTD", chap: "Chap. 4", full: "Document Type Definition", fr: "Définition de type de document", accept: ["document type definition", "definition de type de document"] },
-            { code: "SAML", chap: "Chap. 4", full: "Security Assertion Markup Language", fr: "Langage de balisage d'assertion de sécurité", accept: ["security assertion markup language"] },
-            { code: "SAST", chap: "Chap. 5", full: "Static Application Security Testing", fr: "Test de sécurité statique des applications", accept: ["static application security testing", "analyse statique"] },
-            { code: "DAST", chap: "Chap. 5", full: "Dynamic Application Security Testing", fr: "Test de sécurité dynamique des applications", accept: ["dynamic application security testing", "analyse dynamique"] },
-            { code: "DICT", chap: "Chap. 6", full: "Disponibilité, Intégrité, Confidentialité, Traçabilité", fr: "Disponibilité, Intégrité, Confidentialité, Traçabilité", accept: ["disponibilite integrite confidentialite tracabilite"] },
-            { code: "CIA", chap: "Chap. 6", full: "Confidentiality, Integrity, Availability", fr: "Confidentialité, Intégrité, Disponibilité", accept: ["confidentiality integrity availability", "confidentialite integrite disponibilite"] }
-        ];
-
-        // Distracteurs plausibles (confusions de couche, périmètre ou moment d'application)
-        const PLAUSIBLE_DISTRACTORS = {
-            role: [
-                "Remplacer la revue de code par un inventaire d'actifs automatisé.",
-                "Limiter l'analyse aux seuls composants exposés sur Internet.",
-                "Définir l'ordre de priorité des correctifs sans tenir compte du contexte."
-            ],
-            qcmTrap: [
-                "S'applique uniquement aux incidents détectés après mise en production.",
-                "Impose une signature cryptographique des journaux applicatifs.",
-                "Se limite aux vulnérabilités nécessitant une authentification préalable."
-            ]
-        };
-
         function normalizePhrase(str) {
-            return String(str || "")
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, " ")
-                .trim();
-        }
+ return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+const L=t=>t.trim().split("\n").map(l=>l.trim().split("~"));
+// code~développé~mauvais remplacements (ancien>nouveau)~chapitre
+const TOP_ACRONYMS=L(`
+DoS~Denial of Service~Denial>Disruption,Service>System~1
+DDoS~Distributed Denial of Service~Distributed>Dynamic,Distributed>Direct,Denial>Disruption~1
+DRDoS~Distributed Reflected Denial of Service~Reflected>Repeated,Reflected>Remote,Distributed>Dynamic~1
+ARP~Address Resolution Protocol~Resolution>Routing,Address>Access,Protocol>Process~1
+TCP~Transmission Control Protocol~Transmission>Transport,Control>Connection,Transmission>Transfer~1
+HIPS~Host Intrusion Prevention System~Prevention>Protection,Prevention>Detection,Host>Hybrid~1
+ANSSI~Agence Nationale de la Sécurité des Systèmes d'Information~Agence>Autorité,Sécurité>Sûreté,Systèmes>Services~1
+OWASP~Open Web Application Security Project~Project>Program,Open>Online,Security>Safety~1
+CVE~Common Vulnerabilities and Exposures~Exposures>Exploits,Exposures>Enumeration,Common>Critical~1
+CWE~Common Weakness Enumeration~Enumeration>Exposure,Weakness>Web,Common>Critical~1
+CAPEC~Common Attack Pattern Enumeration and Classification~Pattern>Path,Classification>Categorization,Enumeration>Exploitation~1
+CVSS~Common Vulnerability Scoring System~Scoring>Severity,System>Standard,Common>Computed~1
+NVD~National Vulnerability Database~National>Network,Database>Directory,Vulnerability>Virus~1
+STAD~Système de Traitement Automatisé de Données~Traitement>Transfert,Automatisé>Automatique,Traitement>Transmission~1
+XSS~Cross-Site Scripting~Scripting>Spoofing,Cross-Site>Cross-Server,Scripting>Sniffing~2
+SQL~Structured Query Language~Structured>Standard,Query>Question,Structured>Server~2
+WAF~Web Application Firewall~Firewall>Filter,Application>Access~2
+DOM~Document Object Model~Object>Oriented,Model>Module~2
+CSRF~Cross-Site Request Forgery~Forgery>Falsification,Request>Response,Forgery>Fraud~3
+VGAS~Violation de Gestion d'Authentification et de Session~Violation>Vulnérabilité,Authentification>Autorisation,Session>Sécurité~3
+SSL~Secure Sockets Layer~Sockets>Session,Secure>Security,Layer>Level~3
+SSH~Secure Shell~Secure>Safe,Shell>Socket,Shell>Session~1
+HTTP~HyperText Transfer Protocol~Transfer>Transmission,HyperText>HyperTransfer,Transfer>Transport~3
+XXE~XML External Entity~External>Extended,Entity>Element,External>Embedded~4
+XML~eXtensible Markup Language~Markup>Mark,eXtensible>eXternal,Language>Level~4
+DTD~Document Type Definition~Definition>Declaration,Type>Tree,Document>Data~4
+XSD~XML Schema Definition~Definition>Declaration,Schema>Structure~4
+SGML~Standard Generalized Markup Language~Generalized>Graphical,Standard>Structured~4
+HTML~HyperText Markup Language~Markup>Making,HyperText>HighText~4
+SOAP~Simple Object Access Protocol~Access>Application,Simple>Secure,Object>Online~4
+XML-RPC~XML Remote Procedure Call~Procedure>Process,Call>Control~4
+SAML~Security Assertion Markup Language~Assertion>Authentication,Assertion>Access,Security>Session~4
+SSO~Single Sign-On~Single>Secure,Sign-On>Sign-Out,Single>Shared~4
+FPI~Formal Public Identifier~Formal>File,Public>Private,Identifier>Index~4
+URI~Uniform Resource Identifier~Identifier>Indicator,Uniform>Universal~4
+SAST~Static Application Security Testing~Static>Source,Security>System~5
+DAST~Dynamic Application Security Testing~Dynamic>Distributed,Security>System~5
+RFI~Remote File Inclusion~Inclusion>Injection,Remote>Reflected~5
+LFI~Local File Inclusion~Inclusion>Injection,Local>Linked~5
+PoC~Proof of Concept~Proof>Process,Concept>Compromise~3
+DICT~Disponibilité Intégrité Confidentialité Traçabilité~Traçabilité>Transparence,Disponibilité>Défense,Intégrité>Imputabilité~6
+CID~Confidentialité Intégrité Disponibilité~Intégrité>Imputabilité,Confidentialité>Conformité~6
+CIA~Confidentiality Integrity Availability~Integrity>Identity,Availability>Accountability,Availability>Authentication~6
+SI~Système d'Information~Information>Informatique,Système>Service~6
+AMDEC~Analyse des Modes de Défaillance de leurs Effets et de leur Criticité~Modes>Moyens,Criticité>Coût,Défaillance>Défense~6
+MéHARi~Méthode Harmonisée d'Analyse des Risques~Harmonisée>Hiérarchisée,Méthode>Matrice~6
+ISO~International Organization for Standardization~Organization>Office,Standardization>Security~6
+`).map(([code,full,sw,c])=>({code,full,fr:full,chap:"Chap. "+c,wrong:sw.split(",").map(x=>{const[a,b]=x.split(">");return full.replace(a,b)}),accept:[full]}));
 
-        const CORE_QUESTIONS = [
-            { id: 1, c: 0, type: "text", tag: "Acronyme", q: "Quel acronyme désigne la base publique de vulnérabilités identifiées par MITRE ?", accept: ["cve"], ref: "Chap. 1, p. 87-89", exp: "CVE (Common Vulnerabilities and Exposures) identifie chaque vulnérabilité connue par un code normalisé." },
-            { id: 2, c: 0, type: "text", tag: "Acronyme", q: "Quel acronyme désigne la taxonomie des faiblesses logicielles en amont du code ?", accept: ["cwe"], ref: "Chap. 1, p. 89-92", exp: "CWE (Common Weakness Enumeration) regroupe les défauts de conception ou d'implémentation à l'origine de CVE." },
-            { id: 3, c: 0, type: "qcu", tag: "SIC & SA", q: "Quelle distinction sépare un système d'information critique (SIC) d'un système d'acquisition (SA) ?", opts: ["Le SIC traite et orchestre les données métier/contrôle ; le SA collecte les mesures physiques.", "Le SIC remplace les automates industriels ; le SA gère l'authentification SSO.", "Le SIC ne fonctionne que hors ligne ; le SA audite les journaux DNS.", "Le SIC chiffre les disques ; le SA compile les requêtes SQL."], ans: 0, ref: "Chap. 1, p. 30-35", exp: "Le système d'acquisition (SA) capte l'état physique et alimente supervision/contrôle et SIC." },
-            { id: 4, c: 0, type: "order", tag: "Disclosure", q: "Ordonnez ces étapes d'une divulgation coordonnée (du début à la fin) :", items: ["Détection et vérification de la faille", "Notification privée à l'éditeur", "Développement et test du correctif", "Publication coordonnée de l'avis"], ref: "Chap. 1, p. 96-97", exp: "La divulgation coordonnée réduit la fenêtre d'exposition zero-day en laissant l'éditeur préparer un correctif." },
-            { id: 5, c: 1, type: "qcu", tag: "Sink XSS", q: "Pourquoi l'identification d'un sink est-elle centrale lors d'un audit XSS ?", opts: ["C'est le point de sortie vers le DOM ou la réponse où l'encodage contextuel doit s'appliquer.", "C'est le module qui génère le sel des cookies de session.", "C'est le pare-feu réseau qui bloque ICMP.", "C'est le schéma XSD qui valide SAML."], ans: 0, ref: "Chap. 2, p. 10-12", exp: "Un sink (echo, innerHTML, document.write) fixe le contexte d'interprétation." },
-            { id: 6, c: 1, type: "qcu", tag: "Blind SQLi", q: "Comment distinguer une SQLi aveugle booléenne d'une SQLi aveugle temporelle ?", opts: ["La première s'appuie sur des écarts de réponse/état ; la seconde sur des délais mesurés.", "La première exige l'affichage complet des tables ; la seconde désactive le parseur SQL.", "La première ne cible que PostgreSQL ; la seconde cible les cookies.", "La première utilise XPath ; la seconde remplace SELECT par DROP."], ans: 0, ref: "Chap. 2, p. 17-18", exp: "Sans message d'erreur, l'inférence repose sur des conditions vraies/fausses ou sur la temporisation." },
-            { id: 7, c: 1, type: "qcm", tag: "Requêtes préparées", q: "Quels bénéfices apportent les requêtes préparées face aux injections SQL ?", opts: ["Séparation de la structure et des paramètres", "Neutralisation des ruptures de chaîne", "Réutilisation côté pilote", "Suppression des contrôles d'autorisation"], ans: [0, 1, 2], ref: "Chap. 2, p. 19", exp: "Les requêtes préparées empêchent l'entrée de modifier l'AST SQL, sans remplacer les contrôles d'accès." },
-            { id: 8, c: 2, type: "qcu", tag: "CSRF", q: "Quelle limite conserve un jeton anti-CSRF mal lié à la session utilisateur ?", opts: ["Un jeton statique ou non vérifié n'empêche pas la forge de requêtes.", "Un jeton lié à la session force l'envoi sur HTTP en clair.", "Un jeton désactive la politique d'origine du navigateur.", "Un jeton remplace l'authentification multi-facteurs."], ans: 0, ref: "Chap. 3, p. 8-9", exp: "Le Synchronizer Token doit être imprévisible, associé à la session active et vérifié côté serveur." },
-            { id: 9, c: 2, type: "text", tag: "Cookie", q: "Quel attribut de cookie limite l'accès depuis JavaScript (document.cookie) ?", accept: ["httponly"], ref: "Chap. 3, p. 17", exp: "HttpOnly réduit l'exposition du cookie de session face à une XSS." },
-            { id: 10, c: 3, type: "qcu", tag: "Out-of-Band XXE", q: "Quel rôle joue le canal hors-bande dans une attaque Blind XXE ?", opts: ["Exfiltrer le contenu lu vers un serveur contrôlé lorsque la réponse est muette.", "Chiffrer la DTD locale avec une clé symétrique.", "Forcer l'ignorance de l'en-tête Content-Type.", "Compresser l'arbre DOM avant validation."], ans: 0, ref: "Chap. 4, p. 12-14", exp: "En Blind XXE, une entité paramètre et une DTD externe permettent d'exfiltrer via un canal sortant." },
-            { id: 11, c: 3, type: "qcm", tag: "Durcissement XML", q: "Quelles mesures réduisent fortement la surface d'attaque XXE ?", opts: ["Désactivation des DTD dans le parseur", "Désactivation des entités externes", "Limitation de taille/profondeur", "Autorisation des entités SYSTEM locales"], ans: [0, 1, 2], ref: "Chap. 4, p. 14", exp: "Désactiver les DTD et l'accès aux ressources externes reste la défense la plus fiable." },
-            { id: 12, c: 4, type: "qcu", tag: "SAST / DAST", q: "Quelle complémentarité résume le couple SAST / DAST ?", opts: ["SAST analyse le code sans exécution ; DAST observe le comportement réel et la configuration.", "SAST remplace les tests unitaires ; DAST corrige les requêtes SQL.", "SAST ne couvre que le réseau ; DAST lit les Dockerfiles.", "SAST calcule le CVSS ; DAST rédige le RGPD."], ans: 0, ref: "Chap. 5, p. 3-5", exp: "SAST couvre des branches peu atteintes ; DAST teste l'application en fonctionnement." },
-            { id: 13, c: 4, type: "order", tag: "Pentest", q: "Placez dans l'ordre ces phases d'audit offensif encadré :", items: ["Cadrage et autorisation", "Reconnaissance et cartographie", "Détection et exploitation contrôlée", "Restitution et nettoyage"], ref: "Chap. 5, p. 6-9", exp: "Le cadrage précède la collecte et l'exploitation contrôlée, puis la restitution inclut le nettoyage." },
-            { id: 14, c: 5, type: "text", tag: "Référentiel", q: "Quel cadre d'analyse de risques est promu par l'ANSSI en France (2 mots) ?", accept: ["ebios rm", "ebios-rm"], ref: "Chap. 6, p. 5-6", exp: "EBIOS Risk Manager structure l'appréciation des risques et le traitement du risque résiduel." },
-            { id: 15, c: 5, type: "qcu", tag: "Risque brut / résiduel", q: "Quelle différence oppose risque brut et risque résiduel ?", opts: ["Avant mesures vs après mise en œuvre des mesures.", "Après mesures vs après transfert assurantiel.", "Vraisemblance initiale vs gravité pondérée.", "Périmètre interne vs périmètre externe."], ans: 0, ref: "Chap. 6, p. 4 & 13", exp: "Le risque résiduel mesure ce qui subsiste après traitement et doit être accepté." }
-        ];
+// Groupes de notions proches : [chapitre, thème, saisie possible, "terme~définition"]
+const G=[
+[0,"Terminologie",1,`Attaque~Action malveillante tentant de contourner les fonctions de sécurité d'un système
+Menace~Violation potentielle de la sécurité
+Risque~Combinaison de la probabilité d'un événement et de ses conséquences
+Vulnérabilité~Faute dans la spécification, la conception, la configuration ou l'usage d'un système
+Zero-day~Faille exploitable pour laquelle aucune protection n'existe encore`],
+[0,"Malwares",1,`Virus~Code greffé à un programme hôte, capable de se reproduire
+Ver/Worm~Se propage seul par le réseau, sans programme hôte
+Trojan/Cheval de Troie~Donne accès aux ressources de la machine à l'insu de l'utilisateur
+Spyware~Envoie des informations depuis la machine, sans se propager de lui-même
+Adware~Affiche des publicités non sollicitées
+Browser hijacker~Modifie le navigateur sans permission
+Ransomware/Rançongiciel~Chiffre les données et réclame un paiement pour la clé
+Botnet~Réseau de machines zombies servant de relais à des attaques
+Keylogger~Enregistre les frappes clavier, par logiciel ou matériel`],
+[0,"Attaques réseau",1,`IP spoofing~Parodie l'adresse IP d'une autre machine
+ARP spoofing~Corrompt le cache des associations adresse IP / adresse MAC
+TCP session hijacking~Détourne une connexion déjà authentifiée à son ouverture
+Smurf~Déni de service où un réseau cible sert d'amplificateur via une IP usurpée
+Man-in-the-middle~Écoute et falsifie les échanges entre deux interlocuteurs
+Sniffer~Analyseur de trames réseau (Tcpdump, Wireshark)
+Phishing/Hameçonnage~Faire croire à un site de confiance pour soutirer des données
+Defacement/Défiguration~Modification de l'apparence d'un site web pour des raisons politiques ou criminelles`],
+[0,"Acteurs",1,`White Hat~Autorisé à attaquer pour trouver les failles avant les vrais attaquants
+Black Hat~Attaquant mal intentionné, aussi appelé cracker
+Grey Hat~Peut signaler une faille mais aussi en profiter (porte dérobée, revente)
+Bug bounty~Récompense proposée pour toute vulnérabilité découverte
+Hacktiviste~Pirate motivé par la liberté d'expression et d'information`],
+[0,"Divulgation",1,`Full disclosure~Publication immédiate et sans restriction de l'analyse d'une faille
+Coordinated disclosure~Signalement à l'organisation, puis publication après le correctif
+Non-disclosure~Faille gardée secrète, pour être revendue ou par choix de l'entreprise`],
+[0,"Référentiels",1,`CVE~Dictionnaire des vulnérabilités connues : un problème, une référence
+CWE~Recense les causes des vulnérabilités, les faiblesses en amont
+CAPEC~Catalogue de patrons d'attaque avec prérequis et conséquences
+CVSS~Note de gravité agrégeant métriques de base, temporelle et d'environnement
+OWASP~Communauté proposant un Top 10, des guides et l'application WebGoat
+NVD~Base américaine donnant accès aux vulnérabilités CVE
+MITRE~Organisme sous l'égide duquel sont gérés CVE, CWE et CAPEC`],
+[0,"Propriétés de sécurité",1,`Confidentialité~Seuls les acteurs autorisés accèdent à l'information
+Intégrité~Seuls les acteurs autorisés créent, modifient ou suppriment l'information
+Disponibilité~Les acteurs autorisés accèdent à l'information quand ils le veulent
+Auditabilité~Possibilité de tracer les événements sur le système
+Non-répudiation~Impossibilité de nier sa participation à un traitement`],
+[0,"Peines (art. 323)",0,`Art. 323-1, accès ou maintien frauduleux simple~2 ans et 60 000 €
+Art. 323-1 avec suppression ou modification de données~3 ans et 100 000 €
+Art. 323-2, entrave au fonctionnement d'un STAD~5 ans et 150 000 €
+Art. 323-2 contre un STAD de données personnelles de l'État~7 ans et 300 000 €`],
+[1,"XSS",1,`XSS reflected~Donnée malveillante immédiatement renvoyée, souvent via un lien GET
+XSS stored~Script conservé par le serveur et servi ensuite à de nombreux visiteurs
+XSS basé sur le DOM~Variante où la donnée ne passe pas par le serveur
+Sink/Évier~Méthode qui redirige une donnée vers le navigateur, comme echo()
+Sanitisation~Analyse et nettoyage des données fournies par l'utilisateur
+Liste noire~Filtre qui neutralise les éléments définis comme dangereux
+Liste blanche~N'autorise que ce qui est attendu et sûr (recommandation OWASP)
+htmlspecialchars~Fonction PHP remplaçant les caractères spéciaux par des entités HTML
+HTMLPurifier~Bibliothèque spécialisée dans le nettoyage des données
+Sammy Worm~Ver XSS d'octobre 2005 ayant infecté plus d'un million de comptes MySpace`],
+[1,"SQLi",0,`Injection standard par quote~Rendre la requête incorrecte pour provoquer un message d'erreur
+Attaque UNION~Ajouter un second SELECT pour lire d'autres tables ou @@VERSION
+PiggyBacked queries~Enchaîner plusieurs requêtes en un envoi, par exemple un DROP TABLE
+SQLi Blind temporelle~Comparer les temps de réponse de deux requêtes
+SQLi Blind booléenne~Comparer les réponses obtenues avec OR TRUE et AND FALSE
+Requête préparée~Compiler la requête avant de lui fournir la valeur
+Contournement d'authentification~Saisir ' OR 1=1 ;# dans le champ identifiant`],
+[1,"Outils",1,`SQLmap~Outil Python menant une injection SQL de bout en bout
+Burp Suite~Proxy intrusif de PortSwigger
+ZAP~Proxy intrusif de l'OWASP
+Acunetix~Scanner commercial de vulnérabilités, cité avec AppScan
+Nmap~Explore un réseau et identifie systèmes et pare-feu
+Nessus~Scanner de sécurité auditant un système ou un réseau
+WebGoat~Application vulnérable de l'OWASP pour s'entraîner`],
+[2,"CSRF",0,`CSRF~Exploite la confiance de l'application envers son utilisateur
+XSS~Exploite la confiance de l'utilisateur envers l'application
+Synchronizer Token~Valeur aléatoire liée à la session, comparée par le serveur à la réception
+Entête Referer~Permet de vérifier l'origine d'une requête HTTP
+Session Riding~Autre nom du CSRF employé par Thomas Schreiber en 2004
+One-click attack~Surnom insistant sur la simplicité d'exploitation du CSRF
+Balise image de taille nulle~Déclenche silencieusement une action GET chez la victime connectée
+Ré-authentification~Exigence avant une fonction sensible même avec une session ouverte`],
+[2,"Sessions et cookies",0,`Attribut secure~Impose un protocole chiffré pour transmettre le cookie
+Attribut expires~Fixe une date de fin de validité qui doit être proche
+Attribut domain~Doit contenir uniquement l'adresse du serveur qui reçoit le cookie
+Attribut path~Souvent laissé à « / », ce qui constitue une faille importante
+URL Rewriting~Fait transiter l'identifiant de session dans chaque URL
+Salage~Protège côté serveur les mots de passe stockés dans la base
+Attaque walk-by~Exploiter une session restée ouverte sur un ordinateur public
+Tag no-cache~Empêche de resoumettre l'authentification via « page précédente »
+AUTOCOMPLETE=OFF~Empêche le navigateur de stocker les informations d'authentification`],
+[3,"XML",0,`standalone="no"~Indique des dépendances vers des entités externes
+encoding="utf-8"~Définit le jeu de caractères servant à parser
+DTD interne~Structure déclarée à l'intérieur du fichier XML
+DTD externe~Structure déclarée dans un fichier propre, appelé via SYSTEM
+#PCDATA~Contenu analysé par le parser
+Entité générale~Utilisable dans le corps du document XML
+Entité paramètre~Déclarée avec % et utilisable uniquement dans la DTD
+SYSTEM~Mot clé introduisant l'identificateur système (URI) d'une entité
+PUBLIC~Mot clé suivi d'un FPI puis d'une URL`],
+[3,"Attaques XXE",1,`Billion Laughs~Expansion exponentielle par plusieurs niveaux d'entités imbriquées
+Quadratic Blowup~Très nombreuses références à une seule entité très longue
+Out of Band Blind XXE~Exfiltration vers un serveur de l'attaquant quand rien n'est retourné
+SOAP~Protocole de messagerie XML sur HTTP, successeur de XML-RPC
+SAML~Standard XML d'échange d'identité et d'autorisation pour le SSO
+Fournisseur d'identité~Rôle SAML qui transmet les informations d'authentification du sujet
+Fournisseur de services~Rôle SAML qui prend la décision de contrôle d'accès`],
+[4,"Vocabulaire du test",1,`Crawler/Spider~Établit la cartographie des pages d'une application
+Faux négatif~Vulnérabilité existante non détectée
+Faux positif~Détection d'une vulnérabilité qui n'en est pas une
+Fuzzing~Corruption massive de données à des fins de test
+Proxy intrusif~Analyse et modifie les trames HTTP échangées
+Test de pénétration/Pentest~Tentative d'intrusion menée par des personnes de confiance
+Analyse statique~Recherche de défauts dans le code sans l'exécuter
+Test dynamique~Exécution du système avec injection de vecteurs d'attaque`],
+[4,"Phases du pentest",0,`Planification et préparation~Définir périmètre, objectifs, période et format du rapport
+Analyse de risque et collecte~Cartographier et identifier les points d'entrée
+Détection~Déterminer quelles vulnérabilités existent
+Exploitation~Choisir des cibles selon effort et sensibilité, puis tenter la pénétration
+Mise en forme des résultats~Rédiger le rapport en présentant d'abord les failles les plus sévères
+Nettoyage~Effacer les traces, par exemple les comptes créés pendant les tests`],
+[5,"Traitement du risque",1,`Réduction~Mettre en place des mesures diminuant vraisemblance ou impact
+Maintien~Conserver le risque en l'état
+Refus~Écarter le risque en ne s'y exposant pas
+Partage/Transfert~Faire porter une partie du risque par un tiers
+Risque brut~Niveau avant le plan de traitement
+Risque résiduel~Niveau après déploiement supposé efficace du plan de traitement
+Porteur du risque~Accepte le résiduel et vérifie le déploiement du plan`],
+[5,"Démarche et méthodes",0,`Identifier le contexte~Fixer le système à protéger et la frontière de l'étude
+Analyser les risques~Apprécier impact et vraisemblance, en qualitatif ou quantitatif
+Évaluer les risques~Comparer les niveaux aux critères d'acceptation
+EBIOS RM~Méthode soutenue par l'ANSSI
+MéHARi~Méthode harmonisée présentée par le CLUSIF
+ISO 27005~Norme précisant comment conduire une analyse de risque
+AMDEC~Méthode des modes de défaillance d'un produit ou d'un système
+Analyse coûts-avantages~Méthode quantitative comparant le prix d'une mesure à ses bénéfices`],
+[5,"Niveaux et traçabilité",0,`Gravité niveau 1~Négligeable, accepté par le projet sans mesure
+Gravité niveau 2~Faible, accepté par un responsable d'entité sans mesure
+Gravité niveau 3~Majeur, mesures obligatoires et résiduel accepté par un responsable d'entité
+Gravité niveau 4~Critique, direction informée et validant les résiduels
+Impact activité faible~Détérioration avec un client de moins de 4 h
+Impact activité significatif~Interruption de service de plus de 24 h
+Impact activité grave~Interruption de service de plus de 72 h`]
+];
 
-        const BANK = [...CORE_QUESTIONS];
-        const usedQuestions = new Set(BANK.map(item => `${item.type}::${normalizePhrase(item.q)}`));
-        let nextId = BANK.length + 1;
+// QCM : [chapitre, sujet, affirmations vraies, affirmations fausses] séparées par ;
+const M=[
+[0,"la divulgation et les acteurs","La coordinated disclosure semble faire consensus;La full disclosure peut forcer une organisation à réagir vite;Un white hat agit avec autorisation;Une faille non divulguée peut être revendue","La coordinated disclosure publie avant le correctif;Un grey hat agit toujours avec un mandat complet;La non-disclosure publie sans restriction;La full disclosure informe uniquement l'éditeur"],
+[0,"CVE, CWE, CAPEC et CVSS","CWE décrit les causes des vulnérabilités;CVE existe sous l'égide du MITRE depuis 1999;CAPEC précise prérequis et conséquences des attaques;CVSS comporte une métrique temporelle","CVE recense les faiblesses en amont du code;CWE attribue la note de gravité;CAPEC est la base des correctifs éditeurs;CVSS est un catalogue de patrons d'attaque"],
+[0,"les attaques réseau","SSH et SSL contribuent à contrer le sniffing;L'IP spoofing sert à masquer l'origine d'un DoS;Le vol de session TCP profite d'un contrôle fait seulement à l'ouverture;ARP spoofing permet un man-in-the-middle","Telnet et FTP chiffrent les échanges;Un ver a besoin d'un programme hôte;Le spyware se propage de lui-même;Le DoS vise avant tout à voler des données"],
+[1,"la défense contre le XSS","La liste blanche est recommandée par l'OWASP;Une liste noire peut être contournée par <scr<script>ipt>;echo() est un évier pour le XSS;Un WAF à liste blanche demande une forte configuration","La liste noire est plus sûre que la liste blanche;Les scanners détectent généralement bien le XSS persistant;Un XSS reflected est stocké durablement sur le serveur;L'URL encoding change le sens du vecteur pour le navigateur"],
+[1,"l'injection SQL","Les requêtes préparées compilent la requête avant de recevoir la valeur;Masquer les erreurs ne fait que retarder l'attaquant;Il n'existe pas de gardien côté client contre la SQLi;Elle peut menacer confidentialité, intégrité et authentification","Masquer les erreurs suffit à se protéger;Une SQLi Blind a des conséquences moindres sur la base;SQLmap se limite à la détection;La liste noire est la protection à privilégier"],
+[2,"la protection contre le CSRF","Un jeton de synchronisation est une protection efficace;Vérifier le Referer est une technique recevable;La victime doit avoir une session active;Les actions modifiant l'état doivent utiliser POST","N'accepter que POST suffit;Ajouter une étape de confirmation suffit;Le jeton doit être placé dans l'URL;Les scanners détectent de façon très fiable le CSRF"],
+[2,"la gestion de session","L'ID de session doit être régénéré à l'authentification;L'ID de session doit être long et aléatoire;Toute la session devrait être protégée par SSL;Les tentatives d'authentification doivent être limitées","Hacher le mot de passe côté client remplace SSL;Le mot de passe saisi lors d'un échec doit être journalisé;L'utilisateur peut choisir son ID de session;Le chiffrement des mots de passe est préférable au hachage"],
+[2,"les mots de passe","Une méthode hashée est préférée car non réversible;Ancien et nouveau mot de passe sont exigés au changement;Un mot de passe n'est jamais en clair dans le code source;On informe l'utilisateur de sa dernière connexion","Le chiffrement réversible est toujours recommandé;La réutilisation d'un ancien mot de passe est encouragée;Changer l'adresse mail ne demande aucune vérification;Les échecs de connexion ne sont pas enregistrés"],
+[3,"les conditions d'une XXE","L'application analyse des documents XML;Le parser traite les DTD;Le parser résout les entités externes;Les données injectées sont acceptées comme identificateur système","L'application doit utiliser une base SQL;La victime doit avoir une session ouverte;Le navigateur doit exécuter du JavaScript injecté;La réponse doit toujours afficher le fichier lu"],
+[3,"la protection contre les XXE","Désactiver les DTD est la meilleure protection;À défaut, désactiver les entités externes;À défaut, interdire l'inclusion de DTD externes;Désactiver les DTD protège aussi contre Billion Laughs","La liste blanche de caractères est la solution la plus simple;Désactiver les seules entités externes bloque Billion Laughs;XSD et DTD sont une même chose;Le HTTPS empêche les XXE"],
+[3,"les conséquences des XXE","Lecture de fichiers locaux;Déni de service;Scan de machines du réseau interne;Pivot vers des hôtes non exposés","Seul le navigateur de la victime est touché;Une XXE muette est inexploitable;Billion Laughs exige des entités externes;Les entités paramètres sont utilisables dans le corps XML"],
+[4,"les scanners","Ils fonctionnent en boîte noire;Ils commencent par un crawling;Ils peuvent produire faux positifs et faux négatifs;Ils demandent une configuration pour les pages authentifiées","Ils ont besoin du code source;Ils comprennent la logique métier de l'application;Ils garantissent une couverture complète;JSON, REST et AJAX sont toujours bien pris en charge"],
+[4,"le test de pénétration","Il n'existe pas de test de sécurité exhaustif;Le périmètre se définit pendant la planification;Techniques statiques et dynamiques sont complémentaires;Le staff vérifie le nettoyage","Il prouve que le système résiste à toute attaque;Une faille découverte est toujours facile à exploiter;Le nettoyage précède le rapport;Ses méthodes diffèrent totalement de celles des pirates"],
+[5,"l'analyse de risque","Elle doit être reproductible;Une échelle paire évite le biais vers le niveau médian;Elle doit être revue au moins une fois par an;Avec plusieurs critères d'impact, on retient le plus élevé","Il faut privilégier un nombre impair de niveaux;On retient la moyenne des critères d'impact;Le scanner accepte le risque résiduel;Elle est réalisée une seule fois par projet"]
+];
 
-        for (const acr of TOP_ACRONYMS) {
-            const c = CHAP_INDEX_MAP[acr.chap] ?? 0;
-            const q = `Citez mot par mot la signification de l'acronyme ${acr.code} (FR ou EN) :`;
-            const key = `text::${normalizePhrase(q)}`;
-            if (!usedQuestions.has(key)) {
-                usedQuestions.add(key);
-                BANK.push({
-                    id: nextId++,
-                    c,
-                    type: "text",
-                    tag: "Acronyme mot à mot",
-                    q,
-                    accept: acr.accept,
-                    ref: acr.chap,
-                    exp: `${acr.code} : ${acr.full} (FR : ${acr.fr}).`
-                });
-            }
-        }
+const BANK=[];let nid=1;
+const add=o=>BANK.push({id:nid++,ref:"Chap. "+(o.c+1),...o});
+const pick=(a,n)=>shuffleArray(a).slice(0,n);
+const qcu=(c,tag,key,q,good,bad,exp)=>add({c,type:"qcu",tag,key,q,opts:[good,...bad],ans:0,exp});
+TOP_ACRONYMS.forEach(a=>{const c=+a.chap.slice(-1)-1;
+ add({c,type:"text",tag:"Acronyme",key:a.code,q:`Développez l'acronyme ${a.code} :`,accept:a.accept,exp:`${a.code} : ${a.full}.`});
+ qcu(c,"Acronyme piège",a.code,`Quel est le développement exact de ${a.code} ?`,a.full,pick(a.wrong,3),`${a.code} : ${a.full}.`);});
+G.forEach(([c,tag,saisie,txt])=>{const r=L(txt);r.forEach(([t,d])=>{
+ const o=pick(r.filter(x=>x[0]!==t),3),names=t.split("/"),exp=`${names[0]} : ${d}.`+(tag.startsWith("Peines")?" Montants de la diapo du cours ; la loi du 24 janvier 2023 les a relevés (323-1 simple : 3 ans et 100 000 €).":""),pre=tag.startsWith("Peines")?"Selon la diapo du cours, ":"";
+ qcu(c,tag,t,`${pre}à quoi correspond « ${names[0]} » ?`.replace(/^à/,"À"),d,o.map(x=>x[1]),exp);
+ if(saisie&&Math.random()<.4)add({c,type:"text",tag:tag+" • saisie",key:t,q:`Quel terme correspond à : « ${d} » ?`,accept:names,exp});
+ else qcu(c,tag,t,`${pre}quelle notion correspond à : « ${d} » ?`.replace(/^q/,"Q"),names[0],o.map(x=>x[0].split("/")[0]),exp);});});
+M.forEach(([c,sujet,v,f])=>{const V=v.split(";"),F=f.split(";");[2,3,1,2].forEach((n,k)=>{
+ const rot=(a,m)=>Array.from({length:m},(_,i)=>a[(k+i)%4]);
+ add({c,type:"qcm",tag:"Multi-réponses",key:sujet+k,q:`Concernant ${sujet}, cochez les affirmations exactes :`,opts:[...rot(V,n),...rot(F,4-n)],ans:[...Array(n).keys()],exp:"Exactes : "+rot(V,n).join(" • ")});});});
+// Matrice de gravité du cours (lignes : impact 1 à 4 ; colonnes : vraisemblance 1 à 4)
+const VR=["Très peu probable","Peu probable","Probable","Très probable"],IM=["Faible","Modéré","Significatif","Grave"];
+[[1,1,1,2],[1,2,2,3],[1,2,3,4],[2,3,4,4]].forEach((row,i)=>row.forEach((n,j)=>qcu(5,"Matrice de gravité","m"+i+j,`Matrice du cours : impact « ${IM[i]} » et vraisemblance « ${VR[j]} » donnent quelle gravité ?`,"Niveau "+n,[1,2,3,4].filter(x=>x!==n).map(x=>"Niveau "+x),`Impact ${i+1} × vraisemblance ${j+1} : niveau ${n} dans la grille du cours.`)));
+[["0 à 20 %","Très peu probable"],["20 à 50 %","Peu probable"],["50 à 80 %","Probable"],["80 à 100 %","Très probable"]].forEach(([p,n])=>qcu(5,"Vraisemblance","v"+p,`Quel niveau de vraisemblance correspond à ${p} ?`,n,VR.filter(x=>x!==n),`${p} : ${n}.`));
+[[0,"Ordre des étapes d'un XSS stored","Injection du script dans un champ|Stockage par le serveur|Visite de la page par la victime|Exécution dans son navigateur",1],
+[0,"Ordre des phases d'un test de pénétration","Planification|Analyse de risque et collecte|Détection|Exploitation|Rapport|Nettoyage",4],
+[0,"Ordre des étapes d'un scanner web","Découverte par crawling|Préparation des injections|Scan avec injection des vecteurs|Restitution",4],
+[0,"Ordre d'une Blind XXE hors bande","Lecture du fichier dans l'entité %file|Récupération de la DTD distante|Appel %dtd;|Résolution de %cn; qui crée send|Résolution de &send; vers le serveur attaquant",3]].forEach(([,q,items,c])=>add({c,type:"order",tag:"Ordre",key:q,q,items:items.split("|"),exp:items.split("|").join(" → ")}));
 
-        const EXTRA_UNIQUE_QUESTIONS = [
-            { c: 0, type: "text", tag: "Saisie courte", q: "Quel acronyme désigne la base de faiblesses en amont du code ?", accept: ["cwe"], ref: "Chap. 1", exp: "CWE (Common Weakness Enumeration) classe les défauts de conception/codage." },
-            { c: 1, type: "text", tag: "Saisie courte", q: "Quel terme désigne le point de sortie DOM/HTML où s'applique l'encodage XSS ?", accept: ["sink", "evier"], ref: "Chap. 2", exp: "Un sink (innerHTML, document.write, echo) interprète la donnée en sortie." },
-            { c: 2, type: "text", tag: "Saisie courte", q: "Quel attribut de cookie limite l'envoi inter-sites automatique ?", accept: ["samesite", "same-site", "same site"], ref: "Chap. 3", exp: "SameSite restreint l'envoi automatique des cookies lors de requêtes cross-site." },
-            { c: 3, type: "text", tag: "Saisie courte", q: "Quel attribut XML signale la présence possible de déclarations externes ?", accept: ["standalone"], ref: "Chap. 4", exp: "standalone=\"no\" indique qu'un document peut dépendre de déclarations externes." },
-            { c: 4, type: "text", tag: "Saisie courte", q: "Quel type d'erreur correspond à une faille réelle non détectée par un audit ?", accept: ["faux negatif", "faux négatif", "false negative"], ref: "Chap. 5", exp: "Un faux négatif laisse passer une vulnérabilité existante." },
-            { c: 5, type: "text", tag: "Saisie courte", q: "Quel cadre d'analyse de risques est promu par l'ANSSI ?", accept: ["ebios rm", "ebios-rm"], ref: "Chap. 6", exp: "EBIOS Risk Manager structure l'appréciation et le traitement des risques." },
-            {
-                c: 1,
-                type: "qcu",
-                tag: "Scénario XSS",
-                q: "Scénario A : L'URL https://exemple.fr/recherche?q=<donnee_utilisateur> est renvoyée immédiatement dans la réponse HTML sans stockage. De quel type de XSS s'agit-il ?",
-                opts: ["Reflected XSS", "Stored XSS", "DOM XSS", "Blind XXE"],
-                ans: 0,
-                ref: "Chap. 2",
-                exp: "Reflected XSS : le serveur reflète directement le paramètre de la requête dans la réponse."
-            },
-            {
-                c: 1,
-                type: "qcu",
-                tag: "Scénario XSS",
-                q: "Scénario B : window.location.hash.slice(1) est affecté directement à element.innerHTML côté client. De quel type de XSS s'agit-il ?",
-                opts: ["DOM XSS", "Reflected XSS", "Stored XSS", "CSRF"],
-                ans: 0,
-                ref: "Chap. 2",
-                exp: "DOM XSS : le flux source -> sink se produit côté navigateur sans aller-retour serveur."
-            },
-            {
-                c: 1,
-                type: "qcu",
-                tag: "Scénario XSS",
-                q: "Scénario C : Un commentaire enregistré via POST /profil est réaffiché à tous les visiteurs sans encodage. De quel type de XSS s'agit-il ?",
-                opts: ["Stored XSS", "Reflected XSS", "DOM XSS", "Fixation de session"],
-                ans: 0,
-                ref: "Chap. 2",
-                exp: "Stored XSS : la charge utile est persistée côté serveur puis servie à d'autres utilisateurs."
-            },
-            {
-                c: 1,
-                type: "qcu",
-                tag: "Scénario XSS",
-                q: "Scénario D : L'URL https://exemple.fr/bienvenue#nom=<donnee_utilisateur> est ignorée par le serveur, mais un script lit le fragment après # et l'injecte dans le DOM. De quel type de XSS s'agit-il ?",
-                opts: ["DOM XSS", "Reflected XSS", "Stored XSS", "SQLi"],
-                ans: 0,
-                ref: "Chap. 2",
-                exp: "Le fragment après # n'est pas envoyé au serveur : c'est une DOM XSS."
-            },
-            {
-                c: 2,
-                type: "qcu",
-                tag: "CSRF",
-                q: "Quelle différence fondamentale oppose une attaque CSRF à une attaque XSS ?",
-                opts: [
-                    "CSRF détourne la confiance du serveur envers les identifiants joints automatiquement ; XSS exécute du code dans le contexte de l'origine de la victime.",
-                    "CSRF exploite la confiance du navigateur envers le code injecté ; XSS exploite les cookies envoyés en GET.",
-                    "CSRF ne cible que les API REST ; XSS ne cible que les bases SQL.",
-                    "CSRF impose la lecture de la réponse HTTP ; XSS interdit tout accès aux cookies."
-                ],
-                ans: 0,
-                ref: "Chap. 3",
-                exp: "CSRF force une action authentifiée à l'insu de l'utilisateur ; XSS exécute du JavaScript dans l'origine."
-            },
-            {
-                c: 2,
-                type: "qcu",
-                tag: "CSRF",
-                q: "Quel rôle joue le Synchronizer Token (jeton anti-CSRF) ?",
-                opts: [
-                    "Fournir une preuve aléatoire liée à la session et vérifiée côté serveur sur les actions modifiant l'état.",
-                    "Remplacer le chiffrement TLS entre le navigateur et le serveur.",
-                    "Interdire au navigateur d'envoyer les cookies sur les requêtes GET.",
-                    "Chiffrer le corps HTML des réponses."
-                ],
-                ans: 0,
-                ref: "Chap. 3",
-                exp: "Le jeton anti-CSRF empêche un site tiers de forger une requête valide sans connaître le jeton de la session."
-            }
-        ];
-
-        const EXTRA_SCENARIO_QCM_QUESTIONS = [
-            {
-                c: 1,
-                type: "qcm",
-                tag: "Mise en situation • DOM XSS",
-                q: "Une application lit location.hash et l'insère dans la page. Quelles affirmations sont exactes ?",
-                opts: [
-                    "innerHTML et document.write sont des sinks DOM à risque si la donnée n'est pas assainie.",
-                    "textContent affiche le texte brut sans parser de balises HTML.",
-                    "Le fragment après # est systématiquement enregistré en base de données.",
-                    "Un encodage contextuel ou un assainissement adapté est requis avant le sink."
-                ],
-                ans: [0, 1, 3],
-                ref: "Chap. 2",
-                exp: "Les sinks interprètent le balisage ; textContent évite le parsing HTML ; le fragment # n'est pas envoyé au serveur."
-            },
-            {
-                c: 2,
-                type: "qcm",
-                tag: "Mise en situation • CSRF",
-                q: "Un formulaire de virement accepte POST /virement. Quelles mesures réduisent efficacement le CSRF ?",
-                opts: [
-                    "Un Synchronizer Token aléatoire lié à la session et vérifié côté serveur.",
-                    "L'attribut SameSite (Lax/Strict) sur le cookie de session.",
-                    "Ajouter uniquement HttpOnly sur le cookie de session.",
-                    "Une ré-authentification ou confirmation explicite pour les opérations sensibles."
-                ],
-                ans: [0, 1, 3],
-                ref: "Chap. 3",
-                exp: "HttpOnly protège contre l'accès JS (XSS), pas contre l'envoi automatique inter-sites du CSRF."
-            },
-            {
-                c: 3,
-                type: "qcm",
-                tag: "Mise en situation • XXE",
-                q: "Un service reçoit des flux XML avec <!DOCTYPE>. Quelles affirmations sont exactes ?",
-                opts: [
-                    "Désactiver les DTD et les entités externes est la défense principale.",
-                    "Une DTD externe peut servir à l'exfiltration en Out-of-Band Blind XXE.",
-                    "standalone=\"yes\" garantit qu'aucun parseur n'acceptera d'entité externe.",
-                    "Des entités imbriquées peuvent provoquer un déni de service (Billion Laughs)."
-                ],
-                ans: [0, 1, 3],
-                ref: "Chap. 4",
-                exp: "Il faut durcir la configuration du parseur ; l'attribut standalone seul ne suffit pas."
-            },
-            {
-                c: 5,
-                type: "qcm",
-                tag: "Mise en situation • Risques",
-                q: "Lors d'une revue EBIOS RM / ISO 27005, quelles affirmations sont exactes ?",
-                opts: [
-                    "Le risque résiduel correspond à l'exposition restante après mise en œuvre des mesures.",
-                    "Le porteur de risque valide formellement l'acceptation du risque résiduel.",
-                    "Le partage (transfert) est l'une des options classiques de traitement.",
-                    "La matrice brute suffit à justifier l'absence de plan d'action."
-                ],
-                ans: [0, 1, 2],
-                ref: "Chap. 6",
-                exp: "La matrice résiduelle et la décision formelle du porteur de risque sont indispensables."
-            }
-        ];
-
-        for (const item of [...EXTRA_UNIQUE_QUESTIONS, ...EXTRA_SCENARIO_QCM_QUESTIONS]) {
-            const key = `${item.type}::${normalizePhrase(item.q)}`;
-            if (!usedQuestions.has(key)) {
-                usedQuestions.add(key);
-                BANK.push({ id: nextId++, ...item });
-            }
-        }
-
-        // Génération déterministe de questions supplémentaires (QCU, QCM, saisie courte)
-        // couvrant les 6 chapitres, les notions de cours et les scénarios sans doublons.
-        const CHAPTER_TOPICS = [
-            [
-                { code: "CVE", label: "identification des vulnérabilités connues", mech: "attribuer un identifiant standardisé à une faille publiée", trap: "définir les règles de codage sécurisé en amont", def: "la base d'identifiants de vulnérabilités publiées" },
-                { code: "CWE", label: "taxonomie des faiblesses logicielles", mech: "regrouper les défauts de conception ou d'implémentation", trap: "noter l'impact opérationnel d'un incident en production", def: "la classification des faiblesses en amont du code" },
-                { code: "CAPEC", label: "patrons d'attaque observables", mech: "décrire les modes opératoires d'exploitation associés aux faiblesses", trap: "remplacer les patchs éditeurs par des signatures réseau", def: "le catalogue des scénarios d'attaque types" },
-                { code: "CVSS", label: "cotation de gravité des vulnérabilités", mech: "pondérer l'exposition selon le contexte environnemental", trap: "valider juridiquement un mandat d'audit offensif", def: "le système de score de vulnérabilité" },
-                { code: "STAD", label: "périmètre pénal (art. 323-1)", mech: "encadrer l'accès ou le maintien frauduleux dans un système", trap: "autoriser les tests intrusifs sans ordre de mission", def: "un système de traitement automatisé de données" },
-                { code: "SA / SCADA / SIC", label: "architecture industrielle", mech: "séparer acquisition terrain, supervision et pilotage critique", trap: "fusionner sans cloisonnement les réseaux IT et OT", def: "la chaîne acquisition, supervision et SI critique" }
-            ],
-            [
-                { code: "Source / Sink", label: "analyse de flux (taint analysis)", mech: "tracer une entrée externe jusqu'au point d'interprétation", trap: "ignorer le contexte d'encodage en sortie", def: "le couple entrée non fiable et point de sortie" },
-                { code: "DOM XSS", label: "exécution côté client", mech: "propager location.hash ou postMessage vers innerHTML", trap: "chercher systématiquement le payload dans le HTML brut serveur", def: "une faille XSS née dans le DOM du navigateur" },
-                { code: "Stored XSS", label: "persistance côté serveur", mech: "stocker puis rejouer un script chez plusieurs visiteurs", trap: "se limiter à un encodage partiel des attributs", def: "une XSS persistée en base ou ressource partagée" },
-                { code: "Reflected XSS", label: "écho immédiat de requête", mech: "refléter un paramètre non encodé dans la réponse HTTP", trap: "supposer qu'un fragment # est transmis au serveur", def: "une XSS renvoyée immédiatement dans la réponse" },
-                { code: "Blind SQLi", label: "inférence sans erreur visible", mech: "déduire l'état par écart booléen ou temporisation", trap: "masquer les messages d'erreur comme unique remède", def: "une injection SQL exploitée par inférence" },
-                { code: "Requêtes préparées", label: "paramétrage SQL", mech: "dissocier l'arbre syntaxique de la requête et les valeurs", trap: "concaténer la variable utilisateur avant prepare()", def: "le mécanisme séparant structure et paramètres SQL" }
-            ],
-            [
-                { code: "CSRF", label: "falsification de requête intersites", mech: "exploiter l'envoi automatique des identifiants de session", trap: "compter sur HttpOnly pour bloquer la forge de requête", def: "une requête authentifiée déclenchée à l'insu de l'utilisateur" },
-                { code: "Synchronizer Token", label: "jeton anti-CSRF lié à la session", mech: "vérifier un secret aléatoire côté serveur sur les écritures", trap: "placer le jeton dans une URL GET exposée aux logs", def: "un jeton aléatoire vérifié côté serveur contre le CSRF" },
-                { code: "SameSite", label: "politique de cookie inter-sites", mech: "restreindre l'envoi automatique des cookies en cross-site", trap: "remplacer le contrôle d'autorisation métier côté serveur", def: "l'attribut de cookie limitant l'envoi inter-sites" },
-                { code: "Fixation de session", label: "réutilisation d'identifiant", mech: "conserver le même ID avant et après authentification", trap: "journaliser l'identifiant de session dans les URL", def: "la reprise d'un ID de session pré-établi" },
-                { code: "Salage", label: "protection des empreintes", mech: "ajouter un aléa unique avant le hachage de mot de passe", trap: "utiliser un sel constant partagé entre tous les comptes", def: "l'ajout d'un sel unique avant hachage" },
-                { code: "VGAS", label: "authentification et sessions", mech: "prévenir fuites d'ID, cookies non protégés et rejeu", trap: "stocker des secrets de session dans le localStorage sans revue", def: "les violations de gestion d'authentification et de session" }
-            ],
-            [
-                { code: "DTD", label: "définition de type de document", mech: "déclarer la grammaire et les entités d'un flux XML", trap: "faire confiance au parseur sans désactiver les DTD", def: "la grammaire XML définissant éléments et entités" },
-                { code: "XXE", label: "entité externe XML", mech: "résoudre des ressources locales ou distantes via SYSTEM/PUBLIC", trap: "penser que le JSON subit la même résolution d'entités", def: "l'exploitation d'entités externes dans un parseur XML" },
-                { code: "Blind XXE", label: "exfiltration hors-bande", mech: "utiliser une DTD externe pour canaliser la réponse muette", trap: "conclure à l'absence de faille sur une réponse HTTP vide", def: "une XXE sans affichage direct dans la réponse" },
-                { code: "standalone", label: "attribut de prologue XML", mech: "signaler la dépendance potentielle à des déclarations externes", trap: "utiliser standalone=\"yes\" comme pare-feu XML", def: "l'attribut indiquant l'autonomie d'un document XML" },
-                { code: "Billion Laughs", label: "expansion exponentielle", mech: "saturer la mémoire du parseur par entités imbriquées", trap: "limiter uniquement la longueur d'une ligne HTTP", def: "un déni de service XML par expansion d'entités" },
-                { code: "SAML", label: "assertions XML d'identité", mech: "valider strictement signatures et schémas avant confiance", trap: "ignorer la désactivation des entités dans les parseurs fédérés", def: "le format XML d'échange d'assertions d'authentification" }
-            ],
-            [
-                { code: "SAST", label: "analyse statique du code", mech: "repérer des chemins source -> sink sans exécution", trap: "écarter les alertes faute de contexte de configuration", def: "l'audit de sécurité du code source sans exécution" },
-                { code: "DAST", label: "test dynamique en exécution", mech: "observer les réponses, en-têtes et comportements réels", trap: "couvrir les branches mortes jamais atteintes au runtime", def: "le test de sécurité sur l'application en fonctionnement" },
-                { code: "Crawler", label: "cartographie de surface", mech: "découvrir routes, formulaires et paramètres d'entrée", trap: "valider l'absence de failles d'autorisation métier", def: "le module recensant les points d'entrée d'une cible" },
-                { code: "Fuzzing", label: "injection d'entrées atypiques", mech: "exposer erreurs de parsing, bornes et plantages", trap: "auditer la conformité documentaire d'un dossier EBIOS", def: "le test automatisé par entrées aléatoires ou malformées" },
-                { code: "Faux négatif", label: "angle mort d'audit", mech: "laisser une vulnérabilité réelle hors du rapport", trap: "surcharger l'équipe avec une alerte non exploitable", def: "une faille existante non signalée par l'outil ou l'auditeur" },
-                { code: "Nettoyage", label: "clôture de pentest", mech: "retirer comptes, fichiers et configurations de test", trap: "conserver un accès arrière pour faciliter le suivi", def: "la restauration de l'environnement après intrusion contrôlée" }
-            ],
-            [
-                { code: "DICT", label: "critères de sécurité", mech: "intégrer la traçabilité aux trois piliers CIA", trap: "réduire la traçabilité à un simple chiffrement disque", def: "disponibilité, intégrité, confidentialité et traçabilité" },
-                { code: "EBIOS RM", label: "méthode d'analyse de risques", mech: "articuler socle, scénarios et traitement du résiduel", trap: "confier l'acceptation finale au seul scanner automatique", def: "la méthode de gestion des risques promue par l'ANSSI" },
-                { code: "Risque résiduel", label: "exposition post-traitement", mech: "mesurer ce qui subsiste après déploiement des contrôles", trap: "ignorer la matrice résiduelle au profit du risque brut", def: "le niveau de risque restant après mise en œuvre des mesures" },
-                { code: "Porteur de risque", label: "gouvernance et acceptation", mech: "valider formellement le plan de traitement et le résiduel", trap: "rédiger les correctifs bas niveau à la place des équipes", def: "l'autorité assumant l'acceptation du risque résiduel" },
-                { code: "Échelle paire", label: "cotation de matrice", mech: "limiter le biais de refuge vers la valeur centrale", trap: "interdire toute cotation supérieure à la moyenne", def: "une échelle sans point médian pour réduire le biais central" },
-                { code: "Partage du risque", label: "option de traitement", mech: "transférer une part de l'impact financier via un tiers", trap: "supprimer l'obligation de mesures techniques préventives", def: "le transfert d'une partie de l'impact financier" }
-            ]
-        ];
-
-        const BANK_TARGET = 220;
-        const angles = [
-            (t, c) => ({
-                c,
-                type: "qcu",
-                tag: "Nuance de cours",
-                q: `En audit, quel est l'apport principal de ${t.code} (${t.label}) ?`,
-                opts: [
-                    `Permettre de ${t.mech}.`,
-                    `Permettre de ${t.trap}.`,
-                    `Garantir l'absence de revue humaine sur le périmètre ${CHAPTERS[c].split(":")[0]}.`,
-                    `Remplacer le contrôle d'accès côté serveur par un filtrage d'en-tête.`
-                ],
-                ans: 0,
-                ref: CHAPTERS[c].split(":")[0],
-                exp: `${t.code} sert à ${t.mech} ; piège : ${t.trap}.`
-            }),
-            (t, c) => ({
-                c,
-                type: "qcu",
-                tag: "Piège de périmètre",
-                q: `Quelle confusion guette un candidat à l'examen au sujet de ${t.code} ?`,
-                opts: [
-                    `Le confondre avec une démarche visant à ${t.trap}.`,
-                    `Le relier à ${t.label} dans le cadre du cours.`,
-                    `Vérifier ses limites d'application avant de conclure.`,
-                    `Croiser son résultat avec d'autres contrôles complémentaires.`
-                ],
-                ans: 0,
-                ref: CHAPTERS[c].split(":")[0],
-                exp: `Le piège consiste à ${t.trap}, alors que ${t.code} vise à ${t.mech}.`
-            }),
-            (t, c) => ({
-                c,
-                type: "qcm",
-                tag: "Multi-réponses • Nuances",
-                q: `Parmi ces propositions sur ${t.code}, lesquelles sont exactes ?`,
-                opts: [
-                    `Il correspond à ${t.def}.`,
-                    `Il contribue à ${t.mech}.`,
-                    `Il s'inscrit dans une défense en profondeur cohérente.`,
-                    `Il consiste à ${t.trap}.`
-                ],
-                ans: [0, 1, 2],
-                ref: CHAPTERS[c].split(":")[0],
-                exp: `Les 3 premières affirmations sont exactes ; la 4e décrit un contresens (${t.trap}).`
-            }),
-            (t, c) => ({
-                c,
-                type: "qcu",
-                tag: "Cas pratique",
-                q: `Lors d'une revue de sécurité, une équipe doit ${t.mech}. Quel levier privilégie-t-elle ?`,
-                opts: [
-                    `Mobiliser ${t.code} (${t.label}).`,
-                    `Appliquer une règle consistant à ${t.trap}.`,
-                    `Désactiver la journalisation pour réduire la latence.`,
-                    `Accepter le risque brut sans cotation résiduelle.`
-                ],
-                ans: 0,
-                ref: CHAPTERS[c].split(":")[0],
-                exp: `Pour ${t.mech}, l'approche attendue s'appuie sur ${t.code}.`
-            }),
-            (t, c) => ({
-                c,
-                type: "qcm",
-                tag: "Multi-réponses • Limites",
-                q: `Quels points doit-on vérifier pour éviter une erreur d'interprétation avec ${t.code} ?`,
-                opts: [
-                    `Le périmètre exact couvert par ${t.label}.`,
-                    `La complémentarité avec d'autres mesures du cours.`,
-                    `La traçabilité ou justification du résultat obtenu.`,
-                    `La suppression des vérifications côté serveur si ${t.code} est actif.`
-                ],
-                ans: [0, 1, 2],
-                ref: CHAPTERS[c].split(":")[0],
-                exp: `Un contrôle isolé ne dispense jamais de vérifier périmètre, complémentarité et preuve.`
-            })
-        ];
-
-        for (let round = 0; round < angles.length && BANK.length < BANK_TARGET; round++) {
-            for (let c = 0; c < CHAPTER_TOPICS.length && BANK.length < BANK_TARGET; c++) {
-                for (const topic of CHAPTER_TOPICS[c]) {
-                    if (BANK.length >= BANK_TARGET) break;
-                    const candidate = angles[round](topic, c);
-                    const key = `${candidate.type}::${normalizePhrase(candidate.q)}`;
-                    if (!usedQuestions.has(key)) {
-                        usedQuestions.add(key);
-                        BANK.push({ id: nextId++, ...candidate });
-                    }
-                }
-            }
-        }
-
-        const VOCAB = [
-            { term: "MITRE & CVE", chap: "Chap. 1", plain: "En clair : la carte d'identité officielle d'une faille connue.", mech: "MITRE maintient des référentiels standards ; CVE identifie chaque vulnérabilité connue par un code unique.", trap: "Confondre CVE (faille avérée) et CWE (défaut de conception en amont).", exam: "À retenir : CVE = faille avérée ; CWE = faiblesse en amont ; CAPEC = patron d'attaque." },
-            { term: "CWE", chap: "Chap. 1", plain: "En clair : la famille du défaut de code à l'origine de plusieurs failles.", mech: "Common Weakness Enumeration classe les erreurs de conception ou d'implémentation (ex. CWE-79 pour XSS, CWE-89 pour SQLi).", trap: "Croire qu'un patch de CVE corrige toujours la CWE dans d'autres modules.", exam: "À retenir : CWE est en amont de la CVE ; corriger la CWE évite des familles entières de failles." },
-            { term: "CAPEC", chap: "Chap. 1", plain: "En clair : le catalogue des scénarios d'attaque types.", mech: "Common Attack Pattern Enumeration and Classification décrit comment un attaquant exploite des faiblesses (CWE).", trap: "Prendre CAPEC pour une liste de correctifs ou de notes de gravité.", exam: "À retenir : relie les faiblesses logicielles aux modes opératoires observables." },
-            { term: "STAD (Art. 323-1)", chap: "Chap. 1", plain: "En clair : tout système informatique visé par la loi pénale.", mech: "Système de Traitement Automatisé de Données : l'accès ou le maintien frauduleux est réprimé ; l'art. 323-3-1 encadre les outils (motif légitime).", trap: "Penser qu'un scan ou pentest sans mandat écrit est couvert par la curiosité technique.", exam: "À retenir : un audit ou pentest sans mandat écrit et périmètre clair expose à des poursuites." },
-            { term: "Full vs Coordinated Disclosure", chap: "Chap. 1", plain: "En clair : publier tout de suite vs laisser l'éditeur patcher d'abord.", mech: "Full disclosure publie immédiatement les détails ; coordinated disclosure laisse un délai privé pour corriger avant annonce.", trap: "Inverser les deux termes en QCU.", exam: "À retenir : la divulgation coordonnée réduit l'exploitation zero-day." },
-            { term: "Zero-day", chap: "Chap. 1", plain: "En clair : une faille exploitée avant qu'un correctif officiel existe.", mech: "Vulnérabilité sans patch connu au moment de l'attaque, limitant l'efficacité des signatures classiques.", trap: "Confondre zero-day (absence de patch) et faille ancienne non corrigée.", exam: "À retenir : compenser par cloisonnement, EDR/comportemental et réduction de surface." },
-            { term: "ARP spoofing", chap: "Chap. 1", plain: "En clair : mentir sur l'adresse MAC associée à une IP sur un réseau local.", mech: "Empoisonnement du cache ARP (niveau 2) permettant d'intercepter ou détourner le trafic LAN.", trap: "Croire que HTTPS empêche l'empoisonnement ARP (il chiffre le contenu, pas la résolution L2).", exam: "À retenir : segmentation réseau, DAI (Dynamic ARP Inspection) et chiffrement de bout en bout." },
-            { term: "Attaque Smurf", chap: "Chap. 1", plain: "En clair : un déni de service par amplification broadcast avec IP falsifiée.", mech: "Envoi vers une adresse de broadcast avec usurpation de l'IP victime pour multiplier les réponses.", trap: "Confondre avec une attaque applicative HTTP lente.", exam: "À retenir : filtrage anti-spoofing (BCP 38) et désactivation du broadcast dirigé." },
-            { term: "Non-répudiation", chap: "Chap. 1", plain: "En clair : impossible de nier avoir envoyé ou reçu un message.", mech: "Propriété assurée par preuves cryptographiques, signatures et journaux intègres horodatés.", trap: "La ranger dans les 3 lettres CIA (CIA = Confidentialité, Intégrité, Disponibilité).", exam: "À retenir : distincte de la confidentialité (CIA) ; centrale en audit et litige." },
-            { term: "SIC / SCADA / SA", chap: "Chap. 1", plain: "En clair : capteurs (SA), supervision (SCADA) et pilotage/SI (SIC).", mech: "SA collecte les mesures physiques, SCADA supervise/commande, SIC orchestre les données critiques.", trap: "Inverser SA (acquisition terrain) et SIC (système d'information critique).", exam: "À retenir : cloisonner strictement les flux entre IT et OT." },
-            { term: "CVSS", chap: "Chap. 1", plain: "En clair : la note de gravité d'une vulnérabilité (0 à 10).", mech: "Combine Base, Temporal et Environmental pour adapter la priorité au contexte.", trap: "Utiliser uniquement le score de base sans tenir compte de l'exposition réelle.", exam: "À retenir : le score environnemental reflète la réalité du SI." },
-            { term: "Source & Sink", chap: "Chap. 2", plain: "En clair : l'entrée douteuse (source) et la sortie dangereuse (sink).", mech: "En analyse de flux (taint analysis), la source amène la donnée externe et le sink l'interprète (echo, innerHTML, SQL).", trap: "Oublier que le filtrage doit être vérifié sur le chemin complet source -> sink.", exam: "À retenir : toute faille d'injection se vérifie par le chemin source -> assainissement -> sink." },
-            { term: "CSP (Content Security Policy)", chap: "Chap. 2", plain: "En clair : une règle HTTP qui dit au navigateur d'où il a le droit de charger et exécuter du code.", mech: "En-tête (ou balise meta) définissant des directives (script-src, default-src, frame-ancestors) pour limiter l'origine des scripts, styles, médias et l'exécution de scripts inline.", trap: "Croire que CSP remplace l'encodage contextuel ou qu'un unsafe-inline / nonce mal configuré suffit à tout bloquer.", exam: "À retenir : défense en profondeur contre le XSS et l'exfiltration ; ne dispense pas de corriger les sinks." },
-            { term: "XSS (Reflected / Stored / DOM)", chap: "Chap. 2", plain: "En clair : du JavaScript injecté qui s'exécute dans le navigateur de la victime.", mech: "Reflected (via lien/paramètre), stored (persisté en base), DOM-based (flux côté client sans repasser par le serveur).", trap: "Penser qu'un encodage HTML générique suffit pour un attribut ou un script JS.", exam: "À retenir : parade = encodage contextuel en sortie + CSP + HttpOnly sur les cookies." },
-            { term: "DOM", chap: "Chap. 2", plain: "En clair : l'arbre HTML en mémoire manipulé par JavaScript.", mech: "Représentation côté client ; une DOM XSS naît d'un flux source -> sink sans assainissement.", trap: "Chercher le payload dans le HTML brut renvoyé par le serveur (absent en DOM XSS).", exam: "À retenir : peut exister sans charge utile visible dans la réponse HTTP brute." },
-            { term: "SQLi Blind (booléenne / temporelle)", chap: "Chap. 2", plain: "En clair : deviner la base sans voir d'erreur, grâce au vrai/faux ou au temps.", mech: "Inférence par écart de réponse/état (booléenne) ou par délai mesuré (SLEEP/WAITFOR).", trap: "Croire que cacher les messages d'erreur SQL corrige la faille.", exam: "À retenir : la parade reste la requête préparée paramétrée, pas le masquage d'erreurs." },
-            { term: "Requêtes préparées", chap: "Chap. 2", plain: "En clair : figer la requête SQL avant d'y injecter les valeurs.", mech: "Sépare l'AST de la requête et les paramètres liés, empêchant la rupture de chaîne.", trap: "Concaténer tout de même l'entrée dans la chaîne SQL avant prepare().", exam: "À retenir : ne remplace pas les contrôles d'autorisation ni la validation métier." },
-            { term: "WAF", chap: "Chap. 2 & 5", plain: "En clair : un videur HTTP/HTTPS placé devant l'application.", mech: "Pare-feu applicatif filtrant requêtes malveillantes (SQLi, XSS) en amont du serveur.", trap: "Compter sur un WAF comme unique remède contre les injections.", exam: "À retenir : utile en défense en profondeur, ne remplace pas les requêtes préparées." },
-            { term: "CSRF", chap: "Chap. 3", plain: "En clair : faire exécuter une action à l'insu d'un utilisateur déjà connecté.", mech: "Le navigateur joint automatiquement cookies/auth à une requête forgée depuis un site tiers.", trap: "Croire que passer en POST ou ajouter HttpOnly suffit à bloquer le CSRF.", exam: "À retenir : jeton anti-CSRF lié à la session (en POST/en-tête) + SameSite + ré-authentification sensible." },
-            { term: "Jeton CSRF (Synchronizer Token)", chap: "Chap. 3", plain: "En clair : un code secret lié à la session pour prouver que l'action est voulue.", mech: "Valeur aléatoire imprévisible vérifiée côté serveur sur les actions modifiant l'état.", trap: "Placer le jeton dans l'URL GET (fuite via historique, logs et Referer).", exam: "À retenir : éviter de le placer en GET (fuites via historique/logs/Referer)." },
-            { term: "VGAS", chap: "Chap. 3", plain: "En clair : les failles de gestion des mots de passe et des sessions.", mech: "Violations de gestion d'authentification et de session (fixation, fuite d'ID, cookies mal protégés).", trap: "Journaliser des mots de passe ou jetons de session en clair dans les logs.", exam: "À retenir : régénérer l'ID après connexion, éviter l'ID dans l'URL, Secure + HttpOnly." },
-            { term: "Fixation de session", chap: "Chap. 3", plain: "En clair : garder le même ID de session avant et après connexion.", mech: "Permet à un attaquant de pré-positionner un identifiant repris par la victime.", trap: "Oublier de régénérer l'ID lors du passage anonyme -> authentifié.", exam: "À retenir : toujours régénérer l'identifiant lors du changement de privilège." },
-            { term: "Salage", chap: "Chap. 3", plain: "En clair : ajouter un grain de sel aléatoire avant de hacher un mot de passe.", mech: "Empêche les tables arc-en-ciel et masque les mots de passe identiques.", trap: "Confondre salage (anti-précalcul) et chiffrement réversible.", exam: "À retenir : à coupler avec un hachage lent (Argon2, bcrypt, PBKDF2)." },
-            { term: "Attributs Secure & HttpOnly", chap: "Chap. 3", plain: "En clair : chiffrer le transport (Secure) et cacher le cookie au JS (HttpOnly).", mech: "Secure interdit l'envoi hors HTTPS ; HttpOnly bloque l'accès via document.cookie.", trap: "Penser que HttpOnly protège contre le CSRF.", exam: "À retenir : HttpOnly protège contre le vol de cookie en XSS, pas contre le CSRF." },
-            { term: "DTD & standalone", chap: "Chap. 4", plain: "En clair : la grammaire XML et l'indication de dépendances externes.", mech: "DTD définit éléments/entités ; standalone=\"no\" signale des déclarations externes possibles.", trap: "Faire confiance à l'attribut standalone pour bloquer un parseur non durci.", exam: "À retenir : désactiver les DTD et entités externes dans le parseur." },
-            { term: "Out-of-Band Blind XXE", chap: "Chap. 4", plain: "En clair : exfiltrer un fichier XML par un appel réseau externe quand rien ne s'affiche.", mech: "Utilise entité paramètre et DTD externe vers un serveur contrôlé.", trap: "Conclure à l'absence de XXE simplement parce que la réponse HTTP est vide.", exam: "À retenir : contourne l'absence de retour direct dans la réponse HTTP." },
-            { term: "Billion Laughs / Quadratic Blowup", chap: "Chap. 4", plain: "En clair : faire exploser la RAM/CPU du parseur XML avec des entités.", mech: "Expansion exponentielle imbriquée (Billion Laughs) ou répétition massive (Quadratic Blowup).", trap: "Penser que seul le vol de fichiers compte en XML (le DoS est majeur).", exam: "À retenir : limiter taille/profondeur et couper la résolution d'entités." },
-            { term: "SAST / DAST", chap: "Chap. 5", plain: "En clair : relire le code (SAST) vs attaquer l'appli qui tourne (DAST).", mech: "Analyse statique sans exécution vs test dynamique en fonctionnement.", trap: "Opposer SAST et DAST comme concurrents au lieu de les combiner.", exam: "À retenir : complémentaires (faux positifs côté SAST, couverture runtime côté DAST)." },
-            { term: "Fuzzing", chap: "Chap. 5", plain: "En clair : envoyer des tonnes d'entrées tordues pour voir ce qui casse.", mech: "Test dynamique automatisé révélant bugs de parsing, bornes et plantages.", trap: "Attendre du fuzzing qu'il détecte seul des failles complexes de logique métier.", exam: "À retenir : très bon sur la robustesse technique, limité sur la logique métier." },
-            { term: "Crawler & Faux négatif", chap: "Chap. 5", plain: "En clair : cartographier les routes (crawler) ; rater une faille réelle (faux négatif).", mech: "Le crawler découvre la surface d'entrée ; un faux négatif masque une vulnérabilité existante.", trap: "Confondre faux positif (alerte à tort) et faux négatif (faille ratée).", exam: "À retenir : croiser outils et revue manuelle pour limiter les angles morts." },
-            { term: "EBIOS RM", chap: "Chap. 6", plain: "En clair : la méthode française pour cartographier et traiter les risques cyber.", mech: "Méthode ANSSI articulant cadrage, socle, sources de menaces, scénarios et traitement du risque résiduel.", trap: "Réduire l'analyse de risque à un simple tableau Excel sans gouvernance.", exam: "À retenir : le risque résiduel doit être formellement accepté par le porteur de risque." },
-            { term: "Risque brut / résiduel & Porteur", chap: "Chap. 6", plain: "En clair : avant mesures vs après mesures, validé par le décideur.", mech: "Réduction, maintien, refus et partage structurent le traitement ; la matrice résiduelle justifie l'acceptation.", trap: "Laisser l'auditeur technique « accepter » le risque résiduel à la place du métier.", exam: "À retenir : toujours documenter bibliographie, échelles et acceptation formelle." },
-            { term: "DICT / CIA", chap: "Chap. 6", plain: "En clair : les critères de sécurité qui mesurent ce qu'on protège.", mech: "CIA = Confidentialité, Intégrité, Disponibilité ; DICT ajoute la Traçabilité (preuve et imputation).", trap: "Oublier la Traçabilité lorsque l'énoncé mentionne DICT.", exam: "À retenir : adapter les seuils d'impact (financier, interruption) au contexte métier." },
-            { term: "Matrice résiduelle", chap: "Chap. 6", plain: "En clair : le tableau « après mesures » qui prouve que le risque est devenu acceptable.", mech: "Recote vraisemblance et impact une fois les contrôles déployés afin de comparer au seuil d'appétence.", trap: "Présenter uniquement la matrice brute avant plan d'action.", exam: "À retenir : indispensable pour étayer l'acceptation formelle du porteur de risque." }
-        ];
+// Fiches de synthèse : chapitre~notion~l'essentiel~piège
+const VOCAB=L(`
+1~Vocabulaire de base~Menace = violation potentielle. Vulnérabilité = faiblesse. Attaque = tentative. Risque = probabilité + conséquences.~Menace ≠ risque.
+1~7 menaces~Vol, modification, déni de service, ralentissement, usurpation, répudiation, défiguration.~
+1~Malwares~Virus : hôte. Ver : seul. Trojan : accès caché. Spyware : espionne. Adware : publicité. Ransomware : chiffre (souvent après exfiltration).~Payer ne garantit pas la clé.
+1~Réseau~IP spoofing, DoS/DDoS/DRDoS, ARP spoofing, vol de session TCP, Smurf. Parade au sniffing : SSH, SSL.~
+1~Divulgation~Full (tout de suite), coordinated (après correctif, consensus), non-disclosure (secret).~
+1~CVE / CWE / CAPEC~CVE = la faille. CWE = sa cause. CAPEC = la façon d'attaquer.~
+1~OWASP Top 10 2017~A1 Injection, A2 Broken authentication, A3 Données sensibles, A4 XXE, A5 Contrôle d'accès, A6 Configuration, A7 XSS, A8 Désérialisation, A9 Composants vulnérables, A10 Journalisation.~CSRF n'y est plus depuis 2017.
+1~Loi (art. 323)~323-1 accès/maintien : 2 ans, 60 000 €. 323-2 entrave : 5 ans, 150 000 €. 323-3 données : 5 ans, 150 000 €. 323-3-1 : détention d'outils.~Diapo antérieure à la loi du 24/01/2023 : 323-1 simple est passé à 3 ans et 100 000 €.
+2~XSS~Du script injecté s'exécute chez la victime. Reflected (immédiat), stored (persistant), DOM (hors serveur).~Stored : le plus dévastateur.
+2~Défense XSS~Défensif (liste blanche), détection (pentest, statique, scanners), temps réel (WAF, navigateur).~Scanners faibles sur le stored.
+2~SQLi~Détournement d'une requête : standard, UNION, enchaînée, blind.~Cacher les erreurs ne protège pas.
+2~Défense SQLi~Requêtes préparées, liste blanche, pentest, scanners, WAF.~Pas de gardien côté client.
+3~CSRF~L'application fait confiance au navigateur connecté. 4 facteurs : envoi automatique des cookies, URL connues, session fondée sur le navigateur, session active.~POST seul et confirmation : insuffisants.
+3~Défense CSRF~Jeton lié à la session, Referer, gardien, déconnexion.~Jamais de jeton en GET.
+3~VGAS~Défauts d'authentification et de session : ID dans l'URL, pas d'expiration, mots de passe non salés, droits non vérifiés.~Notion englobante.
+3~Bonnes pratiques~Mot de passe fort et haché, SSL de bout en bout, ID régénéré, POST, no-cache, cookies secure/expires/domain/path.~
+4~DTD et entités~Entité = variable. Interne ou externe (SYSTEM, PUBLIC) ; générale (&) ou paramètre (%).~
+4~XXE~Le parser résout une URI fournie par l'attaquant : fichiers, DoS, scan, pivot.~Blind : passe par une DTD externe.
+4~Défense XXE~Désactiver les DTD, sinon entités et DTD externes.~La liste blanche est peu adaptée.
+4~SOAP et SAML~SOAP : messages XML sur HTTP. SAML : identité et autorisation pour le SSO (sujet, fournisseur d'identité, de services).~
+5~Statique / dynamique~Lire le code sans l'exécuter / exécuter avec des attaques.~Complémentaires.
+5~Pentest en 6 phases~Planification, collecte, détection, exploitation, rapport, nettoyage.~Aucun test n'est exhaustif.
+5~Scanners~Boîte noire : découverte, préparation, scan, restitution.~Faux positifs et négatifs.
+6~DICT / CID~Disponibilité, Intégrité, Confidentialité, Traçabilité.~CID et CIA : mêmes 3 critères.
+6~Démarche~Contexte, identification, analyse, évaluation, traitement, acceptation du résiduel, revue.~
+6~Traitement~Réduction, maintien, refus, partage.~
+6~Grille d'impact~Financier : modéré < 1 M€, significatif 1 à 5 M€, grave > 5 M€. Activité : 4 h, 24 h, 72 h.~Le critère le plus élevé l'emporte.
+`).map(([c,term,plain,trap])=>({chap:"Chap. "+c,term,plain,trap}));
 
         let vocabActiveChap = "all";
 
@@ -649,31 +498,9 @@
                 const matchQuery = !q || normalizePhrase(`${v.term} ${v.chap} ${v.plain} ${v.mech || ""} ${v.trap || ""} ${v.def || ""} ${v.exam || ""}`).includes(q);
                 return matchChap && matchQuery;
             });
-            list.innerHTML = filtered.map(v => {
-                const plainText = formatPlainLabel(v.plain);
-                const mechText = v.mech || v.def;
-                const trapText = v.trap || "Vérifier le périmètre exact et la parade adaptée.";
-                const examText = v.exam || "À retenir : identifier le périmètre, la limite et la parade associée.";
-                return `
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-2.5">
-                    <div>
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-bold text-sm text-slate-900">${escapeHtml(v.term)}</span>
-                            <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100 shrink-0">${escapeHtml(v.chap)}</span>
-                        </div>
-                        <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-indigo-50/90 border border-indigo-200/80 text-xs text-indigo-950 leading-snug">
-                            <span class="font-bold uppercase tracking-wide text-[10px] text-indigo-700 mr-1.5">En clair</span>
-                            <span>${escapeHtml(plainText)}</span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">${escapeHtml(mechText)}</p>
-                        <p class="text-xs text-rose-900 bg-rose-50/80 border border-rose-200/70 rounded-lg px-2.5 py-1.5 mt-2 leading-snug">
-                            <span class="font-semibold">Piège QCM :</span> ${escapeHtml(trapText)}
-                        </p>
-                    </div>
-                    <p class="text-xs text-amber-950 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 leading-snug">${escapeHtml(examText)}</p>
-                </div>
-            `;
-            }).join("") || `<p class="text-sm text-slate-500 col-span-2">Aucune notion correspondante.</p>`;
+            list.innerHTML = filtered.map(v => `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-sm">
+<div class="flex justify-between gap-2"><b>${escapeHtml(v.term)}</b><span class="text-xs text-indigo-700">${v.chap}</span></div>
+<p class="mt-2">${escapeHtml(v.plain)}</p>${v.trap?`<p class="mt-2 text-xs text-rose-800"><b>Piège :</b> ${escapeHtml(v.trap)}</p>`:""}</div>`).join("") || `<p class="text-sm text-slate-500 col-span-2">Aucune notion correspondante.</p>`;
         }
 
         let acronymInputs = {};
@@ -735,7 +562,7 @@
             const dedupedBank = [];
             const seen = new Set();
             for (const q of BANK) {
-                const k = `${q.type}::${normalizePhrase(q.q)}`;
+                const k = q.id;
                 if (!seen.has(k)) {
                     seen.add(k);
                     dedupedBank.push(q);
@@ -750,7 +577,20 @@
             if (meta) {
                 meta.textContent = `Banque : ${dedupedBank.length} questions • Tirage Moodle : 20 / 50 / 100`;
             }
-            const picked = shuffleArray(dedupedBank).slice(0, Math.min(drawSize, dedupedBank.length));
+            const picked = [], keys = new Set();
+            const quota = { qcu: .45, qcm: .3, text: .2, order: .05 };
+            for (const [type, part] of Object.entries(quota)) {
+                const pools = [0,1,2,3,4,5].map(c => shuffleArray(dedupedBank.filter(q => q.type === type && q.c === c)));
+                let n = Math.round(drawSize * part);
+                for (let i = Math.floor(Math.random() * 6), miss = 0; n > 0 && miss < 6; i++) {
+                    const q = pools[i % 6].pop();
+                    if (!q) { miss++; continue; }
+                    miss = 0;
+                    if (keys.has(q.key)) continue;
+                    keys.add(q.key); picked.push(q); n--;
+                }
+            }
+            picked.splice(0, picked.length, ...shuffleArray(picked));
             sessionQuestions = picked.map(q => {
                 if (q.type === "qcu") {
                     const pairs = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
@@ -926,7 +766,7 @@
                 }
 
                 if (q.type === "qcm") {
-                    const selected = new Set(answers[q.id] || []);
+                    const selected = new Set(answers[q.id] || orderDrafts[q.id] || []);
                     body.className = "space-y-2";
                     q.opts.forEach((opt, i) => {
                         const row = document.createElement("label");
@@ -937,8 +777,7 @@
                         cb.disabled = ev.answered || isExpired;
                         cb.onchange = () => {
                             if (cb.checked) selected.add(i); else selected.delete(i);
-                            answers[q.id] = [...selected];
-                            updateStats();
+                            orderDrafts[q.id] = [...selected];
                         };
                         const span = document.createElement("span");
                         span.textContent = opt;
@@ -950,7 +789,7 @@
                         valBtn.type = "button";
                         valBtn.textContent = "Valider la sélection";
                         valBtn.className = "mt-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold";
-                        valBtn.onclick = () => { if (!answers[q.id]) answers[q.id] = []; updateStats(); renderQuestions(); };
+                        valBtn.onclick = () => { answers[q.id] = [...selected]; updateStats(); renderQuestions(); };
                         body.appendChild(valBtn);
                     }
                 }
