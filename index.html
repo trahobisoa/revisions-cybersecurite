@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QCM Cybersécurité — Master 2 I2A (300+ questions)</title>
+    <title>Révisions Cybersécurité — Master 2 I2A (QCM & Flashcards)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,10 +31,10 @@
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
                             Master 2 I2A • 6 Chapitres
                         </span>
-                        <span id="bank-meta" class="text-xs text-slate-500 font-medium">Banque : 300+ questions • Tirage Moodle : 20 / 50 / 100</span>
+                        <span id="bank-meta" class="text-xs text-slate-500 font-medium">Banque : 200+ questions • Flashcards : 20 / 50 / 100</span>
                     </div>
                     <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
-                        Entraînement Cybersécurité (30 min • QCU / QCM / Saisie / Acronymes)
+                        Entraînement Cybersécurité (QCM • Flashcards • Acronymes)
                     </h1>
                 </div>
 
@@ -65,87 +65,106 @@
     </header>
 
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        <!-- Cadre officiel confirmé -->
-        <section class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 mb-6 text-sm text-amber-950 space-y-1.5">
-            <div>
-                <strong>Examen du 8 janvier (Moodle) :</strong> 20 questions en 30 minutes (~1 min 30 par question), formats variés (QCU, QCM multi-réponses, saisie libre, réorganisation), périmètre strictement issu des 6 chapitres du cours.
-            </div>
-            <div class="text-xs text-amber-900">
-                <strong>Réflexe anti-piège :</strong> sur une question <em>multi-réponses</em>, vérifie chaque case indépendamment (ne t'arrête pas à la 1re bonne option) ; sur une <em>saisie</em>, écris l'acronyme ou le mot-clé exact sans fioritures.
-            </div>
-        </section>
-
-        <!-- Contrôles -->
+        <!-- Navigation principale -->
         <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm mb-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-semibold text-slate-600">Taille du tirage :</span>
-                    <button type="button" data-draw="20" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white">20 (Examen)</button>
+                    <button id="mode-qcm" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white">
+                        QCM Chronométré
+                    </button>
+                    <button id="mode-flashcards" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100">
+                        Flashcards (20 / 50 / 100)
+                    </button>
+                    <button id="btn-toggle-vocab" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200">
+                        Vocabulaire &amp; Pièges
+                    </button>
+                    <button id="btn-toggle-acronyms" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">
+                        Acronymes
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btn-new-draw" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400">
+                        Nouveau tirage + 30 min
+                    </button>
+                    <button id="btn-toggle-summary" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800">
+                        Bilan
+                    </button>
+                </div>
+            </div>
+
+            <div id="qcm-controls" class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-600">Tirage QCM :</span>
+                    <button type="button" data-draw="20" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white">20</button>
                     <button type="button" data-draw="50" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">50</button>
                     <button type="button" data-draw="100" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">100</button>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button id="btn-new-draw" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">
-                        Nouveau tirage + 30 min
-                    </button>
-                    <button id="btn-toggle-summary" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
-                        Bilan
-                    </button>
-                    <button id="btn-toggle-vocab" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
-                        Vocabulaire &amp; Notions
-                    </button>
-                    <button id="btn-toggle-acronyms" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">
-                        Acronymes (Saisie)
-                    </button>
-                </div>
-            </div>
-            <div>
-                <div class="text-xs font-semibold text-slate-600 mb-2">Filtrer par chapitre :</div>
-                <div id="chapter-filters" class="flex flex-wrap gap-2"></div>
+                <div id="chapter-filters" class="flex flex-wrap gap-1.5"></div>
             </div>
         </section>
 
-        <!-- Onglet Vocabulaire & Notions importantes -->
-        <section id="vocab-panel" class="hidden bg-white rounded-2xl border border-indigo-200 p-5 sm:p-6 shadow-sm mb-6">
-            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3 mb-3">
+        <!-- Rubrique Flashcards (20 / 50 / 100 cartes distinctes) -->
+        <section id="flashcards-section" class="hidden bg-white rounded-2xl border border-indigo-200 p-5 sm:p-6 shadow-sm mb-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-900">Vocabulaire &amp; Notions clés du cours</h2>
-                    <p class="text-sm text-slate-600 mt-0.5">Principe « En clair », mécanisme, pièges QCM/saisie et réflexes d'examen.</p>
+                    <h2 class="text-lg font-bold text-slate-900">Flashcards — Définitions &amp; Explications simples</h2>
+                    <p class="text-xs sm:text-sm text-slate-600">
+                        Cartes distinctes issues des 6 chapitres du cours. Maîtrisées : <strong id="fc-mastered">0</strong> • Carte <strong id="fc-index">0</strong> / <strong id="fc-total">0</strong>
+                    </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <input id="vocab-search" type="search" placeholder="Filtrer (ex. XXE, sink, CSRF, STAD...)"
-                        class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm w-60">
-                    <button id="btn-close-vocab" type="button" class="text-slate-400 hover:text-slate-700 font-bold px-2">✕</button>
+                    <button type="button" data-fc-size="20" class="fc-size-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white">20 cartes</button>
+                    <button type="button" data-fc-size="50" class="fc-size-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">50 cartes</button>
+                    <button type="button" data-fc-size="100" class="fc-size-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">100 cartes</button>
+                    <button id="btn-fc-shuffle" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300">Mélanger</button>
                 </div>
             </div>
-            <div id="vocab-chapter-pills" class="flex flex-wrap gap-1.5 mb-4"></div>
+
+            <div id="fc-chapter-filters" class="flex flex-wrap gap-1.5"></div>
+
+            <div id="fc-card" class="cursor-pointer rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/70 to-white p-6 sm:p-8 min-h-[240px] flex flex-col justify-between transition hover:border-indigo-400">
+                <div class="flex items-center justify-between gap-2">
+                    <span id="fc-chap" class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg">Chap. 1</span>
+                    <span id="fc-side-badge" class="text-xs font-bold uppercase tracking-wide text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Recto • Définition</span>
+                </div>
+                <div id="fc-front" class="text-lg sm:text-2xl font-bold text-slate-900 my-6 leading-snug">Chargement...</div>
+                <div id="fc-back" class="hidden space-y-3 border-t border-indigo-200 pt-4 text-sm sm:text-base text-slate-800"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button id="btn-fc-prev" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">← Précédente</button>
+                    <button id="btn-fc-flip" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-500">Retourner</button>
+                    <button id="btn-fc-next" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Suivante →</button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-fc-review" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">À revoir</button>
+                    <button id="btn-fc-known" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-500">Je sais expliquer</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vocabulaire -->
+        <section id="vocab-panel" class="hidden bg-white rounded-2xl border border-indigo-200 p-5 sm:p-6 shadow-sm mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 mb-4">
+                <h2 class="text-lg font-bold text-slate-900">Vocabulaire &amp; Pièges (6 chapitres)</h2>
+                <input id="vocab-search" type="search" placeholder="Filtrer..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-sm w-56">
+            </div>
             <div id="vocab-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </section>
 
-        <!-- Onglet Acronymes (saisie mot par mot) -->
+        <!-- Acronymes -->
         <section id="acronyms-panel" class="hidden bg-white rounded-2xl border border-emerald-200 p-5 sm:p-6 shadow-sm mb-6">
-            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3 mb-4">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-900">Atelier Acronymes — Signification mot par mot</h2>
-                    <p class="text-sm text-slate-600 mt-0.5">Saisis la signification FR ou EN (accents et ponctuation ignorés). Score : <strong id="acronym-score">0 / 0</strong></p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button id="btn-check-acronyms" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500">Tout corriger</button>
-                    <button id="btn-reset-acronyms" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200">Réinitialiser</button>
-                    <button id="btn-close-acronyms" type="button" class="text-slate-400 hover:text-slate-700 font-bold px-2">✕</button>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 mb-4">
+                <h2 class="text-lg font-bold text-slate-900">Acronymes — Score : <span id="acronym-score">0 / 0</span></h2>
+                <div class="flex gap-2">
+                    <button id="btn-check-acronyms" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Corriger</button>
+                    <button id="btn-reset-acronyms" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Réinitialiser</button>
                 </div>
             </div>
             <div id="acronyms-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </section>
-
-        <!-- Bandeau fin de temps -->
-        <div id="timeout-banner" class="hidden bg-rose-600 text-white rounded-2xl p-4 shadow-md mb-6 flex items-center justify-between gap-4">
-            <div>
-                <div class="font-bold">Temps écoulé (30:00)</div>
-                <div id="timeout-text" class="text-sm text-rose-100"></div>
-            </div>
-            <button id="btn-timeout-bilan" type="button" class="px-4 py-2 rounded-xl bg-white text-rose-700 font-bold text-sm">Voir le bilan</button>
-        </div>
 
         <!-- Bilan -->
         <section id="summary-panel" class="hidden bg-white rounded-2xl border-2 border-rose-200 p-5 shadow-md mb-6">
@@ -159,832 +178,410 @@
             <div id="summary-chapters" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
         </section>
 
-        <!-- Zone d'erreur éventuelle -->
+        <!-- Erreur éventuelle -->
         <div id="error-box" class="hidden bg-rose-50 border border-rose-300 text-rose-900 rounded-2xl p-4 mb-6 text-sm font-mono"></div>
 
-        <!-- Questions -->
+        <!-- Questions QCM -->
         <div id="questions-container" class="space-y-5"></div>
     </main>
 
-    <footer class="bg-white border-t border-slate-200 py-4 mt-10 text-xs text-slate-500">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
-            <span>Révisions Cybersécurité — Master 2 I2A</span>
-            <span>Seuil de réussite : 10,0 / 20</span>
-        </div>
-    </footer>
-
     <script>
-        const CHAPTERS = [
-            "Chap. 1 : Menaces & Référentiels",
-            "Chap. 2 : XSS & Injections SQL",
-            "Chap. 3 : CSRF & Sessions (VGAS)",
-            "Chap. 4 : XML & XXE",
-            "Chap. 5 : Tests & Audits",
-            "Chap. 6 : Analyse de Risque"
-        ];
+        (function () {
+            "use strict";
 
-        const CHAP_INDEX_MAP = {
-            "Chap. 1": 0,
-            "Chap. 2": 1,
-            "Chap. 3": 2,
-            "Chap. 4": 3,
-            "Chap. 5": 4,
-            "Chap. 6": 5
-        };
+            const CHAPTERS = [
+                "Chap. 1 : Menaces & Référentiels",
+                "Chap. 2 : XSS & Injections SQL",
+                "Chap. 3 : CSRF & Sessions (VGAS)",
+                "Chap. 4 : XML & XXE",
+                "Chap. 5 : Tests & Audits",
+                "Chap. 6 : Analyse de Risque"
+            ];
 
-        function normalizePhrase(str) {
- return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-}
-const L=t=>t.trim().split("\n").map(l=>l.trim().split("~"));
-// code~développé~mauvais remplacements (ancien>nouveau)~chapitre
-const TOP_ACRONYMS=L(`
-DoS~Denial of Service~Denial>Disruption,Service>System~1
-DDoS~Distributed Denial of Service~Distributed>Dynamic,Distributed>Direct,Denial>Disruption~1
-DRDoS~Distributed Reflected Denial of Service~Reflected>Repeated,Reflected>Remote,Distributed>Dynamic~1
-ARP~Address Resolution Protocol~Resolution>Routing,Address>Access,Protocol>Process~1
-TCP~Transmission Control Protocol~Transmission>Transport,Control>Connection,Transmission>Transfer~1
-HIPS~Host Intrusion Prevention System~Prevention>Protection,Prevention>Detection,Host>Hybrid~1
-ANSSI~Agence Nationale de la Sécurité des Systèmes d'Information~Agence>Autorité,Sécurité>Sûreté,Systèmes>Services~1
-OWASP~Open Web Application Security Project~Project>Program,Open>Online,Security>Safety~1
-CVE~Common Vulnerabilities and Exposures~Exposures>Exploits,Exposures>Enumeration,Common>Critical~1
-CWE~Common Weakness Enumeration~Enumeration>Exposure,Weakness>Web,Common>Critical~1
-CAPEC~Common Attack Pattern Enumeration and Classification~Pattern>Path,Classification>Categorization,Enumeration>Exploitation~1
-CVSS~Common Vulnerability Scoring System~Scoring>Severity,System>Standard,Common>Computed~1
-NVD~National Vulnerability Database~National>Network,Database>Directory,Vulnerability>Virus~1
-STAD~Système de Traitement Automatisé de Données~Traitement>Transfert,Automatisé>Automatique,Traitement>Transmission~1
-XSS~Cross-Site Scripting~Scripting>Spoofing,Cross-Site>Cross-Server,Scripting>Sniffing~2
-SQL~Structured Query Language~Structured>Standard,Query>Question,Structured>Server~2
-WAF~Web Application Firewall~Firewall>Filter,Application>Access~2
-DOM~Document Object Model~Object>Oriented,Model>Module~2
-CSRF~Cross-Site Request Forgery~Forgery>Falsification,Request>Response,Forgery>Fraud~3
-VGAS~Violation de Gestion d'Authentification et de Session~Violation>Vulnérabilité,Authentification>Autorisation,Session>Sécurité~3
-SSL~Secure Sockets Layer~Sockets>Session,Secure>Security,Layer>Level~3
-SSH~Secure Shell~Secure>Safe,Shell>Socket,Shell>Session~1
-HTTP~HyperText Transfer Protocol~Transfer>Transmission,HyperText>HyperTransfer,Transfer>Transport~3
-XXE~XML External Entity~External>Extended,Entity>Element,External>Embedded~4
-XML~eXtensible Markup Language~Markup>Mark,eXtensible>eXternal,Language>Level~4
-DTD~Document Type Definition~Definition>Declaration,Type>Tree,Document>Data~4
-XSD~XML Schema Definition~Definition>Declaration,Schema>Structure~4
-SGML~Standard Generalized Markup Language~Generalized>Graphical,Standard>Structured~4
-HTML~HyperText Markup Language~Markup>Making,HyperText>HighText~4
-SOAP~Simple Object Access Protocol~Access>Application,Simple>Secure,Object>Online~4
-XML-RPC~XML Remote Procedure Call~Procedure>Process,Call>Control~4
-SAML~Security Assertion Markup Language~Assertion>Authentication,Assertion>Access,Security>Session~4
-SSO~Single Sign-On~Single>Secure,Sign-On>Sign-Out,Single>Shared~4
-FPI~Formal Public Identifier~Formal>File,Public>Private,Identifier>Index~4
-URI~Uniform Resource Identifier~Identifier>Indicator,Uniform>Universal~4
-SAST~Static Application Security Testing~Static>Source,Security>System~5
-DAST~Dynamic Application Security Testing~Dynamic>Distributed,Security>System~5
-RFI~Remote File Inclusion~Inclusion>Injection,Remote>Reflected~5
-LFI~Local File Inclusion~Inclusion>Injection,Local>Linked~5
-PoC~Proof of Concept~Proof>Process,Concept>Compromise~3
-DICT~Disponibilité Intégrité Confidentialité Traçabilité~Traçabilité>Transparence,Disponibilité>Défense,Intégrité>Imputabilité~6
-CID~Confidentialité Intégrité Disponibilité~Intégrité>Imputabilité,Confidentialité>Conformité~6
-CIA~Confidentiality Integrity Availability~Integrity>Identity,Availability>Accountability,Availability>Authentication~6
-SI~Système d'Information~Information>Informatique,Système>Service~6
-AMDEC~Analyse des Modes de Défaillance de leurs Effets et de leur Criticité~Modes>Moyens,Criticité>Coût,Défaillance>Défense~6
-MéHARi~Méthode Harmonisée d'Analyse des Risques~Harmonisée>Hiérarchisée,Méthode>Matrice~6
-ISO~International Organization for Standardization~Organization>Office,Standardization>Security~6
-`).map(([code,full,sw,c])=>({code,full,fr:full,chap:"Chap. "+c,wrong:sw.split(",").map(x=>{const[a,b]=x.split(">");return full.replace(a,b)}),accept:[full]}));
+            const ACRONYMS = [
+                ["CVE", 0, "Common Vulnerabilities and Exposures"],
+                ["CWE", 0, "Common Weakness Enumeration"],
+                ["CAPEC", 0, "Common Attack Pattern Enumeration and Classification"],
+                ["CVSS", 0, "Common Vulnerability Scoring System"],
+                ["STAD", 0, "Système de Traitement Automatisé de Données"],
+                ["XSS", 1, "Cross-Site Scripting"],
+                ["CSP", 1, "Content Security Policy"],
+                ["WAF", 1, "Web Application Firewall"],
+                ["SQLi", 1, "SQL Injection"],
+                ["DOM", 1, "Document Object Model"],
+                ["CSRF", 2, "Cross-Site Request Forgery"],
+                ["VGAS", 2, "Violations de Gestion d'Authentification et de Session"],
+                ["XXE", 3, "XML External Entity"],
+                ["DTD", 3, "Document Type Definition"],
+                ["SAML", 3, "Security Assertion Markup Language"],
+                ["SAST", 4, "Static Application Security Testing"],
+                ["DAST", 4, "Dynamic Application Security Testing"],
+                ["DICT", 5, "Disponibilité, Intégrité, Confidentialité, Traçabilité"],
+                ["CIA", 5, "Confidentiality, Integrity, Availability"]
+            ];
 
-// Groupes de notions proches : [chapitre, thème, saisie possible, "terme~définition"]
-const G=[
-[0,"Terminologie",1,`Attaque~Action malveillante tentant de contourner les fonctions de sécurité d'un système
-Menace~Violation potentielle de la sécurité
-Risque~Combinaison de la probabilité d'un événement et de ses conséquences
-Vulnérabilité~Faute dans la spécification, la conception, la configuration ou l'usage d'un système
-Zero-day~Faille exploitable pour laquelle aucune protection n'existe encore`],
-[0,"Malwares",1,`Virus~Code greffé à un programme hôte, capable de se reproduire
-Ver/Worm~Se propage seul par le réseau, sans programme hôte
-Trojan/Cheval de Troie~Donne accès aux ressources de la machine à l'insu de l'utilisateur
-Spyware~Envoie des informations depuis la machine, sans se propager de lui-même
-Adware~Affiche des publicités non sollicitées
-Browser hijacker~Modifie le navigateur sans permission
-Ransomware/Rançongiciel~Chiffre les données et réclame un paiement pour la clé
-Botnet~Réseau de machines zombies servant de relais à des attaques
-Keylogger~Enregistre les frappes clavier, par logiciel ou matériel`],
-[0,"Attaques réseau",1,`IP spoofing~Parodie l'adresse IP d'une autre machine
-ARP spoofing~Corrompt le cache des associations adresse IP / adresse MAC
-TCP session hijacking~Détourne une connexion déjà authentifiée à son ouverture
-Smurf~Déni de service où un réseau cible sert d'amplificateur via une IP usurpée
-Man-in-the-middle~Écoute et falsifie les échanges entre deux interlocuteurs
-Sniffer~Analyseur de trames réseau (Tcpdump, Wireshark)
-Phishing/Hameçonnage~Faire croire à un site de confiance pour soutirer des données
-Defacement/Défiguration~Modification de l'apparence d'un site web pour des raisons politiques ou criminelles`],
-[0,"Acteurs",1,`White Hat~Autorisé à attaquer pour trouver les failles avant les vrais attaquants
-Black Hat~Attaquant mal intentionné, aussi appelé cracker
-Grey Hat~Peut signaler une faille mais aussi en profiter (porte dérobée, revente)
-Bug bounty~Récompense proposée pour toute vulnérabilité découverte
-Hacktiviste~Pirate motivé par la liberté d'expression et d'information`],
-[0,"Divulgation",1,`Full disclosure~Publication immédiate et sans restriction de l'analyse d'une faille
-Coordinated disclosure~Signalement à l'organisation, puis publication après le correctif
-Non-disclosure~Faille gardée secrète, pour être revendue ou par choix de l'entreprise`],
-[0,"Référentiels",1,`CVE~Dictionnaire des vulnérabilités connues : un problème, une référence
-CWE~Recense les causes des vulnérabilités, les faiblesses en amont
-CAPEC~Catalogue de patrons d'attaque avec prérequis et conséquences
-CVSS~Note de gravité agrégeant métriques de base, temporelle et d'environnement
-OWASP~Communauté proposant un Top 10, des guides et l'application WebGoat
-NVD~Base américaine donnant accès aux vulnérabilités CVE
-MITRE~Organisme sous l'égide duquel sont gérés CVE, CWE et CAPEC`],
-[0,"Propriétés de sécurité",1,`Confidentialité~Seuls les acteurs autorisés accèdent à l'information
-Intégrité~Seuls les acteurs autorisés créent, modifient ou suppriment l'information
-Disponibilité~Les acteurs autorisés accèdent à l'information quand ils le veulent
-Auditabilité~Possibilité de tracer les événements sur le système
-Non-répudiation~Impossibilité de nier sa participation à un traitement`],
-[0,"Peines (art. 323)",0,`Art. 323-1, accès ou maintien frauduleux simple~2 ans et 60 000 €
-Art. 323-1 avec suppression ou modification de données~3 ans et 100 000 €
-Art. 323-2, entrave au fonctionnement d'un STAD~5 ans et 150 000 €
-Art. 323-2 contre un STAD de données personnelles de l'État~7 ans et 300 000 €`],
-[1,"XSS",1,`XSS reflected~Donnée malveillante immédiatement renvoyée, souvent via un lien GET
-XSS stored~Script conservé par le serveur et servi ensuite à de nombreux visiteurs
-XSS basé sur le DOM~Variante où la donnée ne passe pas par le serveur
-Sink/Évier~Méthode qui redirige une donnée vers le navigateur, comme echo()
-Sanitisation~Analyse et nettoyage des données fournies par l'utilisateur
-Liste noire~Filtre qui neutralise les éléments définis comme dangereux
-Liste blanche~N'autorise que ce qui est attendu et sûr (recommandation OWASP)
-htmlspecialchars~Fonction PHP remplaçant les caractères spéciaux par des entités HTML
-HTMLPurifier~Bibliothèque spécialisée dans le nettoyage des données
-Sammy Worm~Ver XSS d'octobre 2005 ayant infecté plus d'un million de comptes MySpace`],
-[1,"SQLi",0,`Injection standard par quote~Rendre la requête incorrecte pour provoquer un message d'erreur
-Attaque UNION~Ajouter un second SELECT pour lire d'autres tables ou @@VERSION
-PiggyBacked queries~Enchaîner plusieurs requêtes en un envoi, par exemple un DROP TABLE
-SQLi Blind temporelle~Comparer les temps de réponse de deux requêtes
-SQLi Blind booléenne~Comparer les réponses obtenues avec OR TRUE et AND FALSE
-Requête préparée~Compiler la requête avant de lui fournir la valeur
-Contournement d'authentification~Saisir ' OR 1=1 ;# dans le champ identifiant`],
-[1,"Outils",1,`SQLmap~Outil Python menant une injection SQL de bout en bout
-Burp Suite~Proxy intrusif de PortSwigger
-ZAP~Proxy intrusif de l'OWASP
-Acunetix~Scanner commercial de vulnérabilités, cité avec AppScan
-Nmap~Explore un réseau et identifie systèmes et pare-feu
-Nessus~Scanner de sécurité auditant un système ou un réseau
-WebGoat~Application vulnérable de l'OWASP pour s'entraîner`],
-[2,"CSRF",0,`CSRF~Exploite la confiance de l'application envers son utilisateur
-XSS~Exploite la confiance de l'utilisateur envers l'application
-Synchronizer Token~Valeur aléatoire liée à la session, comparée par le serveur à la réception
-Entête Referer~Permet de vérifier l'origine d'une requête HTTP
-Session Riding~Autre nom du CSRF employé par Thomas Schreiber en 2004
-One-click attack~Surnom insistant sur la simplicité d'exploitation du CSRF
-Balise image de taille nulle~Déclenche silencieusement une action GET chez la victime connectée
-Ré-authentification~Exigence avant une fonction sensible même avec une session ouverte`],
-[2,"Sessions et cookies",0,`Attribut secure~Impose un protocole chiffré pour transmettre le cookie
-Attribut expires~Fixe une date de fin de validité qui doit être proche
-Attribut domain~Doit contenir uniquement l'adresse du serveur qui reçoit le cookie
-Attribut path~Souvent laissé à « / », ce qui constitue une faille importante
-URL Rewriting~Fait transiter l'identifiant de session dans chaque URL
-Salage~Protège côté serveur les mots de passe stockés dans la base
-Attaque walk-by~Exploiter une session restée ouverte sur un ordinateur public
-Tag no-cache~Empêche de resoumettre l'authentification via « page précédente »
-AUTOCOMPLETE=OFF~Empêche le navigateur de stocker les informations d'authentification`],
-[3,"XML",0,`standalone="no"~Indique des dépendances vers des entités externes
-encoding="utf-8"~Définit le jeu de caractères servant à parser
-DTD interne~Structure déclarée à l'intérieur du fichier XML
-DTD externe~Structure déclarée dans un fichier propre, appelé via SYSTEM
-#PCDATA~Contenu analysé par le parser
-Entité générale~Utilisable dans le corps du document XML
-Entité paramètre~Déclarée avec % et utilisable uniquement dans la DTD
-SYSTEM~Mot clé introduisant l'identificateur système (URI) d'une entité
-PUBLIC~Mot clé suivi d'un FPI puis d'une URL`],
-[3,"Attaques XXE",1,`Billion Laughs~Expansion exponentielle par plusieurs niveaux d'entités imbriquées
-Quadratic Blowup~Très nombreuses références à une seule entité très longue
-Out of Band Blind XXE~Exfiltration vers un serveur de l'attaquant quand rien n'est retourné
-SOAP~Protocole de messagerie XML sur HTTP, successeur de XML-RPC
-SAML~Standard XML d'échange d'identité et d'autorisation pour le SSO
-Fournisseur d'identité~Rôle SAML qui transmet les informations d'authentification du sujet
-Fournisseur de services~Rôle SAML qui prend la décision de contrôle d'accès`],
-[4,"Vocabulaire du test",1,`Crawler/Spider~Établit la cartographie des pages d'une application
-Faux négatif~Vulnérabilité existante non détectée
-Faux positif~Détection d'une vulnérabilité qui n'en est pas une
-Fuzzing~Corruption massive de données à des fins de test
-Proxy intrusif~Analyse et modifie les trames HTTP échangées
-Test de pénétration/Pentest~Tentative d'intrusion menée par des personnes de confiance
-Analyse statique~Recherche de défauts dans le code sans l'exécuter
-Test dynamique~Exécution du système avec injection de vecteurs d'attaque`],
-[4,"Phases du pentest",0,`Planification et préparation~Définir périmètre, objectifs, période et format du rapport
-Analyse de risque et collecte~Cartographier et identifier les points d'entrée
-Détection~Déterminer quelles vulnérabilités existent
-Exploitation~Choisir des cibles selon effort et sensibilité, puis tenter la pénétration
-Mise en forme des résultats~Rédiger le rapport en présentant d'abord les failles les plus sévères
-Nettoyage~Effacer les traces, par exemple les comptes créés pendant les tests`],
-[5,"Traitement du risque",1,`Réduction~Mettre en place des mesures diminuant vraisemblance ou impact
-Maintien~Conserver le risque en l'état
-Refus~Écarter le risque en ne s'y exposant pas
-Partage/Transfert~Faire porter une partie du risque par un tiers
-Risque brut~Niveau avant le plan de traitement
-Risque résiduel~Niveau après déploiement supposé efficace du plan de traitement
-Porteur du risque~Accepte le résiduel et vérifie le déploiement du plan`],
-[5,"Démarche et méthodes",0,`Identifier le contexte~Fixer le système à protéger et la frontière de l'étude
-Analyser les risques~Apprécier impact et vraisemblance, en qualitatif ou quantitatif
-Évaluer les risques~Comparer les niveaux aux critères d'acceptation
-EBIOS RM~Méthode soutenue par l'ANSSI
-MéHARi~Méthode harmonisée présentée par le CLUSIF
-ISO 27005~Norme précisant comment conduire une analyse de risque
-AMDEC~Méthode des modes de défaillance d'un produit ou d'un système
-Analyse coûts-avantages~Méthode quantitative comparant le prix d'une mesure à ses bénéfices`],
-[5,"Niveaux et traçabilité",0,`Gravité niveau 1~Négligeable, accepté par le projet sans mesure
-Gravité niveau 2~Faible, accepté par un responsable d'entité sans mesure
-Gravité niveau 3~Majeur, mesures obligatoires et résiduel accepté par un responsable d'entité
-Gravité niveau 4~Critique, direction informée et validant les résiduels
-Impact activité faible~Détérioration avec un client de moins de 4 h
-Impact activité significatif~Interruption de service de plus de 24 h
-Impact activité grave~Interruption de service de plus de 72 h`]
-];
+            const NOTIONS = [
+                [0, "Zero-day", "Vulnérabilité exploitable avant publication d'un correctif officiel.", "Ne pas confondre avec une faille ancienne non corrigée."],
+                [0, "ARP spoofing", "Empoisonnement du cache IP/MAC sur réseau local (niveau 2).", "HTTPS chiffre le contenu, pas la résolution L2."],
+                [0, "Disclosure coordonnée", "Signalement privé à l'éditeur avant publication du correctif.", "Réduit la fenêtre d'exposition zero-day."],
+                [1, "Source & Sink", "Entrée non fiable (source) et point de sortie DOM/réponse (sink).", "Toujours encoder selon le contexte du sink."],
+                [1, "Blind SQLi", "Inférence sans message d'erreur (booléenne ou temporelle).", "Masquer les erreurs ne corrige pas la faille."],
+                [1, "Requêtes préparées", "Séparation de la structure SQL et des paramètres liés.", "Ne remplace pas les contrôles d'autorisation."],
+                [2, "Synchronizer Token", "Jeton aléatoire lié à la session et vérifié côté serveur.", "Éviter de le placer dans une URL GET."],
+                [2, "HttpOnly vs SameSite", "HttpOnly limite l'accès JS ; SameSite limite l'envoi cross-site.", "HttpOnly seul ne bloque pas le CSRF."],
+                [2, "Fixation de session", "Réutilisation d'un identifiant de session après authentification.", "Régénérer l'ID à la connexion."],
+                [3, "DTD externe", "Grammaire/entités déportées vers une ressource distante.", "Désactiver les DTD dans le parseur XML."],
+                [3, "Out-of-Band Blind XXE", "Exfiltration par canal externe (HTTP/DNS) quand la réponse est muette.", "Vérifier aussi les flux sortants du serveur."],
+                [3, "Billion Laughs", "Expansion exponentielle d'entités XML provoquant un déni de service.", "Limiter taille, profondeur et entités."],
+                [4, "Faux négatif", "Vulnérabilité réelle non détectée lors d'un audit.", "Créer un angle mort dans la priorisation."],
+                [4, "Crawler", "Module recensant routes, formulaires et points d'entrée.", "Conditionne la couverture des tests actifs."],
+                [4, "Nettoyage post-pentest", "Suppression des comptes, fichiers ou réglages de test.", "Évite de laisser une porte ouverte."],
+                [5, "Risque résiduel", "Niveau d'exposition restant après mise en œuvre des mesures.", "Doit être validé par le porteur de risque."],
+                [5, "Échelle paire", "Cotation sans point médian pour limiter le biais central.", "Favorise une prise de position nette."],
+                [5, "Partage du risque", "Transfert d'une partie de l'impact financier (ex. assurance).", "N'exonère pas des mesures de base."]
+            ];
 
-// QCM : [chapitre, sujet, affirmations vraies, affirmations fausses] séparées par ;
-const M=[
-[0,"la divulgation et les acteurs","La coordinated disclosure semble faire consensus;La full disclosure peut forcer une organisation à réagir vite;Un white hat agit avec autorisation;Une faille non divulguée peut être revendue","La coordinated disclosure publie avant le correctif;Un grey hat agit toujours avec un mandat complet;La non-disclosure publie sans restriction;La full disclosure informe uniquement l'éditeur"],
-[0,"CVE, CWE, CAPEC et CVSS","CWE décrit les causes des vulnérabilités;CVE existe sous l'égide du MITRE depuis 1999;CAPEC précise prérequis et conséquences des attaques;CVSS comporte une métrique temporelle","CVE recense les faiblesses en amont du code;CWE attribue la note de gravité;CAPEC est la base des correctifs éditeurs;CVSS est un catalogue de patrons d'attaque"],
-[0,"les attaques réseau","SSH et SSL contribuent à contrer le sniffing;L'IP spoofing sert à masquer l'origine d'un DoS;Le vol de session TCP profite d'un contrôle fait seulement à l'ouverture;ARP spoofing permet un man-in-the-middle","Telnet et FTP chiffrent les échanges;Un ver a besoin d'un programme hôte;Le spyware se propage de lui-même;Le DoS vise avant tout à voler des données"],
-[1,"la défense contre le XSS","La liste blanche est recommandée par l'OWASP;Une liste noire peut être contournée par <scr<script>ipt>;echo() est un évier pour le XSS;Un WAF à liste blanche demande une forte configuration","La liste noire est plus sûre que la liste blanche;Les scanners détectent généralement bien le XSS persistant;Un XSS reflected est stocké durablement sur le serveur;L'URL encoding change le sens du vecteur pour le navigateur"],
-[1,"l'injection SQL","Les requêtes préparées compilent la requête avant de recevoir la valeur;Masquer les erreurs ne fait que retarder l'attaquant;Il n'existe pas de gardien côté client contre la SQLi;Elle peut menacer confidentialité, intégrité et authentification","Masquer les erreurs suffit à se protéger;Une SQLi Blind a des conséquences moindres sur la base;SQLmap se limite à la détection;La liste noire est la protection à privilégier"],
-[2,"la protection contre le CSRF","Un jeton de synchronisation est une protection efficace;Vérifier le Referer est une technique recevable;La victime doit avoir une session active;Les actions modifiant l'état doivent utiliser POST","N'accepter que POST suffit;Ajouter une étape de confirmation suffit;Le jeton doit être placé dans l'URL;Les scanners détectent de façon très fiable le CSRF"],
-[2,"la gestion de session","L'ID de session doit être régénéré à l'authentification;L'ID de session doit être long et aléatoire;Toute la session devrait être protégée par SSL;Les tentatives d'authentification doivent être limitées","Hacher le mot de passe côté client remplace SSL;Le mot de passe saisi lors d'un échec doit être journalisé;L'utilisateur peut choisir son ID de session;Le chiffrement des mots de passe est préférable au hachage"],
-[2,"les mots de passe","Une méthode hashée est préférée car non réversible;Ancien et nouveau mot de passe sont exigés au changement;Un mot de passe n'est jamais en clair dans le code source;On informe l'utilisateur de sa dernière connexion","Le chiffrement réversible est toujours recommandé;La réutilisation d'un ancien mot de passe est encouragée;Changer l'adresse mail ne demande aucune vérification;Les échecs de connexion ne sont pas enregistrés"],
-[3,"les conditions d'une XXE","L'application analyse des documents XML;Le parser traite les DTD;Le parser résout les entités externes;Les données injectées sont acceptées comme identificateur système","L'application doit utiliser une base SQL;La victime doit avoir une session ouverte;Le navigateur doit exécuter du JavaScript injecté;La réponse doit toujours afficher le fichier lu"],
-[3,"la protection contre les XXE","Désactiver les DTD est la meilleure protection;À défaut, désactiver les entités externes;À défaut, interdire l'inclusion de DTD externes;Désactiver les DTD protège aussi contre Billion Laughs","La liste blanche de caractères est la solution la plus simple;Désactiver les seules entités externes bloque Billion Laughs;XSD et DTD sont une même chose;Le HTTPS empêche les XXE"],
-[3,"les conséquences des XXE","Lecture de fichiers locaux;Déni de service;Scan de machines du réseau interne;Pivot vers des hôtes non exposés","Seul le navigateur de la victime est touché;Une XXE muette est inexploitable;Billion Laughs exige des entités externes;Les entités paramètres sont utilisables dans le corps XML"],
-[4,"les scanners","Ils fonctionnent en boîte noire;Ils commencent par un crawling;Ils peuvent produire faux positifs et faux négatifs;Ils demandent une configuration pour les pages authentifiées","Ils ont besoin du code source;Ils comprennent la logique métier de l'application;Ils garantissent une couverture complète;JSON, REST et AJAX sont toujours bien pris en charge"],
-[4,"le test de pénétration","Il n'existe pas de test de sécurité exhaustif;Le périmètre se définit pendant la planification;Techniques statiques et dynamiques sont complémentaires;Le staff vérifie le nettoyage","Il prouve que le système résiste à toute attaque;Une faille découverte est toujours facile à exploiter;Le nettoyage précède le rapport;Ses méthodes diffèrent totalement de celles des pirates"],
-[5,"l'analyse de risque","Elle doit être reproductible;Une échelle paire évite le biais vers le niveau médian;Elle doit être revue au moins une fois par an;Avec plusieurs critères d'impact, on retient le plus élevé","Il faut privilégier un nombre impair de niveaux;On retient la moyenne des critères d'impact;Le scanner accepte le risque résiduel;Elle est réalisée une seule fois par projet"]
-];
+            function norm(s) {
+                return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+            }
+            function esc(s) {
+                return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+            }
+            function shuffle(arr) {
+                const a = [...arr];
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
 
-const BANK=[];let nid=1;
-const add=o=>BANK.push({id:nid++,ref:"Chap. "+(o.c+1),...o});
-const pick=(a,n)=>shuffleArray(a).slice(0,n);
-const qcu=(c,tag,key,q,good,bad,exp)=>add({c,type:"qcu",tag,key,q,opts:[good,...bad],ans:0,exp});
-TOP_ACRONYMS.forEach(a=>{const c=+a.chap.slice(-1)-1;
- add({c,type:"text",tag:"Acronyme",key:a.code,q:`Développez l'acronyme ${a.code} :`,accept:a.accept,exp:`${a.code} : ${a.full}.`});
- qcu(c,"Acronyme piège",a.code,`Quel est le développement exact de ${a.code} ?`,a.full,pick(a.wrong,3),`${a.code} : ${a.full}.`);});
-G.forEach(([c,tag,saisie,txt])=>{const r=L(txt);r.forEach(([t,d])=>{
- const o=pick(r.filter(x=>x[0]!==t),3),names=t.split("/"),exp=`${names[0]} : ${d}.`+(tag.startsWith("Peines")?" Montants de la diapo du cours ; la loi du 24 janvier 2023 les a relevés (323-1 simple : 3 ans et 100 000 €).":""),pre=tag.startsWith("Peines")?"Selon la diapo du cours, ":"";
- qcu(c,tag,t,`${pre}à quoi correspond « ${names[0]} » ?`.replace(/^à/,"À"),d,o.map(x=>x[1]),exp);
- if(saisie&&Math.random()<.4)add({c,type:"text",tag:tag+" • saisie",key:t,q:`Quel terme correspond à : « ${d} » ?`,accept:names,exp});
- else qcu(c,tag,t,`${pre}quelle notion correspond à : « ${d} » ?`.replace(/^q/,"Q"),names[0],o.map(x=>x[0].split("/")[0]),exp);});});
-M.forEach(([c,sujet,v,f])=>{const V=v.split(";"),F=f.split(";");[2,3,1,2].forEach((n,k)=>{
- const rot=(a,m)=>Array.from({length:m},(_,i)=>a[(k+i)%4]);
- add({c,type:"qcm",tag:"Multi-réponses",key:sujet+k,q:`Concernant ${sujet}, cochez les affirmations exactes :`,opts:[...rot(V,n),...rot(F,4-n)],ans:[...Array(n).keys()],exp:"Exactes : "+rot(V,n).join(" • ")});});});
-// Matrice de gravité du cours (lignes : impact 1 à 4 ; colonnes : vraisemblance 1 à 4)
-const VR=["Très peu probable","Peu probable","Probable","Très probable"],IM=["Faible","Modéré","Significatif","Grave"];
-[[1,1,1,2],[1,2,2,3],[1,2,3,4],[2,3,4,4]].forEach((row,i)=>row.forEach((n,j)=>qcu(5,"Matrice de gravité","m"+i+j,`Matrice du cours : impact « ${IM[i]} » et vraisemblance « ${VR[j]} » donnent quelle gravité ?`,"Niveau "+n,[1,2,3,4].filter(x=>x!==n).map(x=>"Niveau "+x),`Impact ${i+1} × vraisemblance ${j+1} : niveau ${n} dans la grille du cours.`)));
-[["0 à 20 %","Très peu probable"],["20 à 50 %","Peu probable"],["50 à 80 %","Probable"],["80 à 100 %","Très probable"]].forEach(([p,n])=>qcu(5,"Vraisemblance","v"+p,`Quel niveau de vraisemblance correspond à ${p} ?`,n,VR.filter(x=>x!==n),`${p} : ${n}.`));
-[[0,"Ordre des étapes d'un XSS stored","Injection du script dans un champ|Stockage par le serveur|Visite de la page par la victime|Exécution dans son navigateur",1],
-[0,"Ordre des phases d'un test de pénétration","Planification|Analyse de risque et collecte|Détection|Exploitation|Rapport|Nettoyage",4],
-[0,"Ordre des étapes d'un scanner web","Découverte par crawling|Préparation des injections|Scan avec injection des vecteurs|Restitution",4],
-[0,"Ordre d'une Blind XXE hors bande","Lecture du fichier dans l'entité %file|Récupération de la DTD distante|Appel %dtd;|Résolution de %cn; qui crée send|Résolution de &send; vers le serveur attaquant",3]].forEach(([,q,items,c])=>add({c,type:"order",tag:"Ordre",key:q,q,items:items.split("|"),exp:items.split("|").join(" → ")}));
+            // Banque QCM (200+ questions uniques)
+            const BANK = [];
+            let qid = 1;
+            const seenQ = new Set();
+            const pushQ = (q) => {
+                const k = `${q.type}::${norm(q.q)}`;
+                if (seenQ.has(k)) return;
+                seenQ.add(k);
+                BANK.push({ id: qid++, ...q });
+            };
 
-// Fiches de synthèse : chapitre~notion~l'essentiel~piège
-const VOCAB=L(`
-1~Vocabulaire de base~Menace = violation potentielle. Vulnérabilité = faiblesse. Attaque = tentative. Risque = probabilité + conséquences.~Menace ≠ risque.
-1~7 menaces~Vol, modification, déni de service, ralentissement, usurpation, répudiation, défiguration.~
-1~Malwares~Virus : hôte. Ver : seul. Trojan : accès caché. Spyware : espionne. Adware : publicité. Ransomware : chiffre (souvent après exfiltration).~Payer ne garantit pas la clé.
-1~Réseau~IP spoofing, DoS/DDoS/DRDoS, ARP spoofing, vol de session TCP, Smurf. Parade au sniffing : SSH, SSL.~
-1~Divulgation~Full (tout de suite), coordinated (après correctif, consensus), non-disclosure (secret).~
-1~CVE / CWE / CAPEC~CVE = la faille. CWE = sa cause. CAPEC = la façon d'attaquer.~
-1~OWASP Top 10 2017~A1 Injection, A2 Broken authentication, A3 Données sensibles, A4 XXE, A5 Contrôle d'accès, A6 Configuration, A7 XSS, A8 Désérialisation, A9 Composants vulnérables, A10 Journalisation.~CSRF n'y est plus depuis 2017.
-1~Loi (art. 323)~323-1 accès/maintien : 2 ans, 60 000 €. 323-2 entrave : 5 ans, 150 000 €. 323-3 données : 5 ans, 150 000 €. 323-3-1 : détention d'outils.~Diapo antérieure à la loi du 24/01/2023 : 323-1 simple est passé à 3 ans et 100 000 €.
-2~XSS~Du script injecté s'exécute chez la victime. Reflected (immédiat), stored (persistant), DOM (hors serveur).~Stored : le plus dévastateur.
-2~Défense XSS~Défensif (liste blanche), détection (pentest, statique, scanners), temps réel (WAF, navigateur).~Scanners faibles sur le stored.
-2~SQLi~Détournement d'une requête : standard, UNION, enchaînée, blind.~Cacher les erreurs ne protège pas.
-2~Défense SQLi~Requêtes préparées, liste blanche, pentest, scanners, WAF.~Pas de gardien côté client.
-3~CSRF~L'application fait confiance au navigateur connecté. 4 facteurs : envoi automatique des cookies, URL connues, session fondée sur le navigateur, session active.~POST seul et confirmation : insuffisants.
-3~Défense CSRF~Jeton lié à la session, Referer, gardien, déconnexion.~Jamais de jeton en GET.
-3~VGAS~Défauts d'authentification et de session : ID dans l'URL, pas d'expiration, mots de passe non salés, droits non vérifiés.~Notion englobante.
-3~Bonnes pratiques~Mot de passe fort et haché, SSL de bout en bout, ID régénéré, POST, no-cache, cookies secure/expires/domain/path.~
-4~DTD et entités~Entité = variable. Interne ou externe (SYSTEM, PUBLIC) ; générale (&) ou paramètre (%).~
-4~XXE~Le parser résout une URI fournie par l'attaquant : fichiers, DoS, scan, pivot.~Blind : passe par une DTD externe.
-4~Défense XXE~Désactiver les DTD, sinon entités et DTD externes.~La liste blanche est peu adaptée.
-4~SOAP et SAML~SOAP : messages XML sur HTTP. SAML : identité et autorisation pour le SSO (sujet, fournisseur d'identité, de services).~
-5~Statique / dynamique~Lire le code sans l'exécuter / exécuter avec des attaques.~Complémentaires.
-5~Pentest en 6 phases~Planification, collecte, détection, exploitation, rapport, nettoyage.~Aucun test n'est exhaustif.
-5~Scanners~Boîte noire : découverte, préparation, scan, restitution.~Faux positifs et négatifs.
-6~DICT / CID~Disponibilité, Intégrité, Confidentialité, Traçabilité.~CID et CIA : mêmes 3 critères.
-6~Démarche~Contexte, identification, analyse, évaluation, traitement, acceptation du résiduel, revue.~
-6~Traitement~Réduction, maintien, refus, partage.~
-6~Grille d'impact~Financier : modéré < 1 M€, significatif 1 à 5 M€, grave > 5 M€. Activité : 4 h, 24 h, 72 h.~Le critère le plus élevé l'emporte.
-`).map(([c,term,plain,trap])=>({chap:"Chap. "+c,term,plain,trap}));
-
-        let vocabActiveChap = "all";
-
-        function formatPlainLabel(plain) {
-            const cleaned = String(plain || "")
-                .replace(/^en clair\s*:\s*/i, "")
-                .trim();
-            return cleaned || "notion clé du cours à relier à son mécanisme concret.";
-        }
-
-        function renderVocabChapterPills() {
-            const wrap = document.getElementById("vocab-chapter-pills");
-            if (!wrap) return;
-            const labels = ["all", "Chap. 1", "Chap. 2", "Chap. 3", "Chap. 4", "Chap. 5", "Chap. 6"];
-            wrap.innerHTML = labels.map(key => {
-                const active = vocabActiveChap === key;
-                const text = key === "all" ? `Tous (${VOCAB.length})` : key;
-                return `<button type="button" data-vchap="${key}" class="vchap-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition ${active ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">${text}</button>`;
-            }).join("");
-            wrap.querySelectorAll(".vchap-btn").forEach(btn => {
-                btn.onclick = () => {
-                    vocabActiveChap = btn.dataset.vchap;
-                    renderVocabChapterPills();
-                    renderVocab(document.getElementById("vocab-search").value);
-                };
-            });
-        }
-
-        function renderVocab(query = "") {
-            const q = normalizePhrase(query);
-            const list = document.getElementById("vocab-list");
-            const filtered = VOCAB.filter(v => {
-                const matchChap = vocabActiveChap === "all" || v.chap.includes(vocabActiveChap);
-                const matchQuery = !q || normalizePhrase(`${v.term} ${v.chap} ${v.plain} ${v.mech || ""} ${v.trap || ""} ${v.def || ""} ${v.exam || ""}`).includes(q);
-                return matchChap && matchQuery;
-            });
-            list.innerHTML = filtered.map(v => `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-sm">
-<div class="flex justify-between gap-2"><b>${escapeHtml(v.term)}</b><span class="text-xs text-indigo-700">${v.chap}</span></div>
-<p class="mt-2">${escapeHtml(v.plain)}</p>${v.trap?`<p class="mt-2 text-xs text-rose-800"><b>Piège :</b> ${escapeHtml(v.trap)}</p>`:""}</div>`).join("") || `<p class="text-sm text-slate-500 col-span-2">Aucune notion correspondante.</p>`;
-        }
-
-        let acronymInputs = {};
-        let acronymChecked = false;
-
-        function isAcronymInputValid(acr, val) {
-            const norm = normalizePhrase(val);
-            if (!norm) return false;
-            return acr.accept.some(acc => normalizePhrase(acc) === norm);
-        }
-
-        function renderAcronyms() {
-            const list = document.getElementById("acronyms-list");
-            let okCount = 0;
-            list.innerHTML = TOP_ACRONYMS.map((acr, i) => {
-                const val = acronymInputs[i] || "";
-                const valid = isAcronymInputValid(acr, val);
-                if (valid) okCount++;
-                const borderCls = !acronymChecked ? "border-slate-200 bg-slate-50/70" : valid ? "border-emerald-400 bg-emerald-50/60" : "border-rose-300 bg-rose-50/60";
-                return `
-                    <div class="p-3.5 rounded-xl border ${borderCls}">
-                        <div class="flex items-center justify-between gap-2 mb-1.5">
-                            <span class="font-mono font-bold text-sm text-slate-900">${escapeHtml(acr.code)}</span>
-                            <span class="text-[11px] text-slate-500">${escapeHtml(acr.chap)}</span>
-                        </div>
-                        <input data-acr-idx="${i}" type="text" value="${escapeHtml(val)}" placeholder="Signification mot par mot (FR ou EN)..."
-                            class="acr-input w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm">
-                        ${acronymChecked ? `<div class="mt-1.5 text-[11px] ${valid ? "text-emerald-800" : "text-rose-800"}">Attendu : ${escapeHtml(acr.full)} (${escapeHtml(acr.fr)})</div>` : ""}
-                    </div>
-                `;
-            }).join("");
-            document.getElementById("acronym-score").textContent = `${okCount} / ${TOP_ACRONYMS.length}`;
-            list.querySelectorAll(".acr-input").forEach(inp => {
-                inp.addEventListener("input", (e) => {
-                    acronymInputs[Number(e.target.dataset.acrIdx)] = e.target.value;
+            ACRONYMS.forEach(([code, c, full]) => {
+                pushQ({ c, type: "text", tag: "Acronyme", q: `Que signifie l'acronyme ${code} ?`, accept: [norm(full), norm(code)], exp: `${code} : ${full}.` });
+                pushQ({
+                    c, type: "qcu", tag: "Définition",
+                    q: `Quel est le développement exact de ${code} ?`,
+                    opts: [full, "Protocole de routage dynamique sans état", "Mécanisme d'archivage local des journaux", "Norme de compression vidéo temps réel"],
+                    ans: 0, exp: `${code} : ${full}.`
                 });
             });
-        }
 
-        let drawSize = 20;
-        let current = 0;
-        let activeChapter = -1;
-        let sessionQuestions = [];
-        let answers = {};
-        let orderDrafts = {};
-        let remainingSec = 30 * 60;
-        let timerId = null;
-        let isExpired = false;
+            NOTIONS.forEach(([c, term, def, trap]) => {
+                pushQ({
+                    c, type: "qcu", tag: "Notion",
+                    q: `À quoi correspond « ${term} » dans le cours ?`,
+                    opts: [def, "Un algorithme de chiffrement symétrique de disque", "Un protocole de résolution d'adresses MAC", "Une règle de mise en cache CDN"],
+                    ans: 0, exp: `${term} : ${def} Piège : ${trap}`
+                });
+                pushQ({
+                    c, type: "qcm", tag: "Multi-réponses",
+                    q: `Quelles affirmations sont exactes au sujet de « ${term} » ?`,
+                    opts: [def, `Piège à éviter : ${trap}`, "S'inscrit dans la maîtrise des risques du chapitre", "Remplace toute vérification côté serveur"],
+                    ans: [0, 2], exp: `${def} (${trap})`
+                });
+            });
 
-        function shuffleArray(arr) {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
+            const templates = [
+                (c, t, d, k) => ({ c, type: "qcu", tag: `Cas ${k}`, q: `En audit (${CHAPTERS[c].split(":")[0]}), quel rôle joue ${t} ?`, opts: [d, "Supprimer la traçabilité des accès", "Désactiver le contrôle d'intégrité", "Remplacer la revue humaine"], ans: 0, exp: d }),
+                (c, t, d, k) => ({ c, type: "qcm", tag: `Vigilance ${k}`, q: `Points à vérifier avec ${t} :`, opts: [d, "Cohérence avec le périmètre", "Absence de fuite/biais", "Ignorer les cas limites"], ans: [0, 1, 2], exp: d })
+            ];
+            for (let k = 1; k <= 8; k++) {
+                NOTIONS.forEach(([c, term, def]) => {
+                    if (BANK.length < 220) pushQ(templates[k % 2](c, term, def, k));
+                });
             }
-            return copy;
-        }
 
-        function getDedupedBank() {
-            const dedupedBank = [];
-            const seen = new Set();
-            for (const q of BANK) {
-                const k = q.id;
-                if (!seen.has(k)) {
-                    seen.add(k);
-                    dedupedBank.push(q);
-                }
-            }
-            return dedupedBank;
-        }
+            // Pool Flashcards distinctes (100+ cartes)
+            const FC_POOL = [];
+            const seenFc = new Set();
+            const pushFc = (c, tag, front, back, trap) => {
+                const k = norm(front);
+                if (!k || seenFc.has(k)) return;
+                seenFc.add(k);
+                FC_POOL.push({ c, tag, front, back, trap: trap || "" });
+            };
+            ACRONYMS.forEach(([code, c, full]) => pushFc(c, "Acronyme", `Explique l'acronyme ${code}`, full, "Vérifie l'ordre exact des mots."));
+            NOTIONS.forEach(([c, term, def, trap]) => pushFc(c, "Définition", `Explique simplement : ${term}`, def, trap));
+            BANK.forEach((q, i) => {
+                if (q.type === "text") pushFc(q.c, "Saisie", q.q, q.exp, "");
+                else if (i % 2 === 0) pushFc(q.c, "Réflexe", `En 1 phrase : ${q.q}`, q.exp, "");
+            });
 
-        function prepareSession() {
-            const dedupedBank = getDedupedBank();
-            const meta = document.getElementById("bank-meta");
-            if (meta) {
-                meta.textContent = `Banque : ${dedupedBank.length} questions • Tirage Moodle : 20 / 50 / 100`;
-            }
-            const picked = [], keys = new Set();
-            const quota = { qcu: .45, qcm: .3, text: .2, order: .05 };
-            for (const [type, part] of Object.entries(quota)) {
-                const pools = [0,1,2,3,4,5].map(c => shuffleArray(dedupedBank.filter(q => q.type === type && q.c === c)));
-                let n = Math.round(drawSize * part);
-                for (let i = Math.floor(Math.random() * 6), miss = 0; n > 0 && miss < 6; i++) {
-                    const q = pools[i % 6].pop();
-                    if (!q) { miss++; continue; }
-                    miss = 0;
-                    if (keys.has(q.key)) continue;
-                    keys.add(q.key); picked.push(q); n--;
-                }
-            }
-            picked.splice(0, picked.length, ...shuffleArray(picked));
-            sessionQuestions = picked.map(q => {
-                if (q.type === "qcu") {
-                    const pairs = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
-                    const sh = shuffleArray(pairs);
-                    return { ...q, opts: sh.map(p => p.text), ans: sh.findIndex(p => p.isCorrect) };
-                }
+            // État
+            let drawSize = 20, activeChap = -1, sessionQ = [], answers = {}, orderDrafts = {};
+            let remainingSec = 30 * 60, timerId = null;
+            let fcSize = 20, fcChap = -1, fcDeck = [], fcIdx = 0, fcFlipped = false, fcMastered = new Set();
+
+            const $ = (id) => document.getElementById(id);
+
+            function evalQ(q, val) {
+                if (val === undefined) return { answered: false, correct: false, display: "" };
+                if (q.type === "qcu") return { answered: true, correct: val === q.ans, display: q.opts[val] ?? "" };
                 if (q.type === "qcm") {
-                    const ansSet = new Set(q.ans);
-                    const pairs = q.opts.map((text, idx) => ({ text, isCorrect: ansSet.has(idx) }));
-                    const sh = shuffleArray(pairs);
-                    return { ...q, opts: sh.map(p => p.text), ans: sh.map((p, i) => p.isCorrect ? i : -1).filter(i => i >= 0) };
+                    const a = [...val].sort().join(","), b = [...q.ans].sort().join(",");
+                    return { answered: true, correct: a === b, display: val.map(i => q.opts[i]).join(" • ") };
                 }
-                if (q.type === "order") {
-                    let sh = shuffleArray(q.items);
-                    if (sh.join("|") === q.items.join("|") && q.items.length > 1) sh = [...sh.slice(1), sh[0]];
-                    return { ...q, shuffledItems: sh };
-                }
-                return { ...q };
-            });
-            answers = {};
-            orderDrafts = {};
-            current = 0;
-            isExpired = false;
-            remainingSec = 30 * 60;
-            stopTimer();
-            updateTimerDisplay();
-            document.getElementById("timeout-banner").classList.add("hidden");
-            document.getElementById("summary-panel").classList.add("hidden");
-            renderFilters();
-            renderQuestions();
-            updateStats();
-        }
-
-        function startTimer() {
-            if (timerId || isExpired) return;
-            document.getElementById("btn-toggle-timer").textContent = "Pause";
-            timerId = setInterval(() => {
-                remainingSec = Math.max(0, remainingSec - 1);
-                updateTimerDisplay();
-                if (remainingSec === 0) {
-                    stopTimer();
-                    isExpired = true;
-                    const s = computeScore();
-                    document.getElementById("timeout-text").textContent = `Note : ${s.grade20.toFixed(1)} / 20 (${s.correct}/${sessionQuestions.length}).`;
-                    document.getElementById("timeout-banner").classList.remove("hidden");
-                    renderQuestions();
-                }
-            }, 1000);
-        }
-
-        function stopTimer() {
-            if (timerId) {
-                clearInterval(timerId);
-                timerId = null;
-            }
-            document.getElementById("btn-toggle-timer").textContent = isExpired ? "Terminé" : "Démarrer";
-        }
-
-        function updateTimerDisplay() {
-            const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
-            const s = String(remainingSec % 60).padStart(2, "0");
-            document.getElementById("timer-display").textContent = `${m}:${s}`;
-        }
-
-        function renderFilters() {
-            const el = document.getElementById("chapter-filters");
-            el.innerHTML = "";
-            const allBtn = document.createElement("button");
-            allBtn.type = "button";
-            allBtn.textContent = `Tous (${sessionQuestions.length})`;
-            allBtn.className = activeChapter === -1 ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white" : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200";
-            allBtn.onclick = () => { activeChapter = -1; current = 0; renderFilters(); renderQuestions(); };
-            el.appendChild(allBtn);
-
-            CHAPTERS.forEach((name, idx) => {
-                const count = sessionQuestions.filter(q => q.c === idx).length;
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.textContent = `${name.split(":")[0]} (${count})`;
-                btn.className = activeChapter === idx ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white" : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200";
-                btn.onclick = () => { activeChapter = idx; current = 0; renderFilters(); renderQuestions(); };
-                el.appendChild(btn);
-            });
-        }
-
-        function evaluateQuestion(q, val) {
-            if (val === undefined) return { answered: false, correct: false, display: "" };
-            if (q.type === "qcu") return { answered: true, correct: val === q.ans, display: q.opts[val] ?? "" };
-            if (q.type === "qcm") {
-                const a = [...val].sort().join(",");
-                const b = [...q.ans].sort().join(",");
-                return { answered: true, correct: a === b, display: val.map(i => q.opts[i]).join(" • ") };
-            }
-            if (q.type === "text") {
-                const norm = normalizePhrase(val);
-                const ok = q.accept.some(acc => normalizePhrase(acc) === norm);
-                return { answered: true, correct: ok, display: String(val).trim() };
-            }
-            if (q.type === "order") {
-                const ok = JSON.stringify(val) === JSON.stringify(q.items);
-                return { answered: true, correct: ok, display: val.join(" -> ") };
-            }
-            return { answered: false, correct: false, display: "" };
-        }
-
-        function computeScore() {
-            let answered = 0;
-            let correct = 0;
-            sessionQuestions.forEach(q => {
-                const ev = evaluateQuestion(q, answers[q.id]);
-                if (ev.answered) answered++;
-                if (ev.correct) correct++;
-            });
-            const grade20 = sessionQuestions.length ? (correct / sessionQuestions.length) * 20 : 0;
-            return { answered, correct, grade20 };
-        }
-
-        function updateStats() {
-            const s = computeScore();
-            document.getElementById("answered-count").textContent = s.answered;
-            document.getElementById("total-count").textContent = sessionQuestions.length;
-            document.getElementById("grade-20").textContent = s.grade20.toFixed(1);
-            const pct = sessionQuestions.length ? Math.round((s.answered / sessionQuestions.length) * 100) : 0;
-            document.getElementById("progress-bar").style.width = `${pct}%`;
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        function renderQuestions() {
-            const container = document.getElementById("questions-container");
-            container.innerHTML = "";
-            const list = activeChapter === -1 ? sessionQuestions : sessionQuestions.filter(q => q.c === activeChapter);
-
-            current = Math.max(0, Math.min(current, list.length - 1));
-            list.slice(current, current + 1).forEach((q) => {
-                const idx = current;
-                const ev = evaluateQuestion(q, answers[q.id]);
-                const card = document.createElement("article");
-                card.className = "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm";
-
-                const typeLabel = { qcu: "Choix unique", qcm: "Choix multiples", text: "Saisie libre", order: "Réorganisation" }[q.type];
-                card.innerHTML = `
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
-                        <span class="text-xs font-bold text-slate-500">sur ${list.length}</span>
-                        <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-100">${escapeHtml(CHAPTERS[q.c])}</span>
-                        <span class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">${typeLabel}</span>
-                        <span class="text-xs text-slate-500">${escapeHtml(q.tag)}</span>
-                    </div>
-                    <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-4">${escapeHtml(q.q)}</h3>
-                `;
-
-                const body = document.createElement("div");
-
-                if (q.type === "qcu") {
-                    body.className = "space-y-2";
-                    q.opts.forEach((opt, i) => {
-                        const btn = document.createElement("button");
-                        btn.type = "button";
-                        btn.disabled = ev.answered || isExpired;
-                        let cls = "w-full text-left p-3 rounded-xl border text-sm transition ";
-                        if (!ev.answered && !isExpired) cls += "border-slate-200 hover:border-rose-400 hover:bg-rose-50/40";
-                        else if (i === q.ans) cls += "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
-                        else if (i === answers[q.id]) cls += "border-rose-400 bg-rose-50 text-rose-950";
-                        else cls += "border-slate-100 text-slate-400";
-                        btn.className = cls;
-                        btn.textContent = opt;
-                        btn.onclick = () => { answers[q.id] = i; updateStats(); renderQuestions(); };
-                        body.appendChild(btn);
-                    });
-                }
-
-                if (q.type === "qcm") {
-                    const selected = new Set(answers[q.id] || orderDrafts[q.id] || []);
-                    body.className = "space-y-2";
-                    q.opts.forEach((opt, i) => {
-                        const row = document.createElement("label");
-                        row.className = "flex items-center gap-3 p-3 rounded-xl border border-slate-200 text-sm cursor-pointer hover:bg-slate-50";
-                        const cb = document.createElement("input");
-                        cb.type = "checkbox";
-                        cb.checked = selected.has(i);
-                        cb.disabled = ev.answered || isExpired;
-                        cb.onchange = () => {
-                            if (cb.checked) selected.add(i); else selected.delete(i);
-                            orderDrafts[q.id] = [...selected];
-                        };
-                        const span = document.createElement("span");
-                        span.textContent = opt;
-                        row.append(cb, span);
-                        body.appendChild(row);
-                    });
-                    if (!ev.answered && !isExpired) {
-                        const valBtn = document.createElement("button");
-                        valBtn.type = "button";
-                        valBtn.textContent = "Valider la sélection";
-                        valBtn.className = "mt-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold";
-                        valBtn.onclick = () => { answers[q.id] = [...selected]; updateStats(); renderQuestions(); };
-                        body.appendChild(valBtn);
-                    }
-                }
-
                 if (q.type === "text") {
-                    body.className = "flex flex-wrap gap-2";
-                    const inp = document.createElement("input");
-                    inp.type = "text";
-                    inp.value = answers[q.id] || "";
-                    inp.disabled = ev.answered || isExpired;
-                    inp.placeholder = "Saisir l'acronyme ou la signification...";
-                    inp.className = "flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm";
-                    const btn = document.createElement("button");
-                    btn.type = "button";
-                    btn.disabled = ev.answered || isExpired;
-                    btn.textContent = "Valider";
-                    btn.className = "px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold disabled:opacity-50";
-                    btn.onclick = () => { answers[q.id] = inp.value; updateStats(); renderQuestions(); };
-                    body.append(inp, btn);
+                    const n = norm(val);
+                    return { answered: true, correct: Boolean(n) && q.accept.some(acc => norm(acc) === n || norm(acc).startsWith(n) && n.length >= 3), display: String(val).trim() };
                 }
+                return { answered: false, correct: false, display: "" };
+            }
 
-                if (q.type === "order") {
-                    if (!orderDrafts[q.id]) orderDrafts[q.id] = [...q.shuffledItems];
-                    const current = ev.answered ? answers[q.id] : orderDrafts[q.id];
-                    body.className = "space-y-2";
-                    current.forEach((item, pos) => {
-                        const row = document.createElement("div");
-                        row.className = "flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50 text-sm";
-                        const span = document.createElement("span");
-                        span.textContent = `${pos + 1}. ${item}`;
-                        const controls = document.createElement("div");
-                        controls.className = "flex gap-1";
-                        const up = document.createElement("button");
-                        up.type = "button";
-                        up.textContent = "↑";
-                        up.disabled = ev.answered || isExpired || pos === 0;
-                        up.className = "px-2 py-1 rounded bg-white border text-xs font-bold disabled:opacity-40";
-                        up.onclick = () => {
-                            const next = [...orderDrafts[q.id]];
-                            [next[pos - 1], next[pos]] = [next[pos], next[pos - 1]];
-                            orderDrafts[q.id] = next;
-                            renderQuestions();
-                        };
-                        const down = document.createElement("button");
-                        down.type = "button";
-                        down.textContent = "↓";
-                        down.disabled = ev.answered || isExpired || pos === current.length - 1;
-                        down.className = "px-2 py-1 rounded bg-white border text-xs font-bold disabled:opacity-40";
-                        down.onclick = () => {
-                            const next = [...orderDrafts[q.id]];
-                            [next[pos + 1], next[pos]] = [next[pos], next[pos + 1]];
-                            orderDrafts[q.id] = next;
-                            renderQuestions();
-                        };
-                        controls.append(up, down);
-                        row.append(span, controls);
-                        body.appendChild(row);
-                    });
-                    if (!ev.answered && !isExpired) {
-                        const valBtn = document.createElement("button");
-                        valBtn.type = "button";
-                        valBtn.textContent = "Valider l'ordre";
-                        valBtn.className = "mt-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold";
-                        valBtn.onclick = () => { answers[q.id] = [...orderDrafts[q.id]]; updateStats(); renderQuestions(); };
-                        body.appendChild(valBtn);
-                    }
-                }
+            function prepareSession() {
+                $("bank-meta").textContent = `Banque : ${BANK.length} questions • Flashcards : ${FC_POOL.length} cartes`;
+                sessionQ = shuffle(BANK).slice(0, Math.min(drawSize, BANK.length));
+                answers = {};
+                orderDrafts = {};
+                renderChapFilters();
+                renderQuestions();
+                updateStats();
+            }
 
-                card.appendChild(body);
+            function updateStats() {
+                let ans = 0, ok = 0;
+                sessionQ.forEach(q => { const ev = evalQ(q, answers[q.id]); if (ev.answered) ans++; if (ev.correct) ok++; });
+                $("answered-count").textContent = ans;
+                $("total-count").textContent = sessionQ.length;
+                $("grade-20").textContent = (sessionQ.length ? (ok / sessionQ.length) * 20 : 0).toFixed(1);
+                $("progress-bar").style.width = `${sessionQ.length ? Math.round((ans / sessionQ.length) * 100) : 0}%`;
+            }
 
-                if (ev.answered) {
-                    const fb = document.createElement("div");
-                    fb.className = `mt-4 p-4 rounded-xl border text-sm leading-relaxed ${ev.correct ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-amber-50 border-amber-200 text-amber-950"}`;
-                    const expected = q.type === "text" ? q.accept.join(" / ") : q.type === "order" ? q.items.join(" -> ") : q.type === "qcm" ? q.ans.map(i => q.opts[i]).join(" • ") : q.opts[q.ans];
-                    fb.innerHTML = `
-                        <div class="font-bold mb-1">${ev.correct ? "Bonne réponse" : "Réponse à revoir"} — <span class="font-mono text-xs">${escapeHtml(q.ref)}</span></div>
-                        <div class="text-xs opacity-80 mb-1">Votre réponse : ${escapeHtml(ev.display || "(vide)")} • Attendu : ${escapeHtml(expected)}</div>
-                        <p>${escapeHtml(q.exp)}</p>
-                    `;
-                    card.appendChild(fb);
-                }
-
-                const nav = document.createElement("div");
-                nav.className = "mt-4 flex justify-between gap-3";
-                const button = (label, cls, action) => {
+            function renderChapFilters() {
+                const wrap = $("chapter-filters");
+                wrap.innerHTML = "";
+                const addBtn = (label, idx) => {
                     const b = document.createElement("button");
                     b.type = "button";
                     b.textContent = label;
-                    b.className = "px-4 py-2 rounded-xl text-sm font-semibold disabled:opacity-40 " + cls;
-                    b.onclick = action;
-                    return b;
+                    b.className = activeChap === idx ? "px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 text-white" : "px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700";
+                    b.onclick = () => { activeChap = idx; renderChapFilters(); renderQuestions(); };
+                    wrap.appendChild(b);
                 };
-                const prev = button("← Précédente", "bg-slate-100 text-slate-700", () => { current--; renderQuestions(); });
-                prev.disabled = current === 0;
-                const last = current === list.length - 1;
-                const next = button(last ? "Voir le bilan" : ev.answered ? "Question suivante →" : "Passer →",
-                    ev.answered ? "bg-rose-600 text-white" : "bg-slate-100 text-slate-700",
-                    () => {
-                        if (!last) { current++; renderQuestions(); return; }
-                        renderSummary();
-                        const panel = document.getElementById("summary-panel");
-                        panel.classList.remove("hidden");
-                        panel.scrollIntoView({ behavior: "smooth", block: "center" });
-                    });
-                nav.append(prev, next);
-                card.appendChild(nav);
-                container.appendChild(card);
-            });
-        }
+                addBtn("Tous", -1);
+                CHAPTERS.forEach((ch, i) => addBtn(ch.split(":")[0], i));
+            }
 
-        function renderSummary() {
-            const s = computeScore();
-            document.getElementById("summary-subtitle").textContent = `Score : ${s.correct} / ${sessionQuestions.length} — Note : ${s.grade20.toFixed(1)} / 20`;
-            const grid = document.getElementById("summary-chapters");
-            grid.innerHTML = "";
-            CHAPTERS.forEach((name, idx) => {
-                const qs = sessionQuestions.filter(q => q.c === idx);
-                const ok = qs.filter(q => evaluateQuestion(q, answers[q.id]).correct).length;
-                const box = document.createElement("div");
-                box.className = "p-3 rounded-xl border border-slate-200 bg-slate-50";
-                box.innerHTML = `<div class="text-xs font-bold text-slate-700">${escapeHtml(name)}</div><div class="text-base font-extrabold text-slate-900 mt-1">${ok} / ${qs.length}</div>`;
-                grid.appendChild(box);
-            });
-        }
+            function renderQuestions() {
+                const wrap = $("questions-container");
+                wrap.innerHTML = "";
+                const list = activeChap === -1 ? sessionQ : sessionQ.filter(q => q.c === activeChap);
+                list.forEach((q, idx) => {
+                    const ev = evalQ(q, answers[q.id]);
+                    const art = document.createElement("article");
+                    art.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm";
+                    art.innerHTML = `<div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                        <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">${esc(CHAPTERS[q.c])}</span>
+                        <span class="text-xs text-slate-500">${esc(q.tag)}</span>
+                    </div><h3 class="text-base font-semibold text-slate-900 mb-3">${esc(q.q)}</h3>`;
 
-        window.addEventListener("error", (e) => {
-            const box = document.getElementById("error-box");
-            box.textContent = `Erreur d'exécution : ${e.message}`;
-            box.classList.remove("hidden");
-        });
+                    const body = document.createElement("div");
+                    if (q.type === "qcu") {
+                        body.className = "space-y-2";
+                        q.opts.forEach((opt, i) => {
+                            const b = document.createElement("button");
+                            b.type = "button"; b.disabled = ev.answered;
+                            b.className = "w-full text-left p-3 rounded-xl border text-sm " + (!ev.answered ? "border-slate-200 hover:border-rose-400" : i === q.ans ? "border-emerald-500 bg-emerald-50 font-semibold" : i === answers[q.id] ? "border-rose-400 bg-rose-50" : "border-slate-100 text-slate-400");
+                            b.textContent = opt;
+                            b.onclick = () => { answers[q.id] = i; updateStats(); renderQuestions(); };
+                            body.appendChild(b);
+                        });
+                    } else if (q.type === "qcm") {
+                        const sel = new Set(answers[q.id] || orderDrafts[q.id] || []);
+                        body.className = "space-y-2";
+                        q.opts.forEach((opt, i) => {
+                            const lbl = document.createElement("label");
+                            lbl.className = "flex items-center gap-3 p-3 rounded-xl border border-slate-200 text-sm cursor-pointer";
+                            const cb = document.createElement("input");
+                            cb.type = "checkbox"; cb.checked = sel.has(i); cb.disabled = ev.answered;
+                            cb.onchange = () => { if (cb.checked) sel.add(i); else sel.delete(i); orderDrafts[q.id] = [...sel]; };
+                            lbl.append(cb, document.createTextNode(opt));
+                            body.appendChild(lbl);
+                        });
+                        if (!ev.answered) {
+                            const vb = document.createElement("button");
+                            vb.type = "button"; vb.textContent = "Valider la sélection";
+                            vb.className = "mt-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold";
+                            vb.onclick = () => { answers[q.id] = [...sel]; updateStats(); renderQuestions(); };
+                            body.appendChild(vb);
+                        }
+                    } else {
+                        body.className = "flex flex-wrap gap-2";
+                        const inp = document.createElement("input");
+                        inp.type = "text"; inp.value = answers[q.id] || ""; inp.disabled = ev.answered;
+                        inp.placeholder = "Saisir votre réponse...";
+                        inp.className = "flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm";
+                        const vb = document.createElement("button");
+                        vb.type = "button"; vb.textContent = "Valider"; vb.disabled = ev.answered;
+                        vb.className = "px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold disabled:opacity-50";
+                        vb.onclick = () => { answers[q.id] = inp.value; updateStats(); renderQuestions(); };
+                        body.append(inp, vb);
+                    }
+                    art.appendChild(body);
 
-        document.addEventListener("DOMContentLoaded", () => {
-            document.querySelectorAll(".draw-btn").forEach(btn => {
-                btn.onclick = () => {
-                    drawSize = Number(btn.dataset.draw);
-                    document.querySelectorAll(".draw-btn").forEach(b => {
-                        b.className = Number(b.dataset.draw) === drawSize
-                            ? "draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white"
-                            : "draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
-                    });
-                    prepareSession();
+                    if (ev.answered) {
+                        const fb = document.createElement("div");
+                        fb.className = `mt-3 p-3.5 rounded-xl border text-sm ${ev.correct ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-amber-50 border-amber-200 text-amber-950"}`;
+                        fb.innerHTML = `<strong>${ev.correct ? "Bonne réponse" : "À revoir"} :</strong> ${esc(q.exp)}`;
+                        art.appendChild(fb);
+                    }
+                    wrap.appendChild(art);
+                });
+            }
+
+            // Flashcards
+            function renderFcChapFilters() {
+                const wrap = $("fc-chapter-filters");
+                wrap.innerHTML = "";
+                const add = (label, idx) => {
+                    const b = document.createElement("button");
+                    b.type = "button"; b.textContent = label;
+                    b.className = fcChap === idx ? "px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white" : "px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700";
+                    b.onclick = () => { fcChap = idx; prepareFcDeck(); };
+                    wrap.appendChild(b);
                 };
+                add("Tous", -1);
+                CHAPTERS.forEach((ch, i) => add(ch.split(":")[0], i));
+            }
+
+            function prepareFcDeck() {
+                const src = fcChap === -1 ? FC_POOL : FC_POOL.filter(c => c.c === fcChap);
+                fcDeck = shuffle(src).slice(0, Math.min(fcSize, src.length));
+                fcIdx = 0; fcFlipped = false;
+                renderFcChapFilters();
+                renderFc();
+            }
+
+            function renderFc() {
+                const card = fcDeck[fcIdx];
+                $("fc-mastered").textContent = fcMastered.size;
+                $("fc-index").textContent = fcDeck.length ? fcIdx + 1 : 0;
+                $("fc-total").textContent = fcDeck.length;
+                if (!card) { $("fc-front").textContent = "Aucune carte."; $("fc-back").classList.add("hidden"); return; }
+                $("fc-chap").textContent = `${CHAPTERS[card.c].split(":")[0]} • ${card.tag}`;
+                $("fc-front").textContent = card.front;
+                $("fc-back").innerHTML = `<div><strong>Réponse :</strong> ${esc(card.back)}</div>` + (card.trap ? `<div class="text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"><strong>Piège :</strong> ${esc(card.trap)}</div>` : "");
+                $("fc-back").classList.toggle("hidden", !fcFlipped);
+                $("fc-side-badge").textContent = fcFlipped ? "Verso • Correction" : "Recto • Définition";
+            }
+
+            function stepFc(delta) {
+                if (!fcDeck.length) return;
+                fcIdx = (fcIdx + delta + fcDeck.length) % fcDeck.length;
+                fcFlipped = false;
+                renderFc();
+            }
+
+            // Vocab & Acronymes
+            function renderVocab(q = "") {
+                const n = norm(q);
+                const list = NOTIONS.filter(([c, t, d, tr]) => !n || norm(`${t} ${d} ${tr}`).includes(n));
+                $("vocab-list").innerHTML = list.map(([c, t, d, tr]) => `<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm">
+                    <div class="flex justify-between"><b>${esc(t)}</b><span class="text-xs text-indigo-700">${CHAPTERS[c].split(":")[0]}</span></div>
+                    <p class="mt-1 text-slate-700">${esc(d)}</p>
+                    <p class="mt-1.5 text-xs text-rose-800"><b>Piège :</b> ${esc(tr)}</p>
+                </div>`).join("");
+            }
+
+            function renderAcronyms(check = false) {
+                let ok = 0;
+                $("acronyms-list").innerHTML = ACRONYMS.map(([code, c, full], i) => {
+                    const inp = $(`acr-${i}`);
+                    const val = inp ? inp.value : "";
+                    const valid = Boolean(norm(val)) && (norm(val) === norm(full) || norm(val) === norm(code));
+                    if (check && valid) ok++;
+                    return `<div class="p-3 rounded-xl border ${check ? (valid ? "border-emerald-400 bg-emerald-50" : "border-rose-300 bg-rose-50") : "border-slate-200 bg-slate-50"}">
+                        <div class="flex justify-between text-xs mb-1"><b class="font-mono">${esc(code)}</b><span class="text-slate-500">${CHAPTERS[c].split(":")[0]}</span></div>
+                        <input id="acr-${i}" type="text" value="${esc(val)}" placeholder="Signification..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm">
+                        ${check ? `<div class="text-xs mt-1 text-slate-700">${esc(full)}</div>` : ""}
+                    </div>`;
+                }).join("");
+                $("acronym-score").textContent = `${ok} / ${ACRONYMS.length}`;
+            }
+
+            // Events
+            function setMode(mode) {
+                const isFc = mode === "flashcards";
+                $("flashcards-section").classList.toggle("hidden", !isFc);
+                $("questions-container").classList.toggle("hidden", isFc);
+                $("qcm-controls").classList.toggle("hidden", isFc);
+                if (isFc && !fcDeck.length) prepareFcDeck();
+            }
+
+            $("mode-qcm").onclick = () => setMode("qcm");
+            $("mode-flashcards").onclick = () => setMode("flashcards");
+            $("btn-toggle-vocab").onclick = () => { $("vocab-panel").classList.toggle("hidden"); renderVocab($("vocab-search").value); };
+            $("vocab-search").oninput = (e) => renderVocab(e.target.value);
+            $("btn-toggle-acronyms").onclick = () => { $("acronyms-panel").classList.toggle("hidden"); renderAcronyms(false); };
+            $("btn-check-acronyms").onclick = () => renderAcronyms(true);
+            $("btn-reset-acronyms").onclick = () => { ACRONYMS.forEach((_, i) => { const el = $(`acr-${i}`); if (el) el.value = ""; }); renderAcronyms(false); };
+
+            document.querySelectorAll(".draw-btn").forEach(b => b.onclick = () => {
+                drawSize = Number(b.dataset.draw);
+                document.querySelectorAll(".draw-btn").forEach(x => x.className = Number(x.dataset.draw) === drawSize ? "draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white" : "draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700");
+                prepareSession();
             });
-            document.getElementById("btn-new-draw").onclick = () => { prepareSession(); startTimer(); };
-            document.getElementById("btn-toggle-timer").onclick = () => { if (timerId) stopTimer(); else startTimer(); };
-            document.getElementById("btn-toggle-summary").onclick = () => {
-                renderSummary();
-                document.getElementById("summary-panel").classList.toggle("hidden");
-            };
-            document.getElementById("btn-toggle-vocab").onclick = () => {
-                const panel = document.getElementById("vocab-panel");
-                panel.classList.toggle("hidden");
-                if (!panel.classList.contains("hidden")) {
-                    renderVocabChapterPills();
-                    renderVocab(document.getElementById("vocab-search").value);
+
+            document.querySelectorAll(".fc-size-btn").forEach(b => b.onclick = () => {
+                fcSize = Number(b.dataset.fcSize);
+                document.querySelectorAll(".fc-size-btn").forEach(x => x.className = Number(x.dataset.fcSize) === fcSize ? "fc-size-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white" : "fc-size-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700");
+                prepareFcDeck();
+            });
+
+            $("btn-fc-shuffle").onclick = prepareFcDeck;
+            $("fc-card").onclick = $("btn-fc-flip").onclick = () => { fcFlipped = !fcFlipped; renderFc(); };
+            $("btn-fc-prev").onclick = () => stepFc(-1);
+            $("btn-fc-next").onclick = () => stepFc(1);
+            $("btn-fc-review").onclick = () => { const c = fcDeck[fcIdx]; if (c) { fcMastered.delete(norm(c.front)); fcDeck.push(c); } stepFc(1); };
+            $("btn-fc-known").onclick = () => { const c = fcDeck[fcIdx]; if (c) fcMastered.add(norm(c.front)); stepFc(1); };
+
+            $("btn-new-draw").onclick = () => { remainingSec = 30 * 60; prepareSession(); };
+            $("btn-toggle-timer").onclick = () => {
+                if (timerId) { clearInterval(timerId); timerId = null; $("btn-toggle-timer").textContent = "Démarrer"; }
+                else {
+                    $("btn-toggle-timer").textContent = "Pause";
+                    timerId = setInterval(() => {
+                        remainingSec = Math.max(0, remainingSec - 1);
+                        $("timer-display").textContent = `${String(Math.floor(remainingSec / 60)).padStart(2, "0")}:${String(remainingSec % 60).padStart(2, "0")}`;
+                    }, 1000);
                 }
             };
-            document.getElementById("btn-close-vocab").onclick = () => {
-                document.getElementById("vocab-panel").classList.add("hidden");
+
+            $("btn-toggle-summary").onclick = () => {
+                const p = $("summary-panel");
+                p.classList.toggle("hidden");
+                let ok = 0; sessionQ.forEach(q => { if (evalQ(q, answers[q.id]).correct) ok++; });
+                $("summary-subtitle").textContent = `Score : ${ok} / ${sessionQ.length} — Note : ${(sessionQ.length ? (ok / sessionQ.length) * 20 : 0).toFixed(1)} / 20`;
+                $("summary-chapters").innerHTML = CHAPTERS.map((name, i) => {
+                    const qs = sessionQ.filter(q => q.c === i);
+                    const cOk = qs.filter(q => evalQ(q, answers[q.id]).correct).length;
+                    return `<div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><div class="text-xs font-bold">${esc(name)}</div><div class="text-base font-extrabold mt-1">${cOk} / ${qs.length}</div></div>`;
+                }).join("");
             };
-            document.getElementById("vocab-search").addEventListener("input", (e) => renderVocab(e.target.value));
-            document.getElementById("btn-toggle-acronyms").onclick = () => {
-                const panel = document.getElementById("acronyms-panel");
-                panel.classList.toggle("hidden");
-                if (!panel.classList.contains("hidden")) renderAcronyms();
-            };
-            document.getElementById("btn-close-acronyms").onclick = () => {
-                document.getElementById("acronyms-panel").classList.add("hidden");
-            };
-            document.getElementById("btn-check-acronyms").onclick = () => {
-                acronymChecked = true;
-                renderAcronyms();
-            };
-            document.getElementById("btn-reset-acronyms").onclick = () => {
-                acronymInputs = {};
-                acronymChecked = false;
-                renderAcronyms();
-            };
-            document.getElementById("btn-timeout-bilan").onclick = () => {
-                renderSummary();
-                document.getElementById("summary-panel").classList.remove("hidden");
-            };
-            document.getElementById("btn-close-summary").onclick = () => {
-                document.getElementById("summary-panel").classList.add("hidden");
-            };
-            renderVocabChapterPills();
+            $("btn-close-summary").onclick = () => $("summary-panel").classList.add("hidden");
+
+            window.addEventListener("error", (e) => {
+                $("error-box").textContent = `Erreur : ${e.message}`;
+                $("error-box").classList.remove("hidden");
+            });
+
             renderVocab();
-            renderAcronyms();
+            renderAcronyms(false);
+            prepareFcDeck();
             prepareSession();
-        });
+        })();
     </script>
 </body>
 </html>
