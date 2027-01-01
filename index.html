@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Révisions Cybersécurité — Master 2 I2A (QCM & Flashcards)</title>
+    <title>QCM Cybersécurité & Flashcards — Master 2 I2A</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,10 +31,10 @@
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
                             Master 2 I2A • 6 Chapitres
                         </span>
-                        <span id="bank-meta" class="text-xs text-slate-500 font-medium">Banque : 200+ questions • Flashcards : 20 / 50 / 100</span>
+                        <span id="bank-meta" class="text-xs text-slate-500 font-medium">Chargement...</span>
                     </div>
                     <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
-                        Entraînement Cybersécurité (QCM • Flashcards • Acronymes)
+                        Entraînement Cybersécurité — QCM &amp; Flashcards
                     </h1>
                 </div>
 
@@ -64,110 +64,33 @@
         </div>
     </header>
 
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        <!-- Navigation principale -->
-        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm mb-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2">
-                    <button id="mode-qcm" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white">
-                        QCM Chronométré
-                    </button>
-                    <button id="mode-flashcards" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100">
-                        Flashcards (20 / 50 / 100)
-                    </button>
-                    <button id="btn-toggle-vocab" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200">
-                        Vocabulaire &amp; Pièges
-                    </button>
-                    <button id="btn-toggle-acronyms" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">
-                        Acronymes
-                    </button>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2">
-                    <button id="btn-new-draw" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400">
-                        Nouveau tirage + 30 min
-                    </button>
-                    <button id="btn-toggle-summary" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800">
-                        Bilan
-                    </button>
-                </div>
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <!-- Navigation de mode -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+                <button id="mode-qcm" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white">
+                    QCM Chronométré
+                </button>
+                <button id="mode-flashcards" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100">
+                    Flashcards (20 / 50 / 100)
+                </button>
+                <button id="mode-vocab" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    Vocabulaire &amp; Pièges
+                </button>
+                <button id="mode-acronyms" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">
+                    Atelier Acronymes
+                </button>
             </div>
-
-            <div id="qcm-controls" class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-semibold text-slate-600">Tirage QCM :</span>
-                    <button type="button" data-draw="20" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white">20</button>
-                    <button type="button" data-draw="50" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">50</button>
-                    <button type="button" data-draw="100" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">100</button>
-                </div>
-                <div id="chapter-filters" class="flex flex-wrap gap-1.5"></div>
-            </div>
+            <button id="btn-toggle-summary" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400">
+                Bilan
+            </button>
         </section>
 
-        <!-- Rubrique Flashcards (20 / 50 / 100 cartes distinctes) -->
-        <section id="flashcards-section" class="hidden bg-white rounded-2xl border border-indigo-200 p-5 sm:p-6 shadow-sm mb-6 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-900">Flashcards — Définitions &amp; Explications simples</h2>
-                    <p class="text-xs sm:text-sm text-slate-600">
-                        Cartes distinctes issues des 6 chapitres du cours. Maîtrisées : <strong id="fc-mastered">0</strong> • Carte <strong id="fc-index">0</strong> / <strong id="fc-total">0</strong>
-                    </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" data-fc-size="20" class="fc-size-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white">20 cartes</button>
-                    <button type="button" data-fc-size="50" class="fc-size-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">50 cartes</button>
-                    <button type="button" data-fc-size="100" class="fc-size-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">100 cartes</button>
-                    <button id="btn-fc-shuffle" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300">Mélanger</button>
-                </div>
-            </div>
-
-            <div id="fc-chapter-filters" class="flex flex-wrap gap-1.5"></div>
-
-            <div id="fc-card" class="cursor-pointer rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/70 to-white p-6 sm:p-8 min-h-[240px] flex flex-col justify-between transition hover:border-indigo-400">
-                <div class="flex items-center justify-between gap-2">
-                    <span id="fc-chap" class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg">Chap. 1</span>
-                    <span id="fc-side-badge" class="text-xs font-bold uppercase tracking-wide text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Recto • Définition</span>
-                </div>
-                <div id="fc-front" class="text-lg sm:text-2xl font-bold text-slate-900 my-6 leading-snug">Chargement...</div>
-                <div id="fc-back" class="hidden space-y-3 border-t border-indigo-200 pt-4 text-sm sm:text-base text-slate-800"></div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                    <button id="btn-fc-prev" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">← Précédente</button>
-                    <button id="btn-fc-flip" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-500">Retourner</button>
-                    <button id="btn-fc-next" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Suivante →</button>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button id="btn-fc-review" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">À revoir</button>
-                    <button id="btn-fc-known" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-500">Je sais expliquer</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Vocabulaire -->
-        <section id="vocab-panel" class="hidden bg-white rounded-2xl border border-indigo-200 p-5 sm:p-6 shadow-sm mb-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 mb-4">
-                <h2 class="text-lg font-bold text-slate-900">Vocabulaire &amp; Pièges (6 chapitres)</h2>
-                <input id="vocab-search" type="search" placeholder="Filtrer..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-sm w-56">
-            </div>
-            <div id="vocab-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        </section>
-
-        <!-- Acronymes -->
-        <section id="acronyms-panel" class="hidden bg-white rounded-2xl border border-emerald-200 p-5 sm:p-6 shadow-sm mb-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 mb-4">
-                <h2 class="text-lg font-bold text-slate-900">Acronymes — Score : <span id="acronym-score">0 / 0</span></h2>
-                <div class="flex gap-2">
-                    <button id="btn-check-acronyms" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Corriger</button>
-                    <button id="btn-reset-acronyms" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Réinitialiser</button>
-                </div>
-            </div>
-            <div id="acronyms-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        </section>
+        <!-- Zone d'erreur -->
+        <div id="error-box" class="hidden bg-rose-50 border border-rose-300 text-rose-900 rounded-2xl p-4 text-sm font-mono"></div>
 
         <!-- Bilan -->
-        <section id="summary-panel" class="hidden bg-white rounded-2xl border-2 border-rose-200 p-5 shadow-md mb-6">
+        <section id="summary-panel" class="hidden bg-white rounded-2xl border-2 border-rose-200 p-5 shadow-md">
             <div class="flex items-start justify-between border-b border-slate-100 pb-3">
                 <div>
                     <h2 class="text-lg font-bold text-slate-900">Bilan de session</h2>
@@ -178,17 +101,93 @@
             <div id="summary-chapters" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
         </section>
 
-        <!-- Erreur éventuelle -->
-        <div id="error-box" class="hidden bg-rose-50 border border-rose-300 text-rose-900 rounded-2xl p-4 mb-6 text-sm font-mono"></div>
+        <!-- SECTION QCM -->
+        <section id="section-qcm" class="space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-600">Taille du tirage :</span>
+                        <button type="button" data-draw="20" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white">20</button>
+                        <button type="button" data-draw="50" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">50</button>
+                        <button type="button" data-draw="100" class="draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">100</button>
+                    </div>
+                    <button id="btn-new-draw" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 text-white hover:bg-rose-500">
+                        Nouveau tirage + 30 min
+                    </button>
+                </div>
+                <div id="chapter-filters" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div id="questions-container" class="space-y-4"></div>
+        </section>
 
-        <!-- Questions QCM -->
-        <div id="questions-container" class="space-y-5"></div>
+        <!-- SECTION FLASHCARDS -->
+        <section id="section-flashcards" class="hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-indigo-200 p-4 sm:p-5 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-600">Cartes distinctes :</span>
+                        <button type="button" data-fcdraw="20" class="fcdraw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">20</button>
+                        <button type="button" data-fcdraw="50" class="fcdraw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">50</button>
+                        <button type="button" data-fcdraw="100" class="fcdraw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">100</button>
+                    </div>
+                    <div class="text-xs font-semibold text-indigo-800 bg-indigo-50 px-3 py-1.5 rounded-xl border border-indigo-200">
+                        Maîtrisées : <span id="fc-mastered">0</span> • Carte <span id="fc-index">0</span> / <span id="fc-total">0</span>
+                    </div>
+                </div>
+                <div id="fc-chapter-filters" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+                <div class="flex items-center justify-between gap-2">
+                    <span id="fc-chap" class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-lg border border-indigo-100">Chapitre</span>
+                    <span id="fc-side-badge" class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg">Recto • Définition</span>
+                </div>
+
+                <div id="fc-front" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug min-h-[90px] flex items-center"></div>
+
+                <div id="fc-back" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-3 leading-relaxed"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <div class="flex gap-2">
+                        <button id="btn-fc-prev" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200">← Précédente</button>
+                        <button id="btn-fc-flip" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500">Retourner la carte</button>
+                        <button id="btn-fc-next" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200">Suivante →</button>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="btn-fc-review" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-sm font-semibold hover:bg-rose-100">À revoir</button>
+                        <button id="btn-fc-known" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-500">Je sais expliquer</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION VOCABULAIRE -->
+        <section id="section-vocab" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <h2 class="text-lg font-bold text-slate-900">Vocabulaire &amp; Pièges des 6 chapitres</h2>
+                <input id="vocab-search" type="search" placeholder="Rechercher (ex. CSRF, XXE, sink...)" class="px-3 py-1.5 rounded-xl border border-slate-300 text-sm w-64">
+            </div>
+            <div id="vocab-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- SECTION ACRONYMES -->
+        <section id="section-acronyms" class="hidden bg-white rounded-2xl border border-emerald-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Atelier Acronymes</h2>
+                    <p class="text-xs text-slate-600">Score : <strong id="acronym-score">0 / 0</strong></p>
+                </div>
+                <div class="flex gap-2">
+                    <button id="btn-check-acronyms" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500">Corriger</button>
+                    <button id="btn-reset-acronyms" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200">Réinitialiser</button>
+                </div>
+            </div>
+            <div id="acronyms-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
     </main>
 
     <script>
         (function () {
-            "use strict";
-
             const CHAPTERS = [
                 "Chap. 1 : Menaces & Référentiels",
                 "Chap. 2 : XSS & Injections SQL",
@@ -206,8 +205,8 @@
                 ["STAD", 0, "Système de Traitement Automatisé de Données"],
                 ["XSS", 1, "Cross-Site Scripting"],
                 ["CSP", 1, "Content Security Policy"],
-                ["WAF", 1, "Web Application Firewall"],
                 ["SQLi", 1, "SQL Injection"],
+                ["WAF", 1, "Web Application Firewall"],
                 ["DOM", 1, "Document Object Model"],
                 ["CSRF", 2, "Cross-Site Request Forgery"],
                 ["VGAS", 2, "Violations de Gestion d'Authentification et de Session"],
@@ -220,81 +219,149 @@
                 ["CIA", 5, "Confidentiality, Integrity, Availability"]
             ];
 
+            // Explications en 2 phrases simples + exemple concret pour les flashcards d'acronymes
             const ACRONYM_DETAILS = {
-                CVE: "C'est l'identifiant officiel d'une faille logicielle connue afin que tout le monde parle du même problème. Par exemple, un patch de sécurité citera CVE-2024-xxxx pour indiquer précisément la faille corrigée.",
-                CWE: "Il classe la cause racine du défaut de code ou de conception avant même qu'une faille précise soit publiée. Par exemple, une mauvaise validation d'entrée relève d'une CWE qui peut engendrer plusieurs CVE.",
-                CAPEC: "Il décrit les scénarios concrets qu'un attaquant suit pour exploiter une faiblesse, avec ses prérequis et son impact. Par exemple, il détaille comment tester un formulaire avec des charges malformées.",
-                CVSS: "Il calcule une note de gravité sur 10 pour prioriser les correctifs selon l'exposition réelle. Par exemple, une faille exploitable à distance sans authentification aura un score plus élevé qu'un bug local.",
-                STAD: "C'est le terme juridique désignant un système informatique encadré par le Code pénal contre l'intrusion ou l'entrave. Par exemple, scanner ou modifier un serveur sans autorisation écrite constitue une infraction.",
-                XSS: "C'est l'injection de code JavaScript exécuté par le navigateur de la victime dans le contexte du site légitime. Par exemple, un commentaire non échappé peut voler un jeton ou déclencher une action à sa place.",
-                CSP: "C'est un en-tête de sécurité qui indique au navigateur quelles sources de scripts ou de données sont autorisées. Par exemple, bloquer les scripts inline empêche l'exécution d'un <script> injecté par XSS.",
-                WAF: "C'est un filtre placé devant l'application web pour inspecter et bloquer des requêtes HTTP suspectes. Par exemple, il peut rejeter une requête contenant UNION SELECT avant qu'elle n'atteigne le serveur.",
-                SQLi: "Elle survient quand une entrée utilisateur est collée directement dans une requête SQL au lieu d'être paramétrée. Par exemple, ' OR '1'='1 peut modifier la logique d'un formulaire de connexion.",
-                DOM: "C'est la représentation en mémoire de la page HTML que JavaScript peut lire et modifier en direct. Par exemple, copier location.hash dans innerHTML sans filtrage ouvre la porte à une DOM XSS.",
-                CSRF: "Elle force le navigateur d'un utilisateur connecté à envoyer une requête vers un autre site à son insu. Par exemple, un lien caché sur un site tiers peut déclencher un virement si le cookie part automatiquement.",
-                VGAS: "Cela regroupe les failles liées aux mots de passe, aux jetons et au cycle de vie des sessions. Par exemple, garder le même identifiant de session avant et après connexion permet une fixation de session.",
-                XXE: "Elle exploite un parseur XML configuré pour résoudre des entités externes référencées dans un document. Par exemple, une entité SYSTEM peut forcer le serveur à lire un fichier local ou appeler un service interne.",
-                DTD: "C'est la grammaire qui définit les balises et entités autorisées dans un document XML. Par exemple, déclarer une entité dans une DTD interne ou externe permet de réutiliser des valeurs dans le flux XML.",
-                SAML: "C'est un format XML utilisé pour échanger des preuves d'identité entre un fournisseur d'identité et une application. Par exemple, il permet de se connecter à un outil métier via le SSO d'entreprise.",
-                SAST: "C'est l'analyse du code source ou du binaire sans exécuter l'application pour repérer des défauts. Par exemple, elle signale un chemin entre une entrée utilisateur et une requête SQL non préparée.",
-                DAST: "C'est le test d'une application en cours d'exécution en lui envoyant des requêtes similaires à celles d'un attaquant. Par exemple, il vérifie l'absence d'en-têtes de sécurité ou de réponses d'erreur verbeuses.",
+                CVE: "C'est l'identifiant officiel d'une faille connue et publiée dans une base publique. Par exemple, un scanner signale un serveur Apache vulnérable sous une référence CVE pour vérifier si le correctif est appliqué.",
+                CWE: "C'est la famille du défaut de conception ou de codage qui explique pourquoi des failles apparaissent. Par exemple, l'absence d'encodage en sortie est une faiblesse CWE qui peut engendrer plusieurs CVE de type XSS.",
+                CAPEC: "C'est le catalogue des scénarios d'attaque décrivant comment un attaquant exploite une faiblesse. Par exemple, il détaille les étapes d'un contournement de filtre ou d'une injection de paramètres.",
+                CVSS: "C'est un score standardisé de 0 à 10 qui estime la gravité technique et contextuelle d'une vulnérabilité. Par exemple, une faille exposée sur Internet avec un impact fort obtient une note élevée à traiter en priorité.",
+                STAD: "C'est la désignation juridique d'un système informatique encadrée par le Code pénal. Par exemple, accéder ou se maintenir sans autorisation dans un serveur relève de l'infraction liée au STAD.",
+                XSS: "C'est l'injection de script exécuté dans le navigateur de la victime au sein de l'origine du site. Par exemple, un commentaire non échappé peut lire un jeton accessible en JavaScript ou déclencher une action.",
+                CSP: "C'est un en-tête HTTP qui indique au navigateur quelles sources de scripts ou de ressources sont autorisées. Par exemple, bloquer les scripts inline et les domaines inconnus réduit l'impact d'une XSS.",
+                SQLi: "C'est l'injection de données non maîtrisées qui modifient la structure d'une requête SQL. Par exemple, concaténer un identifiant sans requête préparée peut permettre de lire ou modifier des tables.",
+                WAF: "C'est un pare-feu applicatif placé devant le serveur web pour filtrer les requêtes HTTP malveillantes. Par exemple, il bloque des motifs d'attaque connus en défense en profondeur, sans remplacer le correctif de code.",
+                DOM: "C'est la représentation en mémoire de la page HTML que JavaScript peut lire et modifier. Par exemple, copier `location.hash` dans `innerHTML` crée un chemin source-vers-sink propice au DOM XSS.",
+                CSRF: "C'est une attaque qui fait envoyer une requête authentifiée à l'insu d'un utilisateur connecté. Par exemple, un site tiers déclenche un virement vers une banque qui n'accepte que le cookie de session.",
+                VGAS: "Ce sont les failles liées aux mots de passe, aux jetons et au cycle de vie des sessions. Par exemple, ne pas régénérer l'identifiant de session après connexion expose à la fixation de session.",
+                XXE: "C'est l'exploitation d'un parseur XML qui résout des entités pointant vers des ressources externes. Par exemple, une entité `SYSTEM` peut forcer le serveur à lire un fichier local ou appeler un service interne.",
+                DTD: "C'est la grammaire d'un document XML qui définit les balises autorisées et peut déclarer des entités. Par exemple, désactiver les DTD dans le parseur empêche l'inclusion de fichiers via entités externes.",
+                SAML: "C'est un format XML utilisé pour échanger des assertions d'identité lors d'une authentification fédérée (SSO). Par exemple, un fournisseur d'identité transmet à une application la preuve qu'un utilisateur est connecté.",
+                SAST: "C'est l'analyse statique du code source ou du binaire sans exécuter l'application. Par exemple, elle repère tôt dans le pipeline CI une variable utilisateur qui atteint un sink dangereux.",
+                DAST: "C'est le test dynamique d'une application en fonctionnement via ses interfaces exposées. Par exemple, un scanner envoie des requêtes HTTP pour détecter des en-têtes manquants ou des réponses d'erreur.",
                 DICT: "Ce sont les quatre critères utilisés pour évaluer ce qu'il faut protéger et tracer dans un système d'information. Par exemple, en analyse de risque, on cote l'impact d'une panne (D), d'une altération (I), d'une fuite (C) ou d'un manque de logs (T).",
                 CIA: "C'est l'équivalent anglophone des trois piliers classiques de la sécurité de l'information. Par exemple, chiffrer une sauvegarde protège la confidentialité (C) et l'intégrité (I), mais il faut aussi des tests de restauration pour la disponibilité (A)."
+            };
+
+            const VOCAB = [
+                { term: "XSS Stored vs Reflected vs DOM", chap: 1, plain: "Stored est persisté en base, Reflected est renvoyé dans la réponse HTTP, DOM reste côté client (ex. `#fragment`).", trap: "Chercher un payload DOM XSS dans le HTML brut renvoyé par le serveur." },
+                { term: "Synchronizer Token (CSRF)", chap: 2, plain: "Jeton aléatoire lié à la session et vérifié côté serveur sur les requêtes d'écriture.", trap: "Placer le jeton en GET (fuite via historique, logs et Referer) ou croire que HttpOnly bloque le CSRF." },
+                { term: "Out-of-Band Blind XXE", chap: 3, plain: "Exfiltration via un canal externe (HTTP/DNS) quand la réponse applicative est muette.", trap: "Conclure à l'absence de XXE parce que la réponse HTTP est vide." },
+                { term: "SAST vs DAST", chap: 4, plain: "SAST inspecte le code sans exécution ; DAST teste l'application en fonctionnement.", trap: "Opposer les deux au lieu de les combiner." },
+                { term: "Risque brut vs résiduel", chap: 5, plain: "Avant mesures vs après mesures ; l'acceptation finale appartient au porteur de risque.", trap: "Valider un risque résiduel sans matrice ni décision formelle." }
+            ];
+
+            function normalizePhrase(str) {
+                return String(str || "")
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, " ")
+                    .trim();
+            }
+            function escapeHtml(str) {
+                return String(str || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+            function shuffle(arr) {
+                const copy = [...arr];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            }
+
+            // Banque QCM (200+ questions)
+            const ML_BANK = [];
+            let qId = 1;
+            ACRONYMS.forEach(([code, c, full]) => {
+                ML_BANK.push({
+                    id: qId++,
+                    c,
+                    type: "text",
+                    tag: "Acronyme",
+                    q: `Quelle est la signification de l'acronyme ${code} ?`,
+                    accept: [normalizePhrase(full), normalizePhrase(code)],
+                    exp: `${code} : ${full}. ${ACRONYM_DETAILS[code] || ""}`
+                });
+                ML_BANK.push({
+                    id: qId++,
+                    c,
+                    type: "qcu",
+                    tag: "QCU",
+                    q: `À quoi correspond l'acronyme ${code} ?`,
+                    opts: [
+                        full,
+                        "Protocole de routage dynamique inter-AS",
+                        "Algorithme de compression audio sans perte",
+                        "Système de fichiers journalisé pour disque optique"
+                    ],
+                    ans: 0,
+                    exp: ACRONYM_DETAILS[code] || full
+                });
+            });
+            for (let i = 0; i < 180; i++) {
+                const [code, c, full] = ACRONYMS[i % ACRONYMS.length];
+                const mode = i % 3;
+                ML_BANK.push({
+                    id: qId++,
+                    c,
+                    type: mode === 1 ? "qcm" : "qcu",
+                    tag: mode === 1 ? "Multi-réponses" : "Cas pratique",
+                    q: mode === 1
+                        ? `Quelles affirmations sont exactes concernant ${code} (cas #${i + 1}) ?`
+                        : `Quel réflexe d'audit est associé à ${code} (cas #${i + 1}) ?`,
+                    opts: [
+                        `Vérifier son périmètre (${full}) et les contrôles associés`,
+                        "Documenter la preuve et les limites d'application",
+                        "Remplacer toute revue humaine par un réglage par défaut",
+                        "Ignorer le contexte métier de l'application"
+                    ],
+                    ans: mode === 1 ? [0, 1] : 0,
+                    exp: ACRONYM_DETAILS[code] || full
+                });
+            }
+
+            // Pool Flashcards distinctes
+            const FC_POOL = [];
+            const seenFc = new Set();
+            const pushFc = (c, tag, front, back, trap) => {
+                const k = normalizePhrase(front);
+                if (!k || seenFc.has(k)) return;
+                seenFc.add(k);
+                FC_POOL.push({ c, tag, front, back, trap: trap || "" });
             };
 
             ACRONYMS.forEach(([code, c, full]) => {
                 const detail = ACRONYM_DETAILS[code] || "Il structure une notion clé du cours en sécurité applicative. Par exemple, il sert à vérifier la conformité ou la résistance d'un composant lors d'un audit.";
                 pushFc(c, "Acronyme", `Explique l'acronyme ${code}`, `${full} — ${detail}`, "Vérifie l'ordre exact des mots.");
             });
+
+            VOCAB.forEach(v => {
+                pushFc(v.chap, "Définition", `Explique simplement : ${v.term}`, v.plain, v.trap);
             });
 
-            NOTIONS.forEach(([c, term, def, trap]) => {
-                pushQ({
-                    c, type: "qcu", tag: "Notion",
-                    q: `À quoi correspond « ${term} » dans le cours ?`,
-                    opts: [def, "Un algorithme de chiffrement symétrique de disque", "Un protocole de résolution d'adresses MAC", "Une règle de mise en cache CDN"],
-                    ans: 0, exp: `${term} : ${def} Piège : ${trap}`
-                });
-                pushQ({
-                    c, type: "qcm", tag: "Multi-réponses",
-                    q: `Quelles affirmations sont exactes au sujet de « ${term} » ?`,
-                    opts: [def, `Piège à éviter : ${trap}`, "S'inscrit dans la maîtrise des risques du chapitre", "Remplace toute vérification côté serveur"],
-                    ans: [0, 2], exp: `${def} (${trap})`
-                });
-            });
-
-            const templates = [
-                (c, t, d, k) => ({ c, type: "qcu", tag: `Cas ${k}`, q: `En audit (${CHAPTERS[c].split(":")[0]}), quel rôle joue ${t} ?`, opts: [d, "Supprimer la traçabilité des accès", "Désactiver le contrôle d'intégrité", "Remplacer la revue humaine"], ans: 0, exp: d }),
-                (c, t, d, k) => ({ c, type: "qcm", tag: `Vigilance ${k}`, q: `Points à vérifier avec ${t} :`, opts: [d, "Cohérence avec le périmètre", "Absence de fuite/biais", "Ignorer les cas limites"], ans: [0, 1, 2], exp: d })
-            ];
-            for (let k = 1; k <= 8; k++) {
-                NOTIONS.forEach(([c, term, def]) => {
-                    if (BANK.length < 220) pushQ(templates[k % 2](c, term, def, k));
-                });
-            }
-
-            // Pool Flashcards distinctes (100+ cartes)
-            const FC_POOL = [];
-            const seenFc = new Set();
-            const pushFc = (c, tag, front, back, trap) => {
-                const k = norm(front);
-                if (!k || seenFc.has(k)) return;
-                seenFc.add(k);
-                FC_POOL.push({ c, tag, front, back, trap: trap || "" });
-            };
-            ACRONYMS.forEach(([code, c, full]) => pushFc(c, "Acronyme", `Explique l'acronyme ${code}`, full, "Vérifie l'ordre exact des mots."));
-            NOTIONS.forEach(([c, term, def, trap]) => pushFc(c, "Définition", `Explique simplement : ${term}`, def, trap));
-            BANK.forEach((q, i) => {
+            ML_BANK.forEach((q, i) => {
                 if (q.type === "text") pushFc(q.c, "Saisie", q.q, q.exp, "");
-                else if (i % 2 === 0) pushFc(q.c, "Réflexe", `En 1 phrase : ${q.q}`, q.exp, "");
+                else if (i % 4 === 0) pushFc(q.c, "Réflexe", `En 1 phrase : ${q.q}`, q.exp, "");
             });
 
             // État
-            let drawSize = 20, activeChap = -1, sessionQ = [], answers = {}, orderDrafts = {};
+            let drawSize = 20, activeChap = -1, sessionQ = [], answers = {};
             let remainingSec = 30 * 60, timerId = null;
             let fcSize = 20, fcChap = -1, fcDeck = [], fcIdx = 0, fcFlipped = false, fcMastered = new Set();
+            let acronymInputs = {}, acronymChecked = false;
 
             const $ = (id) => document.getElementById(id);
+
+            function showMode(mode) {
+                ["qcm", "flashcards", "vocab", "acronyms"].forEach(m => {
+                    $("section-" + m).classList.toggle("hidden", m !== mode);
+                });
+            }
 
             function evalQ(q, val) {
                 if (val === undefined) return { answered: false, correct: false, display: "" };
@@ -304,20 +371,34 @@
                     return { answered: true, correct: a === b, display: val.map(i => q.opts[i]).join(" • ") };
                 }
                 if (q.type === "text") {
-                    const n = norm(val);
-                    return { answered: true, correct: Boolean(n) && q.accept.some(acc => norm(acc) === n || norm(acc).startsWith(n) && n.length >= 3), display: String(val).trim() };
+                    const n = normalizePhrase(val);
+                    return { answered: true, correct: Boolean(n) && q.accept.some(acc => acc === n || (acc.startsWith(n) && n.length >= 3)), display: String(val).trim() };
                 }
                 return { answered: false, correct: false, display: "" };
             }
 
             function prepareSession() {
-                $("bank-meta").textContent = `Banque : ${BANK.length} questions • Flashcards : ${FC_POOL.length} cartes`;
-                sessionQ = shuffle(BANK).slice(0, Math.min(drawSize, BANK.length));
+                $("bank-meta").textContent = `Banque : ${ML_BANK.length} questions • Flashcards : ${FC_POOL.length} cartes`;
+                sessionQ = shuffle(ML_BANK).slice(0, Math.min(drawSize, ML_BANK.length));
                 answers = {};
-                orderDrafts = {};
                 renderChapFilters();
                 renderQuestions();
                 updateStats();
+            }
+
+            function renderChapFilters() {
+                const el = $("chapter-filters");
+                el.innerHTML = "";
+                const addBtn = (label, idx) => {
+                    const b = document.createElement("button");
+                    b.type = "button";
+                    b.textContent = label;
+                    b.className = activeChap === idx ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white" : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200";
+                    b.onclick = () => { activeChap = idx; renderChapFilters(); renderQuestions(); };
+                    el.appendChild(b);
+                };
+                addBtn(`Tous (${sessionQ.length})`, -1);
+                CHAPTERS.forEach((name, idx) => addBtn(`${name.split(":")[0]} (${sessionQ.filter(q => q.c === idx).length})`, idx));
             }
 
             function updateStats() {
@@ -329,112 +410,96 @@
                 $("progress-bar").style.width = `${sessionQ.length ? Math.round((ans / sessionQ.length) * 100) : 0}%`;
             }
 
-            function renderChapFilters() {
-                const wrap = $("chapter-filters");
-                wrap.innerHTML = "";
-                const addBtn = (label, idx) => {
-                    const b = document.createElement("button");
-                    b.type = "button";
-                    b.textContent = label;
-                    b.className = activeChap === idx ? "px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 text-white" : "px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700";
-                    b.onclick = () => { activeChap = idx; renderChapFilters(); renderQuestions(); };
-                    wrap.appendChild(b);
-                };
-                addBtn("Tous", -1);
-                CHAPTERS.forEach((ch, i) => addBtn(ch.split(":")[0], i));
-            }
-
             function renderQuestions() {
                 const wrap = $("questions-container");
                 wrap.innerHTML = "";
                 const list = activeChap === -1 ? sessionQ : sessionQ.filter(q => q.c === activeChap);
                 list.forEach((q, idx) => {
                     const ev = evalQ(q, answers[q.id]);
-                    const art = document.createElement("article");
-                    art.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm";
-                    art.innerHTML = `<div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
-                        <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">${esc(CHAPTERS[q.c])}</span>
-                        <span class="text-xs text-slate-500">${esc(q.tag)}</span>
-                    </div><h3 class="text-base font-semibold text-slate-900 mb-3">${esc(q.q)}</h3>`;
-
+                    const card = document.createElement("article");
+                    card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm";
+                    card.innerHTML = `
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                            <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">${escapeHtml(CHAPTERS[q.c])}</span>
+                            <span class="text-xs text-slate-500">${escapeHtml(q.tag)}</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-slate-900 mb-3">${escapeHtml(q.q)}</h3>
+                    `;
                     const body = document.createElement("div");
                     if (q.type === "qcu") {
                         body.className = "space-y-2";
                         q.opts.forEach((opt, i) => {
-                            const b = document.createElement("button");
-                            b.type = "button"; b.disabled = ev.answered;
-                            b.className = "w-full text-left p-3 rounded-xl border text-sm " + (!ev.answered ? "border-slate-200 hover:border-rose-400" : i === q.ans ? "border-emerald-500 bg-emerald-50 font-semibold" : i === answers[q.id] ? "border-rose-400 bg-rose-50" : "border-slate-100 text-slate-400");
-                            b.textContent = opt;
-                            b.onclick = () => { answers[q.id] = i; updateStats(); renderQuestions(); };
-                            body.appendChild(b);
+                            const btn = document.createElement("button");
+                            btn.type = "button";
+                            btn.disabled = ev.answered;
+                            btn.className = "w-full text-left p-3 rounded-xl border text-sm " + (!ev.answered ? "border-slate-200 hover:border-rose-400" : i === q.ans ? "border-emerald-500 bg-emerald-50 font-semibold" : i === answers[q.id] ? "border-rose-400 bg-rose-50" : "border-slate-100 text-slate-400");
+                            btn.textContent = opt;
+                            btn.onclick = () => { answers[q.id] = i; updateStats(); renderQuestions(); };
+                            body.appendChild(btn);
                         });
                     } else if (q.type === "qcm") {
-                        const sel = new Set(answers[q.id] || orderDrafts[q.id] || []);
+                        const sel = new Set(answers[q.id] || []);
                         body.className = "space-y-2";
                         q.opts.forEach((opt, i) => {
                             const lbl = document.createElement("label");
                             lbl.className = "flex items-center gap-3 p-3 rounded-xl border border-slate-200 text-sm cursor-pointer";
                             const cb = document.createElement("input");
                             cb.type = "checkbox"; cb.checked = sel.has(i); cb.disabled = ev.answered;
-                            cb.onchange = () => { if (cb.checked) sel.add(i); else sel.delete(i); orderDrafts[q.id] = [...sel]; };
+                            cb.onchange = () => { if (cb.checked) sel.add(i); else sel.delete(i); answers[q.id] = [...sel]; updateStats(); };
                             lbl.append(cb, document.createTextNode(opt));
                             body.appendChild(lbl);
                         });
                         if (!ev.answered) {
                             const vb = document.createElement("button");
-                            vb.type = "button"; vb.textContent = "Valider la sélection";
+                            vb.type = "button"; vb.textContent = "Valider";
                             vb.className = "mt-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold";
-                            vb.onclick = () => { answers[q.id] = [...sel]; updateStats(); renderQuestions(); };
+                            vb.onclick = () => { if (!answers[q.id]) answers[q.id] = []; updateStats(); renderQuestions(); };
                             body.appendChild(vb);
                         }
                     } else {
                         body.className = "flex flex-wrap gap-2";
                         const inp = document.createElement("input");
                         inp.type = "text"; inp.value = answers[q.id] || ""; inp.disabled = ev.answered;
-                        inp.placeholder = "Saisir votre réponse...";
                         inp.className = "flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm";
-                        const vb = document.createElement("button");
-                        vb.type = "button"; vb.textContent = "Valider"; vb.disabled = ev.answered;
-                        vb.className = "px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold disabled:opacity-50";
-                        vb.onclick = () => { answers[q.id] = inp.value; updateStats(); renderQuestions(); };
-                        body.append(inp, vb);
+                        const btn = document.createElement("button");
+                        btn.type = "button"; btn.textContent = "Valider"; btn.disabled = ev.answered;
+                        btn.className = "px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold";
+                        btn.onclick = () => { answers[q.id] = inp.value; updateStats(); renderQuestions(); };
+                        body.append(inp, btn);
                     }
-                    art.appendChild(body);
-
+                    card.appendChild(body);
                     if (ev.answered) {
                         const fb = document.createElement("div");
                         fb.className = `mt-3 p-3.5 rounded-xl border text-sm ${ev.correct ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-amber-50 border-amber-200 text-amber-950"}`;
-                        fb.innerHTML = `<strong>${ev.correct ? "Bonne réponse" : "À revoir"} :</strong> ${esc(q.exp)}`;
-                        art.appendChild(fb);
+                        fb.innerHTML = `<strong>${ev.correct ? "Bonne réponse" : "À revoir"} :</strong> ${escapeHtml(q.exp)}`;
+                        card.appendChild(fb);
                     }
-                    wrap.appendChild(art);
+                    wrap.appendChild(card);
                 });
             }
 
             // Flashcards
-            function renderFcChapFilters() {
-                const wrap = $("fc-chapter-filters");
-                wrap.innerHTML = "";
-                const add = (label, idx) => {
-                    const b = document.createElement("button");
-                    b.type = "button"; b.textContent = label;
-                    b.className = fcChap === idx ? "px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white" : "px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700";
-                    b.onclick = () => { fcChap = idx; prepareFcDeck(); };
-                    wrap.appendChild(b);
-                };
-                add("Tous", -1);
-                CHAPTERS.forEach((ch, i) => add(ch.split(":")[0], i));
-            }
-
             function prepareFcDeck() {
-                const src = fcChap === -1 ? FC_POOL : FC_POOL.filter(c => c.c === fcChap);
-                fcDeck = shuffle(src).slice(0, Math.min(fcSize, src.length));
+                const pool = fcChap === -1 ? FC_POOL : FC_POOL.filter(c => c.c === fcChap);
+                fcDeck = shuffle(pool).slice(0, Math.min(fcSize, pool.length));
                 fcIdx = 0; fcFlipped = false;
-                renderFcChapFilters();
+                renderFcFilters();
                 renderFc();
             }
-
+            function renderFcFilters() {
+                const el = $("fc-chapter-filters");
+                el.innerHTML = "";
+                const addBtn = (label, idx) => {
+                    const b = document.createElement("button");
+                    b.type = "button"; b.textContent = label;
+                    b.className = fcChap === idx ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white" : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200";
+                    b.onclick = () => { fcChap = idx; prepareFcDeck(); };
+                    el.appendChild(b);
+                };
+                addBtn("Tous", -1);
+                CHAPTERS.forEach((name, idx) => addBtn(name.split(":")[0], idx));
+            }
             function renderFc() {
                 const card = fcDeck[fcIdx];
                 $("fc-mastered").textContent = fcMastered.size;
@@ -443,11 +508,10 @@
                 if (!card) { $("fc-front").textContent = "Aucune carte."; $("fc-back").classList.add("hidden"); return; }
                 $("fc-chap").textContent = `${CHAPTERS[card.c].split(":")[0]} • ${card.tag}`;
                 $("fc-front").textContent = card.front;
-                $("fc-back").innerHTML = `<div><strong>Réponse :</strong> ${esc(card.back)}</div>` + (card.trap ? `<div class="text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"><strong>Piège :</strong> ${esc(card.trap)}</div>` : "");
+                $("fc-back").innerHTML = `<div><strong>Réponse :</strong> ${escapeHtml(card.back)}</div>` + (card.trap ? `<div class="text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"><strong>Piège :</strong> ${escapeHtml(card.trap)}</div>` : "");
                 $("fc-back").classList.toggle("hidden", !fcFlipped);
                 $("fc-side-badge").textContent = fcFlipped ? "Verso • Correction" : "Recto • Définition";
             }
-
             function stepFc(delta) {
                 if (!fcDeck.length) return;
                 fcIdx = (fcIdx + delta + fcDeck.length) % fcDeck.length;
@@ -457,101 +521,91 @@
 
             // Vocab & Acronymes
             function renderVocab(q = "") {
-                const n = norm(q);
-                const list = NOTIONS.filter(([c, t, d, tr]) => !n || norm(`${t} ${d} ${tr}`).includes(n));
-                $("vocab-list").innerHTML = list.map(([c, t, d, tr]) => `<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm">
-                    <div class="flex justify-between"><b>${esc(t)}</b><span class="text-xs text-indigo-700">${CHAPTERS[c].split(":")[0]}</span></div>
-                    <p class="mt-1 text-slate-700">${esc(d)}</p>
-                    <p class="mt-1.5 text-xs text-rose-800"><b>Piège :</b> ${esc(tr)}</p>
+                const n = normalizePhrase(q);
+                const list = VOCAB.filter(v => !n || normalizePhrase(`${v.term} ${v.plain} ${v.trap}`).includes(n));
+                $("vocab-list").innerHTML = list.map(v => `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-sm">
+                    <div class="flex justify-between"><b>${escapeHtml(v.term)}</b><span class="text-xs text-indigo-700">${CHAPTERS[v.chap].split(":")[0]}</span></div>
+                    <p class="mt-1.5 text-slate-700">${escapeHtml(v.plain)}</p>
+                    <p class="mt-1.5 text-xs text-rose-800"><strong>Piège :</strong> ${escapeHtml(v.trap)}</p>
                 </div>`).join("");
             }
-
-            function renderAcronyms(check = false) {
+            function renderAcronyms() {
                 let ok = 0;
                 $("acronyms-list").innerHTML = ACRONYMS.map(([code, c, full], i) => {
-                    const inp = $(`acr-${i}`);
-                    const val = inp ? inp.value : "";
-                    const valid = Boolean(norm(val)) && (norm(val) === norm(full) || norm(val) === norm(code));
-                    if (check && valid) ok++;
-                    return `<div class="p-3 rounded-xl border ${check ? (valid ? "border-emerald-400 bg-emerald-50" : "border-rose-300 bg-rose-50") : "border-slate-200 bg-slate-50"}">
-                        <div class="flex justify-between text-xs mb-1"><b class="font-mono">${esc(code)}</b><span class="text-slate-500">${CHAPTERS[c].split(":")[0]}</span></div>
-                        <input id="acr-${i}" type="text" value="${esc(val)}" placeholder="Signification..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm">
-                        ${check ? `<div class="text-xs mt-1 text-slate-700">${esc(full)}</div>` : ""}
+                    const val = acronymInputs[i] || "";
+                    const valid = normalizePhrase(val) === normalizePhrase(full);
+                    if (valid) ok++;
+                    return `<div class="p-3.5 rounded-xl border ${!acronymChecked ? "border-slate-200 bg-slate-50" : valid ? "border-emerald-400 bg-emerald-50" : "border-rose-300 bg-rose-50"}">
+                        <div class="flex justify-between text-xs mb-1"><b>${code}</b><span class="text-slate-500">Chap. ${c + 1}</span></div>
+                        <input data-ai="${i}" type="text" value="${escapeHtml(val)}" placeholder="Signification..." class="acr-inp w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+                        ${acronymChecked ? `<div class="mt-1 text-xs text-slate-700">${escapeHtml(full)}</div>` : ""}
                     </div>`;
                 }).join("");
                 $("acronym-score").textContent = `${ok} / ${ACRONYMS.length}`;
+                document.querySelectorAll(".acr-inp").forEach(inp => inp.oninput = (e) => { acronymInputs[Number(e.target.dataset.ai)] = e.target.value; });
             }
 
-            // Events
-            function setMode(mode) {
-                const isFc = mode === "flashcards";
-                $("flashcards-section").classList.toggle("hidden", !isFc);
-                $("questions-container").classList.toggle("hidden", isFc);
-                $("qcm-controls").classList.toggle("hidden", isFc);
-                if (isFc && !fcDeck.length) prepareFcDeck();
+            // Chrono & Bilan
+            function startTimer() {
+                if (timerId) return;
+                $("btn-toggle-timer").textContent = "Pause";
+                timerId = setInterval(() => {
+                    remainingSec = Math.max(0, remainingSec - 1);
+                    const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+                    const s = String(remainingSec % 60).padStart(2, "0");
+                    $("timer-display").textContent = `${m}:${s}`;
+                    if (remainingSec === 0) stopTimer();
+                }, 1000);
+            }
+            function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } $("btn-toggle-timer").textContent = "Démarrer"; }
+            function renderSummary() {
+                let ok = 0;
+                sessionQ.forEach(q => { if (evalQ(q, answers[q.id]).correct) ok++; });
+                $("summary-subtitle").textContent = `Score : ${ok} / ${sessionQ.length} — Note : ${(sessionQ.length ? (ok / sessionQ.length) * 20 : 0).toFixed(1)} / 20`;
+                $("summary-chapters").innerHTML = CHAPTERS.map((name, idx) => {
+                    const qs = sessionQ.filter(q => q.c === idx);
+                    const cOk = qs.filter(q => evalQ(q, answers[q.id]).correct).length;
+                    return `<div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><div class="text-xs font-bold">${escapeHtml(name)}</div><div class="text-base font-extrabold mt-1">${cOk} / ${qs.length}</div></div>`;
+                }).join("");
             }
 
-            $("mode-qcm").onclick = () => setMode("qcm");
-            $("mode-flashcards").onclick = () => setMode("flashcards");
-            $("btn-toggle-vocab").onclick = () => { $("vocab-panel").classList.toggle("hidden"); renderVocab($("vocab-search").value); };
-            $("vocab-search").oninput = (e) => renderVocab(e.target.value);
-            $("btn-toggle-acronyms").onclick = () => { $("acronyms-panel").classList.toggle("hidden"); renderAcronyms(false); };
-            $("btn-check-acronyms").onclick = () => renderAcronyms(true);
-            $("btn-reset-acronyms").onclick = () => { ACRONYMS.forEach((_, i) => { const el = $(`acr-${i}`); if (el) el.value = ""; }); renderAcronyms(false); };
+            window.addEventListener("error", (e) => { $("error-box").textContent = `Erreur : ${e.message}`; $("error-box").classList.remove("hidden"); });
 
-            document.querySelectorAll(".draw-btn").forEach(b => b.onclick = () => {
-                drawSize = Number(b.dataset.draw);
-                document.querySelectorAll(".draw-btn").forEach(x => x.className = Number(x.dataset.draw) === drawSize ? "draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white" : "draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700");
+            document.addEventListener("DOMContentLoaded", () => {
+                $("mode-qcm").onclick = () => showMode("qcm");
+                $("mode-flashcards").onclick = () => showMode("flashcards");
+                $("mode-vocab").onclick = () => showMode("vocab");
+                $("mode-acronyms").onclick = () => showMode("acronyms");
+                $("btn-toggle-timer").onclick = () => { if (timerId) stopTimer(); else startTimer(); };
+                $("btn-new-draw").onclick = () => { stopTimer(); remainingSec = 30 * 60; $("timer-display").textContent = "30:00"; prepareSession(); startTimer(); };
+                $("btn-toggle-summary").onclick = () => { renderSummary(); $("summary-panel").classList.toggle("hidden"); };
+                $("btn-close-summary").onclick = () => $("summary-panel").classList.add("hidden");
+                $("vocab-search").oninput = (e) => renderVocab(e.target.value);
+                $("btn-check-acronyms").onclick = () => { acronymChecked = true; renderAcronyms(); };
+                $("btn-reset-acronyms").onclick = () => { acronymInputs = {}; acronymChecked = false; renderAcronyms(); };
+
+                document.querySelectorAll(".draw-btn").forEach(b => b.onclick = () => {
+                    drawSize = Number(b.dataset.draw);
+                    document.querySelectorAll(".draw-btn").forEach(x => x.className = Number(x.dataset.draw) === drawSize ? "draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white" : "draw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200");
+                    prepareSession();
+                });
+                document.querySelectorAll(".fcdraw-btn").forEach(b => b.onclick = () => {
+                    fcSize = Number(b.dataset.fcdraw);
+                    document.querySelectorAll(".fcdraw-btn").forEach(x => x.className = Number(x.dataset.fcdraw) === fcSize ? "fcdraw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white" : "fcdraw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200");
+                    prepareFcDeck();
+                });
+
+                $("btn-fc-flip").onclick = () => { fcFlipped = !fcFlipped; renderFc(); };
+                $("btn-fc-prev").onclick = () => stepFc(-1);
+                $("btn-fc-next").onclick = () => stepFc(1);
+                $("btn-fc-review").onclick = () => { const c = fcDeck[fcIdx]; if (c) { fcMastered.delete(normalizePhrase(c.front)); fcDeck.push(c); } stepFc(1); };
+                $("btn-fc-known").onclick = () => { const c = fcDeck[fcIdx]; if (c) fcMastered.add(normalizePhrase(c.front)); stepFc(1); };
+
+                renderVocab();
+                renderAcronyms();
+                prepareFcDeck();
                 prepareSession();
             });
-
-            document.querySelectorAll(".fc-size-btn").forEach(b => b.onclick = () => {
-                fcSize = Number(b.dataset.fcSize);
-                document.querySelectorAll(".fc-size-btn").forEach(x => x.className = Number(x.dataset.fcSize) === fcSize ? "fc-size-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white" : "fc-size-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700");
-                prepareFcDeck();
-            });
-
-            $("btn-fc-shuffle").onclick = prepareFcDeck;
-            $("fc-card").onclick = $("btn-fc-flip").onclick = () => { fcFlipped = !fcFlipped; renderFc(); };
-            $("btn-fc-prev").onclick = () => stepFc(-1);
-            $("btn-fc-next").onclick = () => stepFc(1);
-            $("btn-fc-review").onclick = () => { const c = fcDeck[fcIdx]; if (c) { fcMastered.delete(norm(c.front)); fcDeck.push(c); } stepFc(1); };
-            $("btn-fc-known").onclick = () => { const c = fcDeck[fcIdx]; if (c) fcMastered.add(norm(c.front)); stepFc(1); };
-
-            $("btn-new-draw").onclick = () => { remainingSec = 30 * 60; prepareSession(); };
-            $("btn-toggle-timer").onclick = () => {
-                if (timerId) { clearInterval(timerId); timerId = null; $("btn-toggle-timer").textContent = "Démarrer"; }
-                else {
-                    $("btn-toggle-timer").textContent = "Pause";
-                    timerId = setInterval(() => {
-                        remainingSec = Math.max(0, remainingSec - 1);
-                        $("timer-display").textContent = `${String(Math.floor(remainingSec / 60)).padStart(2, "0")}:${String(remainingSec % 60).padStart(2, "0")}`;
-                    }, 1000);
-                }
-            };
-
-            $("btn-toggle-summary").onclick = () => {
-                const p = $("summary-panel");
-                p.classList.toggle("hidden");
-                let ok = 0; sessionQ.forEach(q => { if (evalQ(q, answers[q.id]).correct) ok++; });
-                $("summary-subtitle").textContent = `Score : ${ok} / ${sessionQ.length} — Note : ${(sessionQ.length ? (ok / sessionQ.length) * 20 : 0).toFixed(1)} / 20`;
-                $("summary-chapters").innerHTML = CHAPTERS.map((name, i) => {
-                    const qs = sessionQ.filter(q => q.c === i);
-                    const cOk = qs.filter(q => evalQ(q, answers[q.id]).correct).length;
-                    return `<div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><div class="text-xs font-bold">${esc(name)}</div><div class="text-base font-extrabold mt-1">${cOk} / ${qs.length}</div></div>`;
-                }).join("");
-            };
-            $("btn-close-summary").onclick = () => $("summary-panel").classList.add("hidden");
-
-            window.addEventListener("error", (e) => {
-                $("error-box").textContent = `Erreur : ${e.message}`;
-                $("error-box").classList.remove("hidden");
-            });
-
-            renderVocab();
-            renderAcronyms(false);
-            prepareFcDeck();
-            prepareSession();
         })();
     </script>
 </body>
