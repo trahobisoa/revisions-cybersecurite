@@ -220,61 +220,32 @@
                 ["CIA", 5, "Confidentiality, Integrity, Availability"]
             ];
 
-            const NOTIONS = [
-                [0, "Zero-day", "Vulnérabilité exploitable avant publication d'un correctif officiel.", "Ne pas confondre avec une faille ancienne non corrigée."],
-                [0, "ARP spoofing", "Empoisonnement du cache IP/MAC sur réseau local (niveau 2).", "HTTPS chiffre le contenu, pas la résolution L2."],
-                [0, "Disclosure coordonnée", "Signalement privé à l'éditeur avant publication du correctif.", "Réduit la fenêtre d'exposition zero-day."],
-                [1, "Source & Sink", "Entrée non fiable (source) et point de sortie DOM/réponse (sink).", "Toujours encoder selon le contexte du sink."],
-                [1, "Blind SQLi", "Inférence sans message d'erreur (booléenne ou temporelle).", "Masquer les erreurs ne corrige pas la faille."],
-                [1, "Requêtes préparées", "Séparation de la structure SQL et des paramètres liés.", "Ne remplace pas les contrôles d'autorisation."],
-                [2, "Synchronizer Token", "Jeton aléatoire lié à la session et vérifié côté serveur.", "Éviter de le placer dans une URL GET."],
-                [2, "HttpOnly vs SameSite", "HttpOnly limite l'accès JS ; SameSite limite l'envoi cross-site.", "HttpOnly seul ne bloque pas le CSRF."],
-                [2, "Fixation de session", "Réutilisation d'un identifiant de session après authentification.", "Régénérer l'ID à la connexion."],
-                [3, "DTD externe", "Grammaire/entités déportées vers une ressource distante.", "Désactiver les DTD dans le parseur XML."],
-                [3, "Out-of-Band Blind XXE", "Exfiltration par canal externe (HTTP/DNS) quand la réponse est muette.", "Vérifier aussi les flux sortants du serveur."],
-                [3, "Billion Laughs", "Expansion exponentielle d'entités XML provoquant un déni de service.", "Limiter taille, profondeur et entités."],
-                [4, "Faux négatif", "Vulnérabilité réelle non détectée lors d'un audit.", "Créer un angle mort dans la priorisation."],
-                [4, "Crawler", "Module recensant routes, formulaires et points d'entrée.", "Conditionne la couverture des tests actifs."],
-                [4, "Nettoyage post-pentest", "Suppression des comptes, fichiers ou réglages de test.", "Évite de laisser une porte ouverte."],
-                [5, "Risque résiduel", "Niveau d'exposition restant après mise en œuvre des mesures.", "Doit être validé par le porteur de risque."],
-                [5, "Échelle paire", "Cotation sans point médian pour limiter le biais central.", "Favorise une prise de position nette."],
-                [5, "Partage du risque", "Transfert d'une partie de l'impact financier (ex. assurance).", "N'exonère pas des mesures de base."]
-            ];
-
-            function norm(s) {
-                return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-            }
-            function esc(s) {
-                return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-            }
-            function shuffle(arr) {
-                const a = [...arr];
-                for (let i = a.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [a[i], a[j]] = [a[j], a[i]];
-                }
-                return a;
-            }
-
-            // Banque QCM (200+ questions uniques)
-            const BANK = [];
-            let qid = 1;
-            const seenQ = new Set();
-            const pushQ = (q) => {
-                const k = `${q.type}::${norm(q.q)}`;
-                if (seenQ.has(k)) return;
-                seenQ.add(k);
-                BANK.push({ id: qid++, ...q });
+            const ACRONYM_DETAILS = {
+                CVE: "C'est l'identifiant officiel d'une faille logicielle connue afin que tout le monde parle du même problème. Par exemple, un patch de sécurité citera CVE-2024-xxxx pour indiquer précisément la faille corrigée.",
+                CWE: "Il classe la cause racine du défaut de code ou de conception avant même qu'une faille précise soit publiée. Par exemple, une mauvaise validation d'entrée relève d'une CWE qui peut engendrer plusieurs CVE.",
+                CAPEC: "Il décrit les scénarios concrets qu'un attaquant suit pour exploiter une faiblesse, avec ses prérequis et son impact. Par exemple, il détaille comment tester un formulaire avec des charges malformées.",
+                CVSS: "Il calcule une note de gravité sur 10 pour prioriser les correctifs selon l'exposition réelle. Par exemple, une faille exploitable à distance sans authentification aura un score plus élevé qu'un bug local.",
+                STAD: "C'est le terme juridique désignant un système informatique encadré par le Code pénal contre l'intrusion ou l'entrave. Par exemple, scanner ou modifier un serveur sans autorisation écrite constitue une infraction.",
+                XSS: "C'est l'injection de code JavaScript exécuté par le navigateur de la victime dans le contexte du site légitime. Par exemple, un commentaire non échappé peut voler un jeton ou déclencher une action à sa place.",
+                CSP: "C'est un en-tête de sécurité qui indique au navigateur quelles sources de scripts ou de données sont autorisées. Par exemple, bloquer les scripts inline empêche l'exécution d'un <script> injecté par XSS.",
+                WAF: "C'est un filtre placé devant l'application web pour inspecter et bloquer des requêtes HTTP suspectes. Par exemple, il peut rejeter une requête contenant UNION SELECT avant qu'elle n'atteigne le serveur.",
+                SQLi: "Elle survient quand une entrée utilisateur est collée directement dans une requête SQL au lieu d'être paramétrée. Par exemple, ' OR '1'='1 peut modifier la logique d'un formulaire de connexion.",
+                DOM: "C'est la représentation en mémoire de la page HTML que JavaScript peut lire et modifier en direct. Par exemple, copier location.hash dans innerHTML sans filtrage ouvre la porte à une DOM XSS.",
+                CSRF: "Elle force le navigateur d'un utilisateur connecté à envoyer une requête vers un autre site à son insu. Par exemple, un lien caché sur un site tiers peut déclencher un virement si le cookie part automatiquement.",
+                VGAS: "Cela regroupe les failles liées aux mots de passe, aux jetons et au cycle de vie des sessions. Par exemple, garder le même identifiant de session avant et après connexion permet une fixation de session.",
+                XXE: "Elle exploite un parseur XML configuré pour résoudre des entités externes référencées dans un document. Par exemple, une entité SYSTEM peut forcer le serveur à lire un fichier local ou appeler un service interne.",
+                DTD: "C'est la grammaire qui définit les balises et entités autorisées dans un document XML. Par exemple, déclarer une entité dans une DTD interne ou externe permet de réutiliser des valeurs dans le flux XML.",
+                SAML: "C'est un format XML utilisé pour échanger des preuves d'identité entre un fournisseur d'identité et une application. Par exemple, il permet de se connecter à un outil métier via le SSO d'entreprise.",
+                SAST: "C'est l'analyse du code source ou du binaire sans exécuter l'application pour repérer des défauts. Par exemple, elle signale un chemin entre une entrée utilisateur et une requête SQL non préparée.",
+                DAST: "C'est le test d'une application en cours d'exécution en lui envoyant des requêtes similaires à celles d'un attaquant. Par exemple, il vérifie l'absence d'en-têtes de sécurité ou de réponses d'erreur verbeuses.",
+                DICT: "Ce sont les quatre critères utilisés pour évaluer ce qu'il faut protéger et tracer dans un système d'information. Par exemple, en analyse de risque, on cote l'impact d'une panne (D), d'une altération (I), d'une fuite (C) ou d'un manque de logs (T).",
+                CIA: "C'est l'équivalent anglophone des trois piliers classiques de la sécurité de l'information. Par exemple, chiffrer une sauvegarde protège la confidentialité (C) et l'intégrité (I), mais il faut aussi des tests de restauration pour la disponibilité (A)."
             };
 
             ACRONYMS.forEach(([code, c, full]) => {
-                pushQ({ c, type: "text", tag: "Acronyme", q: `Que signifie l'acronyme ${code} ?`, accept: [norm(full), norm(code)], exp: `${code} : ${full}.` });
-                pushQ({
-                    c, type: "qcu", tag: "Définition",
-                    q: `Quel est le développement exact de ${code} ?`,
-                    opts: [full, "Protocole de routage dynamique sans état", "Mécanisme d'archivage local des journaux", "Norme de compression vidéo temps réel"],
-                    ans: 0, exp: `${code} : ${full}.`
-                });
+                const detail = ACRONYM_DETAILS[code] || "Il structure une notion clé du cours en sécurité applicative. Par exemple, il sert à vérifier la conformité ou la résistance d'un composant lors d'un audit.";
+                pushFc(c, "Acronyme", `Explique l'acronyme ${code}`, `${full} — ${detail}`, "Vérifie l'ordre exact des mots.");
+            });
             });
 
             NOTIONS.forEach(([c, term, def, trap]) => {
